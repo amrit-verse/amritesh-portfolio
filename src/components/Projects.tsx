@@ -171,7 +171,7 @@ const PROJECTS: Project[] = [
     hardestPart:
       "Reconciling inconsistent WordPress category hierarchies and repairing malformed HTML during ETL staging without breaking relational links.",
     github: "https://github.com/entertain-lawyers/site",
-    liveDemo: "https://entertainlawyers.vercel.app",
+    liveDemo: "https://entertainlawyers.com",
   },
   {
     number: "05",
