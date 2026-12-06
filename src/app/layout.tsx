@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
-import { SITE_URL, SITE_CONFIG } from "@/lib/config";
+import { SITE_URL, SITE_CONFIG, ACADEMIC_INFO } from "@/lib/config";
 import { SoundProvider } from "@/components/SoundSystem";
 import { ExperienceProvider } from "@/components/ExperienceContext";
 import "./globals.css";
@@ -25,51 +25,73 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Amritesh Mishra | Understanding systems. Building what lasts.",
+  title: {
+    default: "Amritesh Mishra | Software & Systems Engineer",
+    template: "%s | Amritesh Mishra",
+  },
   description:
-    "Engineering portfolio of Amritesh Mishra. Computer Science undergraduate (Anna University) building robust backends, exploring Linux internals, and analyzing system threat patterns.",
+    "Official portfolio of Amritesh Mishra — Computer Science Engineering undergraduate (8.88 CGPA, Anna University) from Nepal building scalable Next.js/Spring Boot backends, AI release systems, and Linux security tools.",
   keywords: [
     "Amritesh Mishra",
-    "Software Engineer",
+    "Amritesh Mishra Nepal",
+    "Amritesh Mishra Software Engineer",
+    "Amritesh Mishra Anna University",
+    "Code by Amrit",
+    "amrit-verse",
+    "Software Engineer Nepal India",
     "Backend Developer",
-    "Linux Systems",
-    "Cybersecurity",
-    "Full Stack Developer",
-    "Computer Science Engineering",
-    "Next.js",
-    "Prisma",
-    "PostgreSQL",
+    "Linux Systems Engineer",
     "ReleaseTrace",
     "ThreatDesk",
+    "TeLSA",
+    "Entertain Lawyers",
+    "Next.js",
+    "Spring Boot",
+    "PostgreSQL",
+    "Cybersecurity",
   ],
-  authors: [{ name: SITE_CONFIG.name }],
+  authors: [{ name: SITE_CONFIG.name, url: SITE_URL }],
   creator: SITE_CONFIG.name,
+  publisher: SITE_CONFIG.name,
   alternates: {
     canonical: SITE_URL,
   },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon-48.png", sizes: "48x48", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon.png", sizes: "512x512", type: "image/png" },
+    ],
+    shortcut: [{ url: "/favicon.ico" }],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   openGraph: {
-    type: "website",
+    type: "profile",
+    firstName: "Amritesh",
+    lastName: "Mishra",
+    username: "amrit-verse",
     locale: "en_US",
     url: SITE_URL,
-    title: "Amritesh Mishra | Understanding systems. Building what lasts.",
+    title: "Amritesh Mishra | Software & Systems Engineer",
     description:
-      "Engineering portfolio of Amritesh Mishra. Focused on robust backend architecture, Linux kernel workflows, and verified system security.",
-    siteName: SITE_CONFIG.name,
+      "Understanding systems. Building what lasts. Backend platforms, ReleaseTrace AI, ThreatDesk security rules, and Linux virtualization by Amritesh Mishra.",
+    siteName: "Amritesh Mishra",
     images: [
       {
-        url: `${SITE_URL}/icon.png`,
-        width: 512,
-        height: 512,
-        alt: `${SITE_CONFIG.name} — Architecture & Systems Archive`,
+        url: `${SITE_URL}/og-image.png`,
+        width: 1200,
+        height: 630,
+        alt: "Amritesh Mishra — Software & Systems Engineer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Amritesh Mishra | Understanding systems. Building what lasts.",
+    title: "Amritesh Mishra | Software & Systems Engineer",
     description:
-      "Engineering portfolio of Amritesh Mishra. Robust backends, Linux internals, and verified system security.",
-    images: [`${SITE_URL}/icon.png`],
+      "Engineering portfolio of Amritesh Mishra — Backend architectures, ReleaseTrace, ThreatDesk, and Linux systems.",
+    images: [`${SITE_URL}/og-image.png`],
   },
   robots: {
     index: true,
@@ -87,47 +109,84 @@ export const metadata: Metadata = {
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#090D12",
+  themeColor: "#090B0E",
 };
 
-const jsonLd = {
+const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
+  "@id": `${SITE_URL}/#person`,
   name: SITE_CONFIG.name,
+  alternateName: ["Amrit", "Code by Amrit", "amrit-verse", "Amritesh"],
   url: SITE_URL,
-  image: `${SITE_URL}/avatar.png`,
+  image: `${SITE_URL}/hero-bg.jpg`,
   email: SITE_CONFIG.email,
-  jobTitle: SITE_CONFIG.jobTitle,
-  alumniOf: {
-    "@type": "CollegeOrUniversity",
-    name: "Excel Engineering College (Anna University)",
+  jobTitle: "Software & Systems Engineer",
+  description:
+    `Computer Science Engineering student (${ACADEMIC_INFO.cgpa} CGPA, Anna University) from Nepal building full-stack platforms, release intelligence engines, and Linux security tooling.`,
+  nationality: {
+    "@type": "Country",
+    name: "Nepal",
   },
-  sameAs: Object.values(SITE_CONFIG.links),
+  homeLocation: {
+    "@type": "Place",
+    name: "Kathmandu & Rautahat, Nepal",
+  },
+  workLocation: {
+    "@type": "Place",
+    name: "Chennai, Tamil Nadu, India",
+  },
+  alumniOf: [
+    {
+      "@type": "CollegeOrUniversity",
+      name: "Excel Engineering College (Anna University)",
+    },
+    {
+      "@type": "EducationalOrganization",
+      name: "Xavier International Secondary School, Kathmandu",
+    },
+  ],
+  sameAs: [
+    SITE_CONFIG.links.github,
+    SITE_CONFIG.links.linkedin,
+    SITE_CONFIG.links.tryhackme,
+    SITE_CONFIG.links.hackerrank,
+  ],
   knowsAbout: [
     "Software Engineering",
+    "Backend Systems Architecture",
     "Linux Internals",
-    "Cybersecurity",
-    "Python",
-    "Java",
-    "TypeScript",
-    "React",
+    "Cybersecurity & Digital Risk Protection",
     "Next.js",
-    "Spring Boot",
+    "TypeScript",
     "Node.js",
+    "Spring Boot",
+    "Java",
+    "Python",
     "PostgreSQL",
     "Prisma",
+    "QEMU / KVM Virtualization",
   ],
 };
 
-const portfolioJsonLd = {
+const profilePageJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  dateModified: "2026-12-06",
+  mainEntity: {
+    "@id": `${SITE_URL}/#person`,
+  },
+};
+
+const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: `${SITE_CONFIG.name} — Engineering Archive`,
+  name: "Amritesh Mishra",
+  alternateName: ["Code by Amrit", "amritesh.com.np"],
   url: SITE_URL,
   description: "Understanding systems. Building what lasts.",
   author: {
-    "@type": "Person",
-    name: SITE_CONFIG.name,
+    "@id": `${SITE_URL}/#person`,
   },
 };
 
@@ -151,14 +210,18 @@ export default function RootLayout({
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(portfolioJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
       </head>
-      <body className="min-h-screen bg-bg-primary text-text-primary font-sans antialiased selection:bg-[#9C8058]/30 transition-colors duration-300">
+      <body className="min-h-screen bg-bg-primary text-text-primary font-sans antialiased selection:bg-[#C5A46D]/30 transition-colors duration-300">
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>

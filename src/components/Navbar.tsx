@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { SITE_CONFIG } from "@/lib/config";
 import { useExperience } from "@/components/ExperienceContext";
 import Magnetic from "@/components/Magnetic";
@@ -13,6 +14,8 @@ const NAV_LINKS = [
 ];
 
 export default function Navbar() {
+  const pathname = usePathname();
+  const router = useRouter();
   const { theme, toggleTheme } = useExperience();
   const [scrolledPastHero, setScrolledPastHero] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -65,13 +68,14 @@ export default function Navbar() {
     if (el) {
       el.scrollIntoView({ behavior: "smooth" });
     } else {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      router.push(id === "hero" ? "/" : `/#${id}`);
     }
   };
 
-  const pillSurface = scrolledPastHero
-    ? "bg-bg-glass text-text-primary border-border-subtle/80 shadow-sm"
-    : "bg-white/[0.08] text-[#F4F1EA] border-white/15";
+  const isOnHomeHero = pathname === "/" && !scrolledPastHero;
+  const pillSurface = isOnHomeHero
+    ? "bg-white/[0.08] text-[#F4F1EA] border-white/15"
+    : "bg-bg-glass text-text-primary border-border-subtle/80 shadow-sm";
 
   return (
     <>
@@ -161,7 +165,11 @@ export default function Navbar() {
               href={SITE_CONFIG.resume}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-fill-circle inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider bg-[#F4F1EA] text-[#141619] hover:text-white border border-transparent transition-colors shadow-sm"
+              className={`btn-fill-circle inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider hover:text-white border border-transparent transition-colors shadow-sm ${
+                isOnHomeHero
+                  ? "bg-[#F4F1EA] text-[#141619]"
+                  : "bg-text-primary text-bg-primary"
+              }`}
             >
               <span>Résumé</span>
               <span aria-hidden="true">↗</span>

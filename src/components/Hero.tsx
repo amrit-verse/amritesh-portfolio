@@ -19,9 +19,16 @@ const TICKER_ITEMS = [
   "SIEM & SECURITY",
 ];
 
+const HERO_PROMPTS = [
+  "Why ReleaseTrace?",
+  "8.88 CGPA & stack",
+  "Summarize Debian lab",
+];
+
 export default function Hero() {
   const [scrollY, setScrollY] = useState(0);
   const [aiQuery, setAiQuery] = useState("");
+  const [aiFocused, setAiFocused] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
@@ -236,42 +243,68 @@ export default function Hero() {
             </Magnetic>
           </div>
 
-          {/* Right: Dhiraj-style Inline AI Prompt Bar */}
-          <form
-            onSubmit={handleAiSubmit}
-            className="flex items-center gap-2.5 w-full md:w-[370px] px-4 py-2.5 rounded-full bg-white/[0.06] hover:bg-white/[0.09] backdrop-blur-xl border border-white/15 focus-within:border-[#9C8058]/70 transition-all"
-          >
-            <span className="text-[#9C8058] text-sm shrink-0" aria-hidden="true">
-              ✦
-            </span>
-            <input
-              type="text"
-              value={aiQuery}
-              onChange={(e) => setAiQuery(e.target.value)}
-              placeholder="Ask Amrit AI anything..."
-              aria-label="Ask Amrit AI anything"
-              className="w-full bg-transparent text-sm text-[#F1EEE8] placeholder:text-[#929BA4] focus:outline-none"
-            />
-            <button
-              type="submit"
-              aria-label="Send to Amrit AI"
-              className="shrink-0 w-7 h-7 rounded-full flex items-center justify-center bg-[#9C8058]/20 text-[#9C8058] hover:bg-[#9C8058] hover:text-white transition-colors cursor-pointer text-xs"
+          {/* Right: Dhiraj-style Inline AI Prompt Bar with Signal Beacon & Quick Prompts */}
+          <div className="relative w-full md:w-[390px]">
+            {aiFocused && (
+              <div className="absolute bottom-full mb-2.5 right-0 left-0 flex flex-wrap justify-end gap-1.5 animate-fade-in">
+                {HERO_PROMPTS.map((chip) => (
+                  <button
+                    key={chip}
+                    type="button"
+                    onMouseDown={(e) => {
+                      e.preventDefault();
+                      window.dispatchEvent(
+                        new CustomEvent("open-chatbot-with-prompt", { detail: chip })
+                      );
+                      setAiFocused(false);
+                    }}
+                    className="px-3 py-1 rounded-full bg-[#181C24]/95 border border-[#C5A46D]/40 hover:border-[#C5A46D] text-[11px] font-mono text-[#F4F1EA] shadow-lg backdrop-blur-md cursor-pointer transition-colors"
+                  >
+                    {chip} ↗
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <form
+              onSubmit={handleAiSubmit}
+              className="flex items-center gap-2.5 w-full px-4 py-2.5 rounded-full bg-white/[0.07] hover:bg-white/[0.1] backdrop-blur-xl border border-white/15 focus-within:border-[#C5A46D]/80 transition-all shadow-xl"
             >
-              ↗
-            </button>
-          </form>
+              <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
+                <span className="absolute inset-0 rounded-full bg-[#C5A46D] animate-ping opacity-75" />
+                <span className="relative rounded-full h-2 w-2 bg-[#C5A46D]" />
+              </span>
+              <input
+                type="text"
+                value={aiQuery}
+                onFocus={() => setAiFocused(true)}
+                onBlur={() => setTimeout(() => setAiFocused(false), 150)}
+                onChange={(e) => setAiQuery(e.target.value)}
+                placeholder="Ask Amrit AI anything..."
+                aria-label="Ask Amrit AI anything"
+                className="w-full bg-transparent text-sm text-[#F4F1EA] placeholder:text-[#949DA8] focus:outline-none"
+              />
+              <button
+                type="submit"
+                aria-label="Send to Amrit AI"
+                className="shrink-0 w-7 h-7 rounded-full flex items-center justify-center bg-[#C5A46D]/20 text-[#C5A46D] hover:bg-[#C5A46D] hover:text-[#0B0E14] transition-colors cursor-pointer text-xs font-bold"
+              >
+                ↗
+              </button>
+            </form>
+          </div>
         </div>
 
         {/* Bottom Infinite Tech Ticker (Dhiraj signature) */}
-        <div className="w-full border-t border-white/10 bg-black/40 backdrop-blur-sm py-3 overflow-hidden">
+        <div className="w-full border-t border-white/10 bg-black/45 backdrop-blur-sm py-3 overflow-hidden">
           <div className="animate-marquee">
             {[...TICKER_ITEMS, ...TICKER_ITEMS].map((item, idx) => (
               <span
                 key={`${item}-${idx}`}
-                className="inline-flex items-center gap-6 px-4 font-mono text-[11px] uppercase tracking-[0.25em] text-[#929BA4]"
+                className="inline-flex items-center gap-6 px-4 font-mono text-[11px] uppercase tracking-[0.25em] text-[#949DA8]"
               >
                 <span>{item}</span>
-                <span className="text-[#9C8058]/60">·</span>
+                <span className="text-[#C5A46D]/60">·</span>
               </span>
             ))}
           </div>

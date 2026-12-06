@@ -5,6 +5,45 @@ import { SITE_CONFIG } from "@/lib/config";
 import Magnetic from "@/components/Magnetic";
 import { ScrollReveal } from "@/components/ScrollReveal";
 
+type PerspectiveKey = "recruiter" | "backend" | "systems";
+
+const PERSPECTIVES: Record<
+  PerspectiveKey,
+  {
+    label: string;
+    headline: string;
+    points: string[];
+  }
+> = {
+  recruiter: {
+    label: "30s Recruiter Proof",
+    headline: "Shipping production code & maintaining top academic standing.",
+    points: [
+      "B.E. CSE (2025–2029) at Anna University with 8.88 CGPA.",
+      "9+ shipped projects across Next.js, Node.js, Spring Boot & Python — verified by 101+ Vitest/Playwright tests on ReleaseTrace.",
+      "Team Leader (Team Sudo) for Smart India Hackathon 2026 & ByteXL HacXLerate 2026 builder.",
+    ],
+  },
+  backend: {
+    label: "Backend & AI Stack",
+    headline: "Event-driven APIs, deterministic guardrails, and typed schemas.",
+    points: [
+      "ReleaseTrace: HMAC-SHA256 webhook ingestion, Inngest background jobs, Hindsight Cloud memory, and Groq + Zod validation.",
+      "Relational & NoSQL modeling with PostgreSQL, Prisma 6, MySQL InnoDB transactions, and MongoDB aggregation pipelines.",
+      "Production auth & payments via Auth.js v5 RBAC, Bearer JWT, and Razorpay HMAC signature verification.",
+    ],
+  },
+  systems: {
+    label: "Linux & Security Lab",
+    headline: "Understanding operating systems, packets, and threat surfaces.",
+    points: [
+      "Daily Debian 13 (Linux 6.12) workstation running isolated QEMU/KVM virbr0 test environments.",
+      "ThreatDesk DRP: deterministic scoring rules + Python regression gate eliminating domain allowlist false positives.",
+      "Active security practitioner on TryHackMe and passive unidirectional traffic researcher (DIODESCAN · SIH26145).",
+    ],
+  },
+};
+
 const QUICK_STATS = [
   {
     label: "Academic Standing",
@@ -24,7 +63,8 @@ const QUICK_STATS = [
 ];
 
 export default function About() {
-  const [expanded, setExpanded] = useState(false);
+  const [perspective, setPerspective] = useState<PerspectiveKey>("recruiter");
+  const activeLens = PERSPECTIVES[perspective];
 
   return (
     <section
@@ -32,22 +72,61 @@ export default function About() {
       className="relative py-24 md:py-36 px-6 md:px-12 max-w-[1440px] mx-auto"
     >
       <ScrollReveal>
-        <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_0.9fr] gap-12 lg:gap-20 items-start">
-          {/* Left: Bold Editorial Statement */}
+        <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_0.95fr] gap-12 lg:gap-20 items-start">
+          {/* Left: Bold Editorial Statement + Instant Perspective Switcher */}
           <div>
             <span className="inline-block font-mono text-[11px] uppercase tracking-[0.22em] text-accent-bronze mb-5">
-              01 // In 5 Seconds
+              01 {"//"} In 5 Seconds
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl md:text-[2.75rem] font-medium leading-[1.15] tracking-tight text-text-primary">
+            <h2 className="font-display text-3xl sm:text-4xl md:text-[2.75rem] font-medium leading-[1.15] tracking-tight text-text-primary mb-8">
               Understanding systems from the kernel up. Building software that is{" "}
               <span className="text-text-secondary">
                 fast, verifiable, and built to last.
               </span>
             </h2>
+
+            {/* Perspective Switcher Pills */}
+            <div
+              role="tablist"
+              aria-label="Choose overview lens"
+              className="inline-flex flex-wrap gap-2 p-1.5 rounded-2xl bg-bg-secondary border border-border-subtle/70 mb-6"
+            >
+              {(Object.keys(PERSPECTIVES) as PerspectiveKey[]).map((key) => (
+                <button
+                  key={key}
+                  type="button"
+                  role="tab"
+                  aria-selected={perspective === key}
+                  onClick={() => setPerspective(key)}
+                  className={`px-3.5 py-2 rounded-xl font-mono text-xs transition-all cursor-pointer ${
+                    perspective === key
+                      ? "bg-text-primary text-bg-primary shadow-sm font-medium"
+                      : "text-text-secondary hover:text-text-primary"
+                  }`}
+                >
+                  {PERSPECTIVES[key].label}
+                </button>
+              ))}
+            </div>
+
+            {/* Concise 3-Bullet Scannable Readout */}
+            <div className="rounded-2xl bg-bg-card/85 border border-border-subtle/80 p-6 transition-all">
+              <div className="font-display text-base font-medium text-text-primary mb-3">
+                {activeLens.headline}
+              </div>
+              <ul className="space-y-2 text-sm text-text-secondary leading-relaxed">
+                {activeLens.points.map((pt) => (
+                  <li key={pt} className="flex items-start gap-2.5">
+                    <span className="text-accent-bronze mt-0.5 shrink-0">✦</span>
+                    <span>{pt}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
           {/* Right: Concise Bio + Dennis Magnetic Circle CTA */}
-          <div className="flex flex-col items-start gap-8">
+          <div className="flex flex-col items-start gap-8 lg:pt-10">
             <p className="text-base md:text-lg text-text-secondary leading-relaxed">
               I&apos;m Amritesh Mishra, a Computer Science Engineering student from
               Nepal studying in Chennai. I design full-stack applications,
@@ -71,36 +150,19 @@ export default function About() {
                 </a>
               </Magnetic>
 
-              <button
-                type="button"
-                onClick={() => setExpanded((prev) => !prev)}
-                className="font-mono text-xs uppercase tracking-[0.18em] text-text-secondary hover:text-accent-bronze transition-colors cursor-pointer py-2"
-              >
-                {expanded ? "Hide full story ↑" : "Read full story ↓"}
-              </button>
+              <Magnetic strength={0.3}>
+                <button
+                  type="button"
+                  onClick={() => window.dispatchEvent(new Event("open-chatbot"))}
+                  className="px-5 py-3 rounded-full border border-border-subtle hover:border-accent-bronze font-mono text-xs uppercase tracking-[0.16em] text-text-secondary hover:text-text-primary transition-colors cursor-pointer"
+                >
+                  Ask Amrit AI ✦
+                </button>
+              </Magnetic>
             </div>
           </div>
         </div>
       </ScrollReveal>
-
-      {/* Expandable Deeper Story (only if visitor wants more) */}
-      {expanded && (
-        <div className="mt-10 pt-8 border-t border-border-subtle/60 grid grid-cols-1 md:grid-cols-2 gap-8 text-sm md:text-base text-text-secondary leading-relaxed animate-fade-in">
-          <p>
-            My journey began in Nepal at fourteen, taking apart hardware and
-            spending hours inside the Linux terminal to understand how operating
-            systems orchestrate processes, filesystems, and networks.
-          </p>
-          <p>
-            Today I pair that systems-level curiosity with modern backend and
-            security engineering—building dual-store audit platforms like{" "}
-            <strong className="text-text-primary font-medium">ReleaseTrace</strong>,
-            deterministic detection rules in{" "}
-            <strong className="text-text-primary font-medium">ThreatDesk</strong>,
-            and production web apps for real communities.
-          </p>
-        </div>
-      )}
 
       {/* Clean 3-Stat Hairline Strip */}
       <ScrollReveal delay={120}>
