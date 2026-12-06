@@ -7,69 +7,69 @@
    ═══════════════════════════════════════════════════════════════ */
 
 :root, [data-theme="dark"] {
-  --color-bg-primary: #090D12;       /* Pure Obsidian */
-  --color-bg-secondary: #0F151E;     /* Midnight Slate */
-  --color-bg-tertiary: #171F29;      /* Deep Steel */
-  --color-bg-card: #121923;          /* Container surface */
-  --color-bg-card-hover: #192230;    /* Interactive card surface */
-  --color-bg-glass: rgba(15, 21, 30, 0.88);
-  --color-bg-glass-card: rgba(18, 25, 35, 0.82);
+  --color-bg-primary: #090B0E;       /* Deep Obsidian */
+  --color-bg-secondary: #101318;     /* Charcoal Slate */
+  --color-bg-tertiary: #171B22;      /* Elevated Surface */
+  --color-bg-card: #12161D;          /* Container Surface */
+  --color-bg-card-hover: #191F29;    /* Interactive Card Hover */
+  --color-bg-glass: rgba(14, 17, 22, 0.86);
+  --color-bg-glass-card: rgba(18, 22, 29, 0.88);
 
-  --color-text-primary: #F1EEE8;     /* Warm Ivory */
-  --color-text-secondary: #929BA4;   /* Muted Grey */
-  --color-text-tertiary: #65707D;    /* Architectural footnote */
+  --color-text-primary: #F4F1EA;     /* Warm Alabaster */
+  --color-text-secondary: #949DA8;   /* Cool Silver-Slate */
+  --color-text-tertiary: #677280;    /* Architectural Footnote */
 
-  --color-accent-bronze: #9C8058;    /* Restrained Bronze */
-  --color-accent-bronze-dim: rgba(156, 128, 88, 0.12);
-  --color-accent-bronze-glow: rgba(156, 128, 88, 0.35);
-  --color-accent-primary: #F1EEE8;
-  --color-accent-steel: #171F29;
-  --color-accent-blue: #9C8058;
-  --color-accent-purple: #929BA4;
+  --color-accent-bronze: #C5A46D;    /* Champagne Bronze */
+  --color-accent-bronze-dim: rgba(197, 164, 109, 0.14);
+  --color-accent-bronze-glow: rgba(197, 164, 109, 0.34);
+  --color-accent-primary: #F4F1EA;
+  --color-accent-steel: #171B22;
+  --color-accent-blue: #C5A46D;
+  --color-accent-purple: #949DA8;
 
-  --color-border-subtle: #343A40;
-  --color-border-card: rgba(52, 58, 64, 0.85);
-  --color-border-hover: rgba(156, 128, 88, 0.45);
+  --color-border-subtle: rgba(244, 241, 234, 0.1);
+  --color-border-card: rgba(244, 241, 234, 0.1);
+  --color-border-hover: rgba(197, 164, 109, 0.5);
 
-  --shadow-card: 0 16px 40px -10px rgba(0, 0, 0, 0.75);
-  --shadow-hud: 0 20px 50px rgba(0, 0, 0, 0.8);
-  --shadow-glow: 0 0 24px -6px rgba(156, 128, 88, 0.25);
+  --shadow-card: 0 18px 44px -12px rgba(0, 0, 0, 0.72);
+  --shadow-hud: 0 22px 54px rgba(0, 0, 0, 0.82);
+  --shadow-glow: 0 0 28px -6px rgba(197, 164, 109, 0.32);
 
-  --grid-line-color: rgba(241, 238, 232, 0.018);
-  --radial-glow-color: rgba(156, 128, 88, 0.04);
+  --grid-line-color: rgba(244, 241, 234, 0.06);
+  --radial-glow-color: rgba(197, 164, 109, 0.05);
 }
 
 [data-theme="light"], .light {
-  --color-bg-primary: #F3F0E9;       /* Architectural Warm Ivory */
-  --color-bg-secondary: #E9E5DC;     /* Muted Sand Surface */
-  --color-bg-tertiary: #DFD9CE;      /* Architectural Grey-Ivory */
+  --color-bg-primary: #F7F5F0;       /* Editorial Alabaster */
+  --color-bg-secondary: #ECE8DF;     /* Warm Stone */
+  --color-bg-tertiary: #E2DDD2;      /* Tactile Control Surface */
   --color-bg-card: #FFFFFF;          /* Pure Architectural White */
-  --color-bg-card-hover: #FAF8F5;    /* Soft Ivory Hover */
-  --color-bg-glass: rgba(243, 240, 233, 0.92);
-  --color-bg-glass-card: rgba(255, 255, 255, 0.92);
+  --color-bg-card-hover: #FCFBF8;    /* Soft Ivory Hover */
+  --color-bg-glass: rgba(247, 245, 240, 0.90);
+  --color-bg-glass-card: rgba(255, 255, 255, 0.94);
 
-  --color-text-primary: #161B21;     /* Deep Charcoal — headline & key copy */
-  --color-text-secondary: #4D555D;   /* Readable Slate — body copy */
-  --color-text-tertiary: #6B747C;    /* Soft Footnote (AA on white) */
+  --color-text-primary: #141619;     /* Deep Ink-Slate */
+  --color-text-secondary: #4E5661;   /* Readable Graphite */
+  --color-text-tertiary: #6C7580;    /* Soft Footnote (AA) */
 
-  --color-accent-bronze: #8B6D42;    /* Refined Architectural Bronze */
-  --color-accent-bronze-dim: rgba(139, 109, 66, 0.12);
-  --color-accent-bronze-glow: rgba(139, 109, 66, 0.25);
-  --color-accent-primary: #20252B;
-  --color-accent-steel: #E9E5DC;
-  --color-accent-blue: #8B6D42;
-  --color-accent-purple: #626B73;
+  --color-accent-bronze: #8F6A32;    /* Burnished Bronze */
+  --color-accent-bronze-dim: rgba(143, 106, 50, 0.12);
+  --color-accent-bronze-glow: rgba(143, 106, 50, 0.24);
+  --color-accent-primary: #141619;
+  --color-accent-steel: #ECE8DF;
+  --color-accent-blue: #8F6A32;
+  --color-accent-purple: #5E6772;
 
-  --color-border-subtle: #D6D0C4;
-  --color-border-card: rgba(214, 208, 196, 0.95);
-  --color-border-hover: rgba(139, 109, 66, 0.55);
+  --color-border-subtle: rgba(20, 22, 25, 0.11);
+  --color-border-card: rgba(20, 22, 25, 0.1);
+  --color-border-hover: rgba(143, 106, 50, 0.55);
 
-  --shadow-card: 0 12px 36px -10px rgba(32, 37, 43, 0.08);
-  --shadow-hud: 0 16px 40px rgba(32, 37, 43, 0.07);
-  --shadow-glow: 0 0 20px -4px rgba(139, 109, 66, 0.2);
+  --shadow-card: 0 14px 36px -12px rgba(20, 22, 25, 0.09);
+  --shadow-hud: 0 18px 42px rgba(20, 22, 25, 0.08);
+  --shadow-glow: 0 0 24px -4px rgba(143, 106, 50, 0.22);
 
-  --grid-line-color: rgba(32, 37, 43, 0.035);
-  --radial-glow-color: rgba(139, 109, 66, 0.05);
+  --grid-line-color: rgba(20, 22, 25, 0.065);
+  --radial-glow-color: rgba(143, 106, 50, 0.05);
 }
 
 @theme inline {
@@ -453,27 +453,6 @@ h1, h2, h3 {
   }
 }
 
-/* ── Automatic Theme Harmonizer for Legacy Classes ── */
-[data-theme="light"] .bg-\[\#090D12\] { background-color: var(--color-bg-primary) !important; }
-[data-theme="light"] .bg-\[\#090D12\]\/\[0\.98\] { background-color: var(--color-bg-glass) !important; }
-[data-theme="light"] .bg-\[\#121923\] { background-color: var(--color-bg-card) !important; }
-[data-theme="light"] .bg-\[\#121923\]\/95 { background-color: var(--color-bg-card) !important; }
-[data-theme="light"] .bg-\[\#171F29\] { background-color: var(--color-bg-tertiary) !important; }
-[data-theme="light"] .bg-\[\#0F151E\] { background-color: var(--color-bg-secondary) !important; }
-[data-theme="light"] .bg-\[\#192230\] { background-color: var(--color-bg-card-hover) !important; }
-
-[data-theme="light"] .text-\[\#F1EEE8\] { color: var(--color-text-primary) !important; }
-[data-theme="light"] .text-\[\#929BA4\] { color: var(--color-text-secondary) !important; }
-[data-theme="light"] .text-\[\#65707D\] { color: var(--color-text-tertiary) !important; }
-
-[data-theme="light"] .border-\[\#343A40\] { border-color: var(--color-border-subtle) !important; }
-[data-theme="light"] .border-\[\#343A40\]\/80 { border-color: var(--color-border-subtle) !important; }
-[data-theme="light"] .border-\[\#343A40\]\/50 { border-color: var(--color-border-subtle) !important; }
-
-[data-theme="light"] .hover\:bg-\[\#171F29\]:hover { background-color: var(--color-bg-tertiary) !important; }
-[data-theme="light"] .hover\:bg-\[\#121923\]:hover { background-color: var(--color-bg-card) !important; }
-[data-theme="light"] .hover\:text-\[\#F1EEE8\]:hover { color: var(--color-text-primary) !important; }
-[data-theme="light"] .hover\:border-\[\#343A40\]:hover { border-color: var(--color-border-subtle) !important; }
 
 /* ── Utilities ── */
 .no-scrollbar::-webkit-scrollbar {
@@ -490,3 +469,78 @@ h1, h2, h3 {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   DENNIS × DHIRAJ EDITORIAL MOTION & INTERACTION UTILITIES
+   ═══════════════════════════════════════════════════════════════ */
+
+.dot-matrix {
+  background-image: radial-gradient(var(--grid-line-color) 1.2px, transparent 1.2px);
+  background-size: 26px 26px;
+}
+
+@keyframes marquee-scroll {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes globe-spin {
+  0% { transform: rotateY(0deg) rotateX(14deg); }
+  100% { transform: rotateY(360deg) rotateX(14deg); }
+}
+
+.globe-wireframe {
+  transform-style: preserve-3d;
+  animation: globe-spin 9s linear infinite;
+}
+
+/* Dennis-style magnetic fill overlay */
+.btn-fill-circle {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-fill-circle::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--color-accent-bronze);
+  transform: translateY(102%);
+  transition: transform 0.45s cubic-bezier(0.76, 0, 0.24, 1);
+  z-index: -1;
+}
+.btn-fill-circle:hover::before {
+  transform: translateY(0%);
+}
+
+/* Dennis-style "© Code by Amrit" swap */
+.credit-swap .credit-copyright {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.credit-swap:hover .credit-copyright {
+  transform: rotate(360deg);
+}
+.credit-swap .credit-text-track {
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.credit-swap:hover .credit-text-track {
+  transform: translateX(-54px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .globe-wireframe {
+    animation: none !important;
+  }
+}
+

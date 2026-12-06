@@ -167,20 +167,19 @@ export default function GitHubActivity() {
   }, []);
 
   return (
-    <section id="github" className="py-16 sm:py-24 md:py-32" aria-labelledby="github-title">
-      <div className="max-w-[1520px] w-full mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
+    <section id="github" className="py-16 md:py-24 px-6 md:px-12 max-w-[1440px] mx-auto" aria-labelledby="github-title">
+      <div>
         <ScrollReveal>
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
-              <p className="section-number mb-2 flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-accent-bronze shadow-[0_0_8px_var(--color-accent-bronze-glow)]" />
-                08 // REPOSITORIES &amp; LIVE CODE
-              </p>
-              <h2 id="github-title" className="text-2xl sm:text-3xl md:text-4xl font-display font-bold tracking-tight text-text-primary mb-2">
-                GitHub Activity &amp; Live Repositories
+              <span className="inline-block font-mono text-[11px] uppercase tracking-[0.22em] text-accent-bronze mb-3">
+                04B // Live Stats
+              </span>
+              <h2 id="github-title" className="font-display text-3xl md:text-4xl font-medium tracking-tight text-text-primary mb-2">
+                GitHub Activity
               </h2>
-              <p className="text-text-secondary text-xs sm:text-sm max-w-2xl leading-relaxed">
-                Live automated feed connected to <a href="https://github.com/amrit-verse" target="_blank" rel="noopener noreferrer" className="text-text-primary hover:text-accent-bronze hover:underline font-mono">@amrit-verse</a>, syncing recent commits and active repositories.
+              <p className="text-text-secondary text-sm max-w-2xl leading-relaxed">
+                Live feed connected to <a href="https://github.com/amrit-verse" target="_blank" rel="noopener noreferrer" className="text-text-primary hover:text-accent-bronze hover:underline font-mono">@amrit-verse</a>.
               </p>
             </div>
 

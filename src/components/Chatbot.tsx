@@ -84,6 +84,7 @@ function renderInline(text: string): React.ReactNode[] {
 /* ── Component ── */
 export default function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
+  const [scrolledPastHero, setScrolledPastHero] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
   const [streaming, setStreaming] = useState(false);
@@ -95,6 +96,13 @@ export default function Chatbot() {
   const { renderMode } = useExperience();
 
   const nextId = () => `m-${++idRef.current}`;
+
+  useEffect(() => {
+    const onScroll = () => setScrolledPastHero(window.scrollY > 380);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   /* Scroll helper */
   useEffect(() => {
@@ -262,8 +270,14 @@ export default function Chatbot() {
 
   return (
     <>
-      {/* ── Floating Launcher ── */}
-      <div className="fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-4 sm:bottom-6 sm:right-6 z-40 group">
+      {/* ── Floating Launcher (hidden on Hero since Hero has inline AI bar) ── */}
+      <div
+        className={`fixed bottom-[calc(1.25rem+env(safe-area-inset-bottom))] right-4 sm:bottom-6 sm:right-6 z-40 group transition-all duration-300 ${
+          scrolledPastHero || isOpen
+            ? 'opacity-100 translate-y-0 pointer-events-auto'
+            : 'opacity-0 translate-y-4 pointer-events-none'
+        }`}
+      >
         {/* Ambient Bronze Aura in 3D Mode */}
         {!isOpen && renderMode === '3d' && (
           <span

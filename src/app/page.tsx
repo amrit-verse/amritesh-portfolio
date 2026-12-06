@@ -1,41 +1,30 @@
+import Preloader from "@/components/Preloader";
 import Navbar from "@/components/Navbar";
-import SpatialBackground from "@/components/SpatialBackground";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
-import CurrentFocus from "@/components/CurrentFocus";
 import Projects from "@/components/Projects";
-import ConnectionGraph from "@/components/ConnectionGraph";
-import LearningJourney from "@/components/LearningJourney";
 import Skills from "@/components/Skills";
 import Education from "@/components/Education";
-import Certifications from "@/components/Certifications";
 import GitHubActivity from "@/components/GitHubActivity";
-import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import Chatbot from "@/components/Chatbot";
 import CommandPalette from "@/components/CommandPalette";
-import CursorFX from "@/components/CursorFX";
 
 export default function Home() {
   return (
     <>
-      <SpatialBackground />
-      <CursorFX />
+      <Preloader />
+      <div className="fixed inset-0 z-[-1] dot-matrix pointer-events-none" />
       <header>
         <Navbar />
       </header>
-      <main id="main-content">
+      <main id="main-content" className="relative overflow-x-hidden">
         <Hero />
         <About />
-        <CurrentFocus />
         <Projects />
-        <ConnectionGraph />
-        <LearningJourney />
         <Skills />
         <Education />
-        <Certifications />
         <GitHubActivity />
-        <Contact />
       </main>
       <Footer />
       <Chatbot />

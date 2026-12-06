@@ -1,89 +1,129 @@
-import { ScrollReveal } from "@/components/ScrollReveal";
-import ProjectCard3D from "@/components/ProjectCard3D";
+"use client";
 
-const SKILL_CATEGORIES = [
+import { useState } from "react";
+import { ScrollReveal } from "@/components/ScrollReveal";
+import ConnectionGraph from "@/components/ConnectionGraph";
+import CurrentFocus from "@/components/CurrentFocus";
+import Magnetic from "@/components/Magnetic";
+
+const SKILL_GROUPS = [
   {
-    label: "Languages",
-    focus: "Backend · Automation · Problem Solving",
-    skills: ["Java", "Python", "TypeScript", "JavaScript", "SQL", "Bash", "C"],
+    index: "01",
+    title: "Languages & Core",
+    subtitle: "Primary engineering foundations",
+    items: ["TypeScript", "JavaScript", "Python", "Java", "SQL", "Bash"],
   },
   {
-    label: "Backend & Databases",
-    focus: "REST APIs · ORMs · SQL & NoSQL",
-    skills: ["Node.js", "Express.js", "Spring Boot", "PostgreSQL", "MongoDB", "Prisma ORM", "JPA / Hibernate", "REST APIs"],
+    index: "02",
+    title: "Backend & Platforms",
+    subtitle: "APIs, ORMs & full-stack systems",
+    items: [
+      "Node.js",
+      "Express",
+      "Next.js",
+      "React",
+      "Spring Boot",
+      "Prisma",
+      "PostgreSQL",
+      "MongoDB",
+      "MySQL",
+    ],
   },
   {
-    label: "Linux & Virtualization",
-    focus: "Daily Workstation · Hypervisors · systemd",
-    skills: ["Debian Linux", "Bash Scripting", "QEMU / KVM", "Docker Engine", "systemd", "Git"],
-  },
-  {
-    label: "Security & Networking",
-    focus: "Deterministic Rules · Auth & RBAC · Auditing",
-    skills: ["Nmap (7.95)", "ThreatDesk Scoring", "Passive Flow Detection", "Auth.js (v5)", "JWT & Cookies", "RBAC", "Zod Validation"],
-  },
-  {
-    label: "Frontend Engineering",
-    focus: "Next.js App Router · Tailwind · Data Viz",
-    skills: ["React", "Next.js (App Router)", "Tailwind CSS", "Recharts", "HTML5", "CSS3"],
+    index: "03",
+    title: "Systems & Security",
+    subtitle: "Linux, virtualization & detection",
+    items: [
+      "Debian 13",
+      "Linux Internals",
+      "KVM / QEMU",
+      "Docker",
+      "Git",
+      "Network Security",
+      "SIEM Rules",
+      "Auth.js / JWT",
+    ],
   },
 ];
 
 export default function Skills() {
-  return (
-    <section id="skills" className="py-16 sm:py-24 md:py-32" aria-labelledby="skills-title">
-      <div className="max-w-[1520px] w-full mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
-        <ScrollReveal>
-          <div className="mb-8 sm:mb-12">
-            <p className="section-number mb-2 flex items-center gap-2 text-xs font-mono tracking-wider text-accent-bronze">
-              <span className="w-1.5 h-1.5 rounded-full bg-accent-bronze shadow-[0_0_8px_var(--color-accent-bronze-glow)]" />
-              05 // TOOLKIT &amp; TECHNOLOGIES
-            </p>
-            <h2 id="skills-title" className="text-2xl sm:text-3xl md:text-4xl font-display font-bold tracking-tight text-text-primary mb-3">
-              Technical Skills &amp; Everyday Tools
-            </h2>
-            <p className="text-text-secondary text-xs sm:text-sm max-w-2xl leading-relaxed">
-              Everyday engineering toolkit across systems, backend, virtualization, and security testing.
-            </p>
-          </div>
-        </ScrollReveal>
+  const [exploreDeep, setExploreDeep] = useState(false);
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 sm:gap-5">
-          {SKILL_CATEGORIES.map((cat, i) => (
-            <ScrollReveal key={cat.label} delay={i * 50}>
-              <ProjectCard3D intensity={4} className="h-full">
-              <div className="corner-hud glass-card p-5 sm:p-6 h-full flex flex-col justify-between border border-border-subtle hover:border-accent-bronze/50 transition-colors bg-bg-card shadow-card rounded-2xl">
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-text-primary flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-accent-bronze" />
-                      {cat.label}
-                    </h3>
-                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-bg-secondary text-accent-bronze border border-border-subtle">
-                      {cat.skills.length} tools
-                    </span>
-                  </div>
-                  <div className="text-[11px] font-mono text-accent-bronze mb-4 font-medium flex items-center gap-1.5">
-                    <span>›</span>
-                    <span>{cat.focus}</span>
-                  </div>
-                  <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                    {cat.skills.map((skill) => (
-                      <span
-                        key={skill}
-                        className="text-xs font-mono px-2.5 py-1 rounded-md bg-bg-primary border border-border-subtle text-text-primary hover:border-accent-bronze hover:text-accent-bronze transition-all duration-200"
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-              </ProjectCard3D>
-            </ScrollReveal>
-          ))}
+  return (
+    <section
+      id="skills"
+      className="relative py-20 md:py-28 px-6 md:px-12 max-w-[1440px] mx-auto"
+    >
+      <ScrollReveal>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <span className="inline-block font-mono text-[11px] uppercase tracking-[0.22em] text-accent-bronze mb-3">
+              03 // Tech Stack
+            </span>
+            <h2 className="font-display text-3xl md:text-5xl font-medium tracking-tight text-text-primary">
+              Tools &amp; Architecture
+            </h2>
+          </div>
+          <p className="text-sm text-text-secondary max-w-md">
+            Core languages, backend frameworks, and Linux virtualization tools I
+            use to ship reliable systems.
+          </p>
         </div>
+      </ScrollReveal>
+
+      {/* Dhiraj-style Clean 3-Column Bento */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {SKILL_GROUPS.map((group, idx) => (
+          <ScrollReveal key={group.title} delay={idx * 80}>
+            <div className="h-full rounded-2xl bg-bg-card/80 border border-border-subtle/80 p-7 hover:border-border-hover transition-colors">
+              <div className="flex items-center justify-between mb-4">
+                <span className="font-mono text-xs text-accent-bronze">
+                  {group.index}
+                </span>
+                <span className="font-mono text-[11px] text-text-tertiary">
+                  {group.items.length} tools
+                </span>
+              </div>
+              <h3 className="font-display text-xl font-medium text-text-primary mb-1">
+                {group.title}
+              </h3>
+              <p className="text-xs text-text-secondary mb-6">{group.subtitle}</p>
+              <div className="flex flex-wrap gap-2">
+                {group.items.map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-3 py-1.5 rounded-full bg-bg-secondary border border-border-subtle/60 font-mono text-xs text-text-primary hover:border-accent-bronze/60 transition-colors"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </ScrollReveal>
+        ))}
       </div>
+
+      {/* Progressive Disclosure: Explore Interactive Graph & Systems Lab */}
+      <div className="mt-12 flex justify-center">
+        <Magnetic strength={0.25}>
+          <button
+            type="button"
+            onClick={() => setExploreDeep((prev) => !prev)}
+            className="px-6 py-3 rounded-full border border-border-subtle bg-bg-card hover:border-accent-bronze text-xs font-mono uppercase tracking-[0.18em] text-text-secondary hover:text-text-primary transition-colors cursor-pointer"
+          >
+            {exploreDeep
+              ? "Collapse Architecture Graph & Systems Lab ↑"
+              : "Explore Architecture Graph & Systems Lab ↓"}
+          </button>
+        </Magnetic>
+      </div>
+
+      {exploreDeep && (
+        <div className="mt-12 space-y-12 animate-fade-in">
+          <ConnectionGraph />
+          <CurrentFocus />
+        </div>
+      )}
     </section>
   );
 }
