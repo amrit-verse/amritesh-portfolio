@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useId } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { ScrollReveal } from '@/components/ScrollReveal';
 import ProjectCard3D from '@/components/ProjectCard3D';
 import { useExperience } from '@/components/ExperienceContext';
@@ -23,25 +24,156 @@ interface GraphLink {
 }
 
 const NODES: GraphNode[] = [
-  // Languages & Foundations (Col 1: x: 120)
-  { id: 'ts', label: 'TypeScript', category: 'language', x: 120, y: 90, description: 'Type-safe contracts & Zod validation', details: 'Core language in ReleaseTrace, TeLSA, and Next.js full-stack architectures.' },
-  { id: 'py', label: 'Python 3.13', category: 'language', x: 120, y: 215, description: 'Threat modeling & automated packet analysis', details: 'Powers the ThreatDesk detection engine and DIODESCAN flow analysis.' },
-  { id: 'java', label: 'Java 21', category: 'language', x: 120, y: 340, description: 'Spring Boot REST backend services', details: 'JPA transactions, entity modeling, and MySQL concurrency in Library Management.' },
+  // Column 1: Languages & Core Foundations (x: 120)
+  {
+    id: 'ts',
+    label: 'TypeScript',
+    category: 'language',
+    x: 120,
+    y: 90,
+    description: 'Strict contracts, Zod schemas & Prisma ORM models',
+    details: 'Primary full-stack language driving ReleaseTrace, TeLSA CMS, and Entertain Lawyers migrations.',
+    jumpLink: '#skills',
+    jumpLabel: 'View Tech Stack ↑',
+  },
+  {
+    id: 'py',
+    label: 'Python 3.13',
+    category: 'language',
+    x: 120,
+    y: 215,
+    description: 'Deterministic DRP rules & flow feature extraction',
+    details: 'Powers ThreatDesk risk scoring, logistic regression risk gating, and DIODESCAN packet classification.',
+    jumpLink: '#skills',
+    jumpLabel: 'View Tech Stack ↑',
+  },
+  {
+    id: 'java',
+    label: 'Java · SQL',
+    category: 'language',
+    x: 120,
+    y: 340,
+    description: 'Spring Boot REST & ACID database transactions',
+    details: 'Drives JPA/Hibernate inventory locking in Library Management and CS core coursework.',
+    jumpLink: '/work/library-management-system',
+    jumpLabel: 'Inspect Library CMS →',
+  },
 
-  // Systems & Virtualization (Col 2: x: 410)
-  { id: 'debian', label: 'Debian 13', category: 'system', x: 410, y: 85, description: 'Workstation host OS & daily driver', details: 'HP Pavilion Aero running Linux 6.12, systemd services, and dotfiles.', jumpLink: '#learning', jumpLabel: 'Inspect Workstation Specs ↓' },
-  { id: 'qemu', label: 'QEMU / KVM', category: 'system', x: 410, y: 215, description: 'Isolated hypervisor virtual testbed', details: 'Debian 13 guest on virbr0 NAT bridge for defensive port audits & threat modeling.', jumpLink: '#learning', jumpLabel: 'View Systems Lab ↓' },
-  { id: 'docker', label: 'Docker Engine', category: 'system', x: 410, y: 340, description: 'Containerized services & databases', details: 'Isolated PostgreSQL, MongoDB, and microservice containers.' },
+  // Column 2: Systems, Workstation & Runtime (x: 410)
+  {
+    id: 'debian',
+    label: 'Debian 13',
+    category: 'system',
+    x: 410,
+    y: 85,
+    description: 'AMD Ryzen 7 7735U · 16 GB DDR4 daily driver',
+    details: 'Runs Debian GNU/Linux 13 (Trixie) on Linux 6.12 LTS with systemd automation and versioned dotfiles.',
+    jumpLink: '#highlights',
+    jumpLabel: 'View $ fastfetch Specs ↓',
+  },
+  {
+    id: 'qemu',
+    label: 'QEMU / KVM',
+    category: 'system',
+    x: 410,
+    y: 215,
+    description: 'virbr0 NAT lab (192.168.122.0/24)',
+    details: 'Isolated Debian guest VMs for defensive Nmap 7.95 auditing and Wireshark packet inspection away from host OS.',
+    jumpLink: '#focus',
+    jumpLabel: 'View Systems Lab ↓',
+  },
+  {
+    id: 'docker',
+    label: 'Postgres · Docker',
+    category: 'system',
+    x: 410,
+    y: 340,
+    description: 'Containerized DBs, Prisma 6 & Redis/B2 S3',
+    details: 'Hosts PostgreSQL, MySQL InnoDB, MongoDB aggregations, and isolated service containers across platforms.',
+    jumpLink: '#focus',
+    jumpLabel: 'View Systems Lab ↓',
+  },
 
-  // Builds & Platforms (Col 3: x: 720)
-  { id: 'releasetrace', label: 'ReleaseTrace', category: 'build', x: 720, y: 70, description: 'Persistent-memory release intelligence agent', details: 'Hindsight Cloud incident memory, Inngest jobs, Groq synthesis with a human confirmation gate.', jumpLink: '#projects', jumpLabel: 'Inspect ReleaseTrace in BUILD ↓' },
-  { id: 'threatdesk', label: 'ThreatDesk', category: 'build', x: 720, y: 170, description: 'Digital risk protection platform', details: 'Deterministic scoring rules with ML evaluation for corporate defensive assets.', jumpLink: '#projects', jumpLabel: 'Inspect ThreatDesk in BUILD ↓' },
-  { id: 'telsa', label: 'TeLSA', category: 'build', x: 720, y: 270, description: 'Production CMS & organizational portal', details: 'Role-based access control, editorial workflows, and legal research taxonomy.', jumpLink: '#projects', jumpLabel: 'Inspect TeLSA in BUILD ↓' },
-  { id: 'diodescan', label: 'DIODESCAN', category: 'build', x: 720, y: 370, description: 'Passive AI threat detection for data diodes', details: 'Monitors unidirectional IP packet flows without active network footprints.', jumpLink: '#projects', jumpLabel: 'Inspect DIODESCAN in BUILD ↓' },
+  // Column 3: Verified Engineering Builds (x: 715)
+  {
+    id: 'releasetrace',
+    label: 'ReleaseTrace',
+    category: 'build',
+    x: 715,
+    y: 70,
+    description: 'Dual-store release intelligence engine (101 tests)',
+    details: 'HMAC-SHA256 webhooks, Inngest jobs, Hindsight Cloud recall, and Groq + Zod synthesis with human control.',
+    jumpLink: '/work/releasetrace',
+    jumpLabel: 'Open Case Study →',
+  },
+  {
+    id: 'threatdesk',
+    label: 'ThreatDesk DRP',
+    category: 'build',
+    x: 715,
+    y: 170,
+    description: 'Brand impersonation & typosquatting detection',
+    details: 'Negative-scoring defensive asset rules + precomputed Python regression evaluator (HacXLerate 2026).',
+    jumpLink: '/work/threatdesk',
+    jumpLabel: 'Open Case Study →',
+  },
+  {
+    id: 'telsa',
+    label: 'TeLSA · Lawyers',
+    category: 'build',
+    x: 715,
+    y: 270,
+    description: 'Live production CMS portals & WordPress ETL',
+    details: 'Next.js 16, Auth.js v5 RBAC, Prisma 6, Backblaze B2 S3 storage & Upstash Redis caching in production.',
+    jumpLink: '/work/telsa',
+    jumpLabel: 'Open Case Study →',
+  },
+  {
+    id: 'diodescan',
+    label: 'DIODESCAN',
+    category: 'build',
+    x: 715,
+    y: 370,
+    description: 'Passive unidirectional IP threat classifier',
+    details: 'Inspects one-way hardware data diode streams using timing variance & statistical flow vectors (SIH26145).',
+    jumpLink: '/work/diodescan',
+    jumpLabel: 'Open Case Study →',
+  },
 
-  // Proof & Credentials (Col 4: x: 990)
-  { id: 'sih', label: 'SIH 2026', category: 'proof', x: 990, y: 135, description: 'Team Leader (Team Sudo) — SIH26145', details: 'National hackathon challenge on passive cyber threat classification.', jumpLink: '#education', jumpLabel: 'View Academic Journey ↓' },
-  { id: 'cgpa', label: '8.88 CGPA', category: 'proof', x: 990, y: 285, description: 'Anna University academic record', details: 'Verified cumulative grade point average progressing into 2nd year Computer Science.', jumpLink: '#about', jumpLabel: 'View College Coordinates ↓' },
+  // Column 4: Credentials & Verified Outcomes (x: 990)
+  {
+    id: 'sih',
+    label: 'SIH 2026 · NTRO',
+    category: 'proof',
+    x: 990,
+    y: 105,
+    description: 'Team Leader (Team Sudo) — Challenge SIH26145',
+    details: 'Led team architecture design for passive unidirectional anomaly detection under NTRO problem constraints.',
+    jumpLink: '#highlights',
+    jumpLabel: 'View Honors ↓',
+  },
+  {
+    id: 'security',
+    label: 'TryHackMe · Lab',
+    category: 'proof',
+    x: 990,
+    y: 225,
+    description: 'Hands-on pentest labs & DRP challenge proof',
+    details: 'Verified TryHackMe & HackerRank practice combined with HacXLerate 2026 Digital Risk Protection build.',
+    jumpLink: '#highlights',
+    jumpLabel: 'View Profiles ↓',
+  },
+  {
+    id: 'cgpa',
+    label: '8.88 CGPA',
+    category: 'proof',
+    x: 990,
+    y: 345,
+    description: 'B.E. CSE (2025–2029) · Anna University',
+    details: '8.88 / 10.00 cumulative GPA across core computer science, Java DBMS/SQL, and systems fundamentals.',
+    jumpLink: '#education',
+    jumpLabel: 'View Academic Record ↓',
+  },
 ];
 
 const LINKS: GraphLink[] = [
@@ -50,16 +182,16 @@ const LINKS: GraphLink[] = [
   { source: 'py', target: 'threatdesk' },
   { source: 'py', target: 'diodescan' },
   { source: 'java', target: 'docker' },
+  { source: 'java', target: 'cgpa' },
   { source: 'debian', target: 'qemu' },
   { source: 'debian', target: 'docker' },
   { source: 'qemu', target: 'threatdesk' },
   { source: 'qemu', target: 'diodescan' },
+  { source: 'qemu', target: 'security' },
   { source: 'docker', target: 'releasetrace' },
-  { source: 'docker', target: 'threatdesk' },
-  { source: 'threatdesk', target: 'sih' },
+  { source: 'docker', target: 'telsa' },
+  { source: 'threatdesk', target: 'security' },
   { source: 'diodescan', target: 'sih' },
-  { source: 'telsa', target: 'cgpa' },
-  { source: 'releasetrace', target: 'cgpa' },
 ];
 
 export default function ConnectionGraph() {
@@ -71,23 +203,30 @@ export default function ConnectionGraph() {
 
   const selectedNode = NODES.find((n) => n.id === selectedId) || NODES[0];
 
-  const connectedNodeIds = new Set<string>();
-  LINKS.forEach((link) => {
-    if (link.source === selectedId) connectedNodeIds.add(link.target);
-    if (link.target === selectedId) connectedNodeIds.add(link.source);
-  });
+  const incomingNodes = LINKS.filter((l) => l.target === selectedId)
+    .map((l) => NODES.find((n) => n.id === l.source))
+    .filter((n): n is GraphNode => Boolean(n));
+
+  const outgoingNodes = LINKS.filter((l) => l.source === selectedId)
+    .map((l) => NODES.find((n) => n.id === l.target))
+    .filter((n): n is GraphNode => Boolean(n));
+
+  const connectedNodeIds = new Set<string>([
+    ...incomingNodes.map((n) => n.id),
+    ...outgoingNodes.map((n) => n.id),
+  ]);
 
   const isDark = theme === 'dark';
   const getCategoryColor = (cat: GraphNode['category']) => {
     switch (cat) {
       case 'language':
-        return isDark ? '#F1EEE8' : '#20252B';
+        return isDark ? '#8CA7C4' : '#3E6389'; // Glacier Steel
       case 'system':
-        return isDark ? '#929BA4' : '#626B73';
+        return isDark ? '#E4E4E7' : '#3F3F46'; // Neutral Platinum/Graphite
       case 'build':
-        return isDark ? '#9C8058' : '#8B6D42';
+        return isDark ? '#E07850' : '#C24D27'; // Basalt Copper
       case 'proof':
-        return isDark ? '#9C8058' : '#8B6D42';
+        return isDark ? '#34D399' : '#059669'; // Emerald
     }
   };
 
@@ -105,32 +244,32 @@ export default function ConnectionGraph() {
   };
 
   return (
-    <section id="graph" className="py-16 sm:py-24 md:py-32 bg-bg-primary transition-colors" aria-label="Interactive Systems Connection Graph">
-      <div className="max-w-[1520px] w-full mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
+    <section id="graph" className="scroll-mt-24 py-10 sm:py-14 bg-transparent transition-colors" aria-label="Interactive Systems Connection Graph">
+      <div className="w-full">
         <ScrollReveal>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 sm:mb-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-6 sm:mb-8">
             <div>
-              <p className="section-number">
-                <span className="w-1.5 h-1.5 rounded-full bg-accent-bronze shadow-[0_0_8px_rgba(156,128,88,0.6)]" />
-                INTERACTIVE CONNECTION GRAPH // ARCHITECTURE ATLAS
+              <p className="section-number text-text-secondary">
+                <span className="w-1.5 h-1.5 rounded-full bg-accent-glacier" />
+                <span className="text-accent-copper font-semibold">03B</span> {"//"} ARCHITECTURE CONNECTION GRAPH
               </p>
-              <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold text-text-primary tracking-tight mb-2">
-                How My Systems Interconnect
+              <h2 className="text-2xl sm:text-3xl font-display font-bold text-text-primary tracking-tight mb-2">
+                How Foundations, Systems &amp; Builds Interconnect
               </h2>
-              <p className="text-xs sm:text-sm text-[#929BA4] max-w-xl leading-relaxed">
-                Click any node to explore how programming foundations feed into isolated Linux testbeds, engineering platforms, and verified credentials.
+              <p className="text-xs sm:text-sm text-text-secondary max-w-xl leading-relaxed">
+                Select any node to trace verified dependencies from programming languages and Debian/KVM labs to shipped software and credentials.
               </p>
             </div>
 
-            {/* View Mode & Filter Controls */}
+            {/* View Mode Toggle */}
             <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex rounded-lg bg-bg-secondary border border-border-subtle p-1 text-xs font-mono">
+              <div className="inline-flex rounded-xl glass-card p-1 text-xs font-mono">
                 <button
                   type="button"
                   onClick={() => setViewMode('graph')}
-                  className={`px-3 py-1 rounded-md transition-all cursor-pointer ${
+                  className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
                     viewMode === 'graph'
-                      ? 'bg-accent-primary text-bg-primary font-semibold shadow-sm'
+                      ? 'bg-text-primary text-bg-primary font-semibold shadow-sm'
                       : 'text-text-secondary hover:text-text-primary'
                   }`}
                   aria-pressed={viewMode === 'graph'}
@@ -140,9 +279,9 @@ export default function ConnectionGraph() {
                 <button
                   type="button"
                   onClick={() => setViewMode('list')}
-                  className={`px-3 py-1 rounded-md transition-all cursor-pointer ${
+                  className={`px-3 py-1 rounded-lg transition-all cursor-pointer ${
                     viewMode === 'list'
-                      ? 'bg-accent-primary text-bg-primary font-semibold shadow-sm'
+                      ? 'bg-text-primary text-bg-primary font-semibold shadow-sm'
                       : 'text-text-secondary hover:text-text-primary'
                   }`}
                   aria-pressed={viewMode === 'list'}
@@ -161,10 +300,10 @@ export default function ConnectionGraph() {
               key={cat}
               type="button"
               onClick={() => setFilterCategory(cat)}
-              className={`px-3 py-1 rounded-lg border transition-all shrink-0 capitalize cursor-pointer ${
+              className={`px-3.5 py-1.5 rounded-xl border transition-all shrink-0 capitalize cursor-pointer ${
                 filterCategory === cat
-                  ? 'border-accent-bronze bg-bg-secondary text-text-primary font-bold shadow-sm'
-                  : 'border-border-subtle bg-bg-card text-text-secondary hover:text-text-primary'
+                  ? 'border-text-primary bg-text-primary text-bg-primary font-semibold shadow-sm'
+                  : 'glass-card text-text-secondary hover:text-text-primary'
               }`}
             >
               {cat === 'all' ? 'All Interconnections' : `${cat}s`}
@@ -174,38 +313,41 @@ export default function ConnectionGraph() {
 
         {/* Visual Graph View */}
         {viewMode === 'graph' ? (
-          <div className={`corner-hud glass-card border border-border-card p-4 sm:p-6 relative overflow-hidden rounded-2xl mb-6 bg-bg-card/95 transition-all ${
+          <div className={`corner-hud glass-card p-4 sm:p-6 relative overflow-hidden rounded-2xl mb-6 transition-all ${
             renderMode === '3d'
-              ? 'shadow-[0_20px_50px_rgba(0,0,0,0.4),0_0_24px_rgba(156,128,88,0.15)] ring-1 ring-accent-bronze/20'
+              ? isDark
+                ? 'shadow-[0_24px_60px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.12)]'
+                : 'shadow-[0_20px_50px_rgba(9,9,11,0.10),inset_0_1px_0_rgba(255,255,255,0.9)]'
               : ''
           }`}>
             <svg
-              viewBox="0 0 1100 440"
+              viewBox="0 0 1110 430"
               className="w-full h-auto select-none"
               style={{ minHeight: '340px' }}
               role="img"
-              aria-label="Interactive graph of technologies, systems, and projects"
+              aria-label="Interactive graph of technologies, systems, builds, and credentials"
             >
               <defs>
                 <linearGradient id={`${gradientId}-line`} x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor={isDark ? '#9C8058' : '#8B6D42'} stopOpacity="0.95" />
-                  <stop offset="100%" stopColor={isDark ? '#F1EEE8' : '#20252B'} stopOpacity="0.95" />
+                  <stop offset="0%" stopColor={isDark ? '#8CA7C4' : '#3E6389'} stopOpacity="0.95" />
+                  <stop offset="55%" stopColor={isDark ? '#E07850' : '#C24D27'} stopOpacity="0.95" />
+                  <stop offset="100%" stopColor={isDark ? '#34D399' : '#059669'} stopOpacity="0.95" />
                 </linearGradient>
               </defs>
 
               {/* Background Reference Grid & Column Guidelines */}
-              <g opacity={isDark ? 0.12 : 0.08}>
-                <line x1="265" y1="20" x2="265" y2="420" stroke={isDark ? '#343A40' : '#D6D0C4'} strokeDasharray="4 4" />
-                <line x1="565" y1="20" x2="565" y2="420" stroke={isDark ? '#343A40' : '#D6D0C4'} strokeDasharray="4 4" />
-                <line x1="855" y1="20" x2="855" y2="420" stroke={isDark ? '#343A40' : '#D6D0C4'} strokeDasharray="4 4" />
+              <g opacity={isDark ? 0.16 : 0.24}>
+                <line x1="265" y1="20" x2="265" y2="410" stroke={isDark ? '#27272A' : '#CBD0DA'} strokeDasharray="4 4" />
+                <line x1="560" y1="20" x2="560" y2="410" stroke={isDark ? '#27272A' : '#CBD0DA'} strokeDasharray="4 4" />
+                <line x1="855" y1="20" x2="855" y2="410" stroke={isDark ? '#27272A' : '#CBD0DA'} strokeDasharray="4 4" />
               </g>
 
               {/* Column Category Headers */}
-              <g opacity="0.6" className="font-mono text-[9px] uppercase tracking-wider" fill={isDark ? '#929BA4' : '#626B73'}>
-                <text x="120" y="25" textAnchor="middle">01 // LANGUAGES</text>
-                <text x="410" y="25" textAnchor="middle">02 // SYSTEMS &amp; LINUX</text>
-                <text x="720" y="25" textAnchor="middle">03 // BUILDS &amp; PLATFORMS</text>
-                <text x="990" y="25" textAnchor="middle">04 // VERIFIED PROOF</text>
+              <g opacity="0.78" className="font-mono text-[9px] uppercase tracking-wider" fill={isDark ? '#A1A1AA' : '#484852'}>
+                <text x="120" y="24" textAnchor="middle">01 // FOUNDATIONS</text>
+                <text x="410" y="24" textAnchor="middle">02 // SYSTEMS &amp; LAB</text>
+                <text x="715" y="24" textAnchor="middle">03 // PLATFORMS</text>
+                <text x="990" y="24" textAnchor="middle">04 // VERIFIED PROOF</text>
               </g>
 
               {/* Graph Edges */}
@@ -230,11 +372,11 @@ export default function ConnectionGraph() {
                     stroke={
                       isConnected
                         ? `url(#${gradientId}-line)`
-                        : isDark ? '#343A40' : '#D6D0C4'
+                        : isDark ? '#27272A' : '#C8CCD6'
                     }
                     strokeWidth={isConnected ? 2.5 : 1.2}
                     strokeDasharray={isConnected ? undefined : '3 3'}
-                    opacity={!isFiltered ? 0.08 : isConnected ? 1 : 0.4}
+                    opacity={!isFiltered ? 0.08 : isConnected ? 1 : 0.45}
                     className={isConnected ? 'graph-edge-active transition-all duration-300' : 'transition-all duration-300'}
                   />
                 );
@@ -271,18 +413,18 @@ export default function ConnectionGraph() {
                         <circle
                           cx={node.x}
                           cy={node.y}
-                          r={34}
-                          fill="#9C8058"
-                          opacity={0.15}
+                          r={33}
+                          fill={baseColor}
+                          opacity={0.14}
                           className="animate-pulse"
                         />
                         <circle
                           cx={node.x}
                           cy={node.y}
-                          r={28}
+                          r={27}
                           fill="none"
-                          stroke="#9C8058"
-                          strokeOpacity={0.45}
+                          stroke={baseColor}
+                          strokeOpacity={0.5}
                           strokeWidth={1}
                         />
                       </>
@@ -292,16 +434,17 @@ export default function ConnectionGraph() {
                     <circle
                       cx={node.x}
                       cy={node.y}
-                      r={isSelected ? 22 : isConnected ? 19 : 17}
-                      fill={isDark ? '#121923' : '#FFFFFF'}
+                      r={isSelected ? 21 : isConnected ? 18 : 16}
+                      fill={isDark ? '#121216' : '#FFFFFF'}
                       stroke={
                         isSelected
-                          ? isDark ? '#9C8058' : '#8B6D42'
+                          ? baseColor
                           : isConnected
-                          ? isDark ? '#F1EEE8' : '#20252B'
-                          : isDark ? '#343A40' : '#D6D0C4'
+                          ? baseColor
+                          : isDark ? '#2E2E36' : '#CBD0DA'
                       }
-                      strokeWidth={isSelected ? 2.5 : isConnected ? 2 : 1.5}
+                      strokeOpacity={isSelected ? 1 : isConnected ? 0.65 : 1}
+                      strokeWidth={isSelected ? 2.5 : isConnected ? 1.8 : 1.5}
                       className="transition-all duration-300"
                     />
 
@@ -315,13 +458,16 @@ export default function ConnectionGraph() {
 
                     {/* Node Label Pill Background */}
                     <rect
-                      x={node.x - 48}
-                      y={node.y + 25}
-                      width={96}
-                      height={18}
-                      rx={9}
-                      fill={isDark ? '#090D12' : '#F3F0E9'}
-                      opacity={0.88}
+                      x={node.x - 58}
+                      y={node.y + 24}
+                      width={116}
+                      height={19}
+                      rx={9.5}
+                      fill={isDark ? '#09090B' : '#FFFFFF'}
+                      fillOpacity={0.9}
+                      stroke={isSelected ? baseColor : isDark ? '#27272A' : '#E4E4E7'}
+                      strokeOpacity={isSelected ? 0.55 : 1}
+                      strokeWidth={0.75}
                       className="pointer-events-none"
                     />
 
@@ -330,7 +476,7 @@ export default function ConnectionGraph() {
                       x={node.x}
                       y={node.y + 37}
                       textAnchor="middle"
-                      fill={isSelected ? (isDark ? '#F1EEE8' : '#20252B') : isConnected ? (isDark ? '#9C8058' : '#8B6D42') : (isDark ? '#929BA4' : '#626B73')}
+                      fill={isSelected ? (isDark ? '#F8F8FA' : '#09090B') : isConnected ? (isDark ? '#E4E4E7' : '#18181B') : (isDark ? '#A1A1AA' : '#484852')}
                       fontSize="10"
                       fontFamily="var(--font-mono)"
                       fontWeight={isSelected ? '700' : '500'}
@@ -347,62 +493,127 @@ export default function ConnectionGraph() {
           /* Accessible List View Fallback */
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
             {NODES.filter((n) => filterCategory === 'all' || n.category === filterCategory).map((node) => (
-              <button
+              <motion.button
                 key={node.id}
                 type="button"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={() => setSelectedId(node.id)}
-                className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
+                className={`p-3.5 rounded-xl border text-left transition-all cursor-pointer glass-card ${
                   selectedId === node.id
-                    ? 'border-accent-bronze bg-bg-secondary shadow-md'
-                    : 'border-border-subtle bg-bg-card hover:border-accent-bronze/50'
+                    ? 'border-text-primary ring-1 ring-text-primary/25'
+                    : 'border-border-subtle hover:border-border-hover'
                 }`}
               >
-                <div className="flex items-center justify-between mb-1">
-                  <span className="text-xs font-mono font-bold text-text-primary">{node.label}</span>
-                  <span className="text-[10px] font-mono text-accent-bronze">{getCategoryLabel(node.category)}</span>
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-text-primary truncate">
+                    <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: getCategoryColor(node.category) }} />
+                    {node.label}
+                  </span>
+                  <span className="text-[10px] font-mono text-text-secondary shrink-0">{getCategoryLabel(node.category).split(' ')[0]}</span>
                 </div>
                 <p className="text-xs text-text-secondary font-mono line-clamp-2">{node.description}</p>
-              </button>
+              </motion.button>
             ))}
           </div>
         )}
 
-        {/* Selected Node Telemetry HUD Card (Wide, punchy, scannable) */}
+        {/* Selected Node Telemetry HUD Card with Smooth AnimatePresence Crossfade */}
         <ProjectCard3D intensity={3}>
-        <div className="corner-hud p-5 sm:p-6 rounded-2xl bg-bg-card border border-border-subtle shadow-card">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-border-subtle">
-            <div>
-              <div className="flex items-center gap-2 mb-1">
-                <span className="text-xs font-mono uppercase px-2 py-0.5 rounded bg-bg-secondary border border-border-subtle text-accent-bronze">
-                  {getCategoryLabel(selectedNode.category)}
-                </span>
-                <span className="text-xs font-mono text-text-secondary">Node ID: {selectedNode.id}</span>
+        <div className="corner-hud glass-card p-5 sm:p-6 rounded-2xl overflow-hidden">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={selectedNode.id}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.18, ease: 'easeOut' }}
+            >
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-border-subtle">
+                <div>
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-mono uppercase px-2 py-0.5 rounded bg-bg-secondary border border-border-subtle text-text-primary">
+                      <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: getCategoryColor(selectedNode.category) }} />
+                      {getCategoryLabel(selectedNode.category)}
+                    </span>
+                    <span className="text-xs font-mono text-text-secondary">
+                      {connectedNodeIds.size} {connectedNodeIds.size === 1 ? 'link' : 'links'}
+                    </span>
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-display font-bold text-text-primary">
+                    {selectedNode.label}
+                  </h3>
+                </div>
+
+                {selectedNode.jumpLink && selectedNode.jumpLabel && (
+                  <a
+                    href={selectedNode.jumpLink}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-bg-secondary/90 border border-border-subtle text-xs font-mono text-text-primary hover:border-accent-copper transition-colors self-start md:self-auto shadow-sm"
+                  >
+                    <span>{selectedNode.jumpLabel}</span>
+                  </a>
+                )}
               </div>
-              <h3 className="text-xl sm:text-2xl font-display font-bold text-text-primary">
-                {selectedNode.label}
-              </h3>
-            </div>
 
-            {selectedNode.jumpLink && selectedNode.jumpLabel && (
-              <a
-                href={selectedNode.jumpLink}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-bg-primary border border-border-subtle text-xs font-mono text-text-primary hover:border-accent-bronze transition-colors self-start md:self-auto shadow-sm"
-              >
-                <span>{selectedNode.jumpLabel}</span>
-              </a>
-            )}
-          </div>
+              <div className="grid md:grid-cols-2 gap-4 py-4 text-xs font-mono border-b border-border-subtle/70">
+                <div>
+                  <p className="text-text-tertiary uppercase mb-1">Core Role</p>
+                  <p className="text-text-primary leading-relaxed">{selectedNode.description}</p>
+                </div>
+                <div>
+                  <p className="text-text-tertiary uppercase mb-1">Verified System Integration</p>
+                  <p className="text-text-secondary leading-relaxed">{selectedNode.details}</p>
+                </div>
+              </div>
 
-          <div className="grid md:grid-cols-2 gap-4 pt-4 text-xs font-mono">
-            <div>
-              <p className="text-accent-bronze uppercase mb-1">Core Functionality</p>
-              <p className="text-text-primary">{selectedNode.description}</p>
-            </div>
-            <div>
-              <p className="text-accent-bronze uppercase mb-1">Architectural Integration</p>
-              <p className="text-text-secondary">{selectedNode.details}</p>
-            </div>
-          </div>
+              {/* Interactive Upstream / Downstream Dependency Chips */}
+              <div className="grid sm:grid-cols-2 gap-4 pt-4 text-xs font-mono">
+                <div>
+                  <p className="text-[10px] uppercase tracking-wider text-text-tertiary mb-2">
+                    Built On / Fed By ({incomingNodes.length})
+                  </p>
+                  {incomingNodes.length > 0 ? (
+                    <div className="flex flex-wrap gap-1.5">
+                      {incomingNodes.map((n) => (
+                        <button
+                          key={n.id}
+                          type="button"
+                          onClick={() => setSelectedId(n.id)}
+                          className="px-2.5 py-1 rounded-lg bg-bg-secondary/90 border border-border-subtle hover:border-text-primary text-text-primary transition-colors cursor-pointer"
+                        >
+                          ← {n.label}
+                        </button>
+                      ))}
+                    </div>
+                  ) : (
+                    <span className="text-text-tertiary">Foundational layer</span>
+                  )}
+                </div>
+
+                <div>
+                  <p className="text-[10px] uppercase tracking-wider text-text-tertiary mb-2">
+                    Powers / Feeds Into ({outgoingNodes.length})
+                  </p>
+                  {outgoingNodes.length > 0 ? (
+                    <div className="flex flex-wrap gap-1.5">
+                      {outgoingNodes.map((n) => (
+                        <button
+                          key={n.id}
+                          type="button"
+                          onClick={() => setSelectedId(n.id)}
+                          className="px-2.5 py-1 rounded-lg bg-bg-secondary/90 border border-border-subtle hover:border-text-primary text-text-primary transition-colors cursor-pointer"
+                        >
+                          {n.label} →
+                        </button>
+                      ))}
+                    </div>
+                  ) : (
+                    <span className="text-text-tertiary">Verified terminal proof</span>
+                  )}
+                </div>
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
         </ProjectCard3D>
       </div>

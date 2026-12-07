@@ -107,25 +107,19 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
 
         {/* Visual Architecture Mockup Canvas */}
         <div
-          className="my-12 rounded-3xl p-8 md:p-12 border border-white/15 text-[#F4F1EA] shadow-2xl overflow-hidden"
-          style={{ backgroundColor: project.accentBg }}
+          className="my-12 rounded-3xl p-8 md:p-12 bg-[#0B0B0E]/92 backdrop-blur-2xl border border-white/15 text-[#F8F8FA] shadow-[0_24px_60px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.16)] overflow-hidden"
         >
           <div className="flex items-center justify-between pb-6 mb-8 border-b border-white/10">
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
-              <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
-              <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
-              <span className="ml-3 font-mono text-xs text-[#949DA8]">
+              <span className="w-2.5 h-2.5 rounded-full bg-white/30" />
+              <span className="w-2.5 h-2.5 rounded-full bg-white/30" />
+              <span className="w-2.5 h-2.5 rounded-full bg-white/30" />
+              <span className="ml-3 font-mono text-xs text-[#A1A1AA]">
                 {project.previewDomain}
               </span>
             </div>
             <span
-              className="px-3 py-1 rounded-full font-mono text-[11px] border"
-              style={{
-                borderColor: `${project.accentColor}55`,
-                color: project.accentColor,
-                backgroundColor: `${project.accentColor}15`,
-              }}
+              className="px-3 py-1 rounded-full font-mono text-[11px] border border-white/25 text-[#F8F8FA] bg-white/10"
             >
               {project.badge}
             </span>
@@ -138,26 +132,25 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
                 className="rounded-2xl p-5 bg-white/[0.04] border border-white/10"
               >
                 <div
-                  className="font-mono text-[10px] uppercase tracking-[0.2em] mb-2"
-                  style={{ color: project.accentColor }}
+                  className="font-mono text-[10px] uppercase tracking-[0.2em] mb-2 text-[#A1A1AA]"
                 >
                   Stage 0{idx + 1}
                 </div>
-                <div className="font-display text-lg font-medium text-white">
+                <div className="font-display text-lg font-medium text-[#F8F8FA]">
                   {node}
                 </div>
               </div>
             ))}
           </div>
 
-          <div className="p-4 rounded-xl bg-black/30 border border-white/10 font-mono text-xs text-[#EAE5DC] overflow-x-auto whitespace-nowrap">
+          <div className="p-4 rounded-xl bg-black/35 border border-white/10 font-mono text-xs text-[#F8F8FA] overflow-x-auto whitespace-nowrap">
             {project.dataFlow}
           </div>
         </div>
 
         {/* Editorial Case Study Details */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-          <div className="p-7 rounded-2xl bg-bg-card border border-border-subtle/80">
+          <div className="p-7 rounded-2xl glass-card">
             <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-accent-bronze mb-3">
               Overview &amp; Problem
             </h2>
@@ -169,14 +162,14 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             </p>
           </div>
 
-          <div className="p-7 rounded-2xl bg-bg-card border border-border-subtle/80">
+          <div className="p-7 rounded-2xl glass-card">
             <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-accent-bronze mb-3">
               Architecture &amp; Hardest Hurdle
             </h2>
             <p className="text-text-secondary leading-relaxed mb-4">
               {project.architecture}
             </p>
-            <div className="p-4 rounded-xl bg-bg-secondary border border-border-subtle/60">
+            <div className="p-4 rounded-xl bg-bg-secondary/80 border border-border-subtle/60">
               <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-text-tertiary mb-1">
                 Engineering Hurdle
               </div>
@@ -195,7 +188,10 @@ export default async function ProjectCaseStudyPage({ params }: PageProps) {
             <ul className="space-y-3 text-sm text-text-secondary">
               {project.keyFeatures.map((feat) => (
                 <li key={feat} className="flex items-start gap-2.5">
-                  <span className="text-accent-bronze mt-0.5">✦</span>
+                  <span
+                    className="w-1.5 h-1.5 rounded-full bg-accent-bronze mt-2 shrink-0"
+                    aria-hidden="true"
+                  />
                   <span>{feat}</span>
                 </li>
               ))}

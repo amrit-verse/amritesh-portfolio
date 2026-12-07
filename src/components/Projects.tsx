@@ -35,18 +35,25 @@ export default function Projects() {
     };
   }, []);
 
+  const applyPreviewTransform = (clientX: number, clientY: number) => {
+    if (!previewRef.current) return;
+    const vw = typeof window !== "undefined" ? window.innerWidth : 1440;
+    const vh = typeof window !== "undefined" ? window.innerHeight : 900;
+    const clampedX = Math.max(210, Math.min(vw - 210, clientX));
+    const clampedY = Math.max(210, Math.min(vh - 170, clientY));
+    previewRef.current.style.transform = `translate3d(${clampedX}px, ${clampedY}px, 0) translate(-50%, -56%)`;
+  };
+
   useEffect(() => {
     if (hoveredProject && previewRef.current) {
       const { x, y } = lastCursorRef.current;
-      previewRef.current.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -56%)`;
+      applyPreviewTransform(x, y);
     }
   }, [hoveredProject]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     lastCursorRef.current = { x: e.clientX, y: e.clientY };
-    if (previewRef.current) {
-      previewRef.current.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -56%)`;
-    }
+    applyPreviewTransform(e.clientX, e.clientY);
   };
 
   const filtered = PROJECTS_DATA.filter((p) =>
@@ -62,8 +69,8 @@ export default function Projects() {
       <ScrollReveal>
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
-            <span className="inline-block font-mono text-[11px] uppercase tracking-[0.22em] text-accent-bronze mb-3">
-              02 {"//"} Recent Work
+            <span className="inline-block font-mono text-[11px] uppercase tracking-[0.22em] text-text-secondary mb-3">
+              <span className="text-accent-copper font-semibold">02</span> {"//"} Recent Work
             </span>
             <h2 className="font-display text-3xl md:text-5xl font-medium tracking-tight text-text-primary">
               Selected Engineering Builds
@@ -129,7 +136,10 @@ export default function Projects() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ type: "spring", stiffness: 280, damping: 26 }}
             whileTap={{ scale: 0.992 }}
-            onMouseEnter={() => setHoveredProject(project)}
+            onMouseEnter={(e) => {
+              lastCursorRef.current = { x: e.clientX, y: e.clientY };
+              setHoveredProject(project);
+            }}
             onClick={() => setSelectedProject(project)}
             role="button"
             tabIndex={0}
@@ -143,11 +153,11 @@ export default function Projects() {
           >
             {/* Left: Number + Title */}
             <div className="flex items-baseline gap-4 md:gap-7 transition-transform duration-300 ease-out group-hover:translate-x-2.5">
-              <span className="font-mono text-xs text-accent-bronze">
+              <span className="font-mono text-xs text-text-tertiary group-hover:text-accent-copper transition-colors">
                 {project.number}
               </span>
               <div>
-                <h3 className="font-display text-2xl sm:text-3xl md:text-[2.65rem] font-medium tracking-tight text-text-primary group-hover:text-accent-bronze transition-colors">
+                <h3 className="font-display text-2xl sm:text-3xl md:text-[2.65rem] font-medium tracking-tight text-text-primary group-hover:text-accent-copper transition-colors">
                   {project.name}
                 </h3>
                 <p className="text-sm text-text-secondary mt-1.5 md:hidden">
@@ -168,7 +178,7 @@ export default function Projects() {
               </div>
               <span
                 aria-hidden="true"
-                className="w-9 h-9 rounded-full border border-border-subtle flex items-center justify-center text-xs text-text-secondary group-hover:border-accent-bronze group-hover:bg-accent-bronze group-hover:text-white transition-all shrink-0"
+                className="w-9 h-9 rounded-full border border-border-subtle flex items-center justify-center text-xs text-text-secondary group-hover:border-accent-copper group-hover:bg-accent-copper group-hover:text-white transition-all shrink-0"
               >
                 ↗
               </span>
@@ -178,90 +188,84 @@ export default function Projects() {
       </div>
 
       {/* ── Dennis-style Floating 16:10 Visual Blueprint Preview Card ── */}
-      <AnimatePresence>
-        {hoveredProject && (
-          <motion.div
-            ref={previewRef}
-            key="hover-preview-card"
-            aria-hidden="true"
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.9 }}
-            transition={{ type: "spring", stiffness: 360, damping: 26 }}
-            className="hidden lg:flex fixed top-0 left-0 z-30 pointer-events-none w-[360px] rounded-2xl p-5 flex-col justify-between shadow-[0_28px_70px_rgba(0,0,0,0.65)] border border-white/15 text-[#F4F1EA] will-change-transform"
-            style={{
-              backgroundColor: hoveredProject.accentBg,
-            }}
-          >
-            {/* Mini Browser/Terminal Chrome */}
-            <div className="flex items-center justify-between pb-3 mb-3.5 border-b border-white/10">
-              <div className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-white/25" />
-                <span className="w-2 h-2 rounded-full bg-white/25" />
-                <span className="ml-1.5 font-mono text-[10px] text-[#949DA8] truncate max-w-[175px]">
-                  {hoveredProject.previewDomain}
+      <div
+        ref={previewRef}
+        aria-hidden="true"
+        className="hidden lg:block fixed top-0 left-0 z-30 pointer-events-none will-change-transform"
+        style={{ transform: "translate3d(720px, 340px, 0) translate(-50%, -56%)" }}
+      >
+        <AnimatePresence>
+          {hoveredProject && (
+            <motion.div
+              key={hoveredProject.slug}
+              initial={{ opacity: 0, scale: 0.92 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.92 }}
+              transition={{ type: "spring", stiffness: 380, damping: 28 }}
+              className="w-[360px] rounded-2xl p-5 flex flex-col justify-between bg-[#0B0B0E]/88 backdrop-blur-2xl shadow-[0_28px_70px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.16)] border border-white/15 text-[#F8F8FA]"
+            >
+              {/* Mini Browser/Terminal Chrome */}
+              <div className="flex items-center justify-between pb-3 mb-3.5 border-b border-white/10">
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-[#E07850]/85" />
+                  <span className="w-2 h-2 rounded-full bg-[#8CA7C4]/85" />
+                  <span className="ml-1.5 font-mono text-[10px] text-[#A1A1AA] truncate max-w-[175px]">
+                    {hoveredProject.previewDomain}
+                  </span>
+                </div>
+                <span
+                  className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full font-mono text-[9px] uppercase tracking-wider border border-[#8CA7C4]/35 text-[#F8F8FA] bg-[#8CA7C4]/10"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#34D399]" />
+                  {hoveredProject.badge}
                 </span>
               </div>
-              <span
-                className="px-2 py-0.5 rounded-full font-mono text-[9px] uppercase tracking-wider border"
-                style={{
-                  borderColor: `${hoveredProject.accentColor}50`,
-                  color: hoveredProject.accentColor,
-                  backgroundColor: `${hoveredProject.accentColor}18`,
-                }}
-              >
-                {hoveredProject.badge}
-              </span>
-            </div>
 
-            {/* 3-Node Live Pipeline Schematic + Centered View Circle */}
-            <div className="relative rounded-xl bg-black/30 border border-white/10 p-3.5 mb-3.5">
-              <div className="grid grid-cols-3 gap-2">
-                {hoveredProject.previewNodes.map((node, i) => (
-                  <div
-                    key={node}
-                    className="rounded-lg bg-white/[0.04] border border-white/10 p-2"
-                  >
+              {/* 3-Node Live Pipeline Schematic + Centered View Circle */}
+              <div className="relative rounded-xl bg-white/[0.04] border border-white/12 p-3.5 mb-3.5">
+                <div className="grid grid-cols-3 gap-2">
+                  {hoveredProject.previewNodes.map((node, i) => (
                     <div
-                      className="font-mono text-[8px] uppercase tracking-wider mb-1"
-                      style={{ color: hoveredProject.accentColor }}
+                      key={node}
+                      className="rounded-lg bg-white/[0.05] border border-white/12 p-2"
                     >
-                      0{i + 1}
+                      <div className="font-mono text-[8px] uppercase tracking-wider mb-1 text-[#8CA7C4]">
+                        0{i + 1}
+                      </div>
+                      <div className="font-mono text-[10px] text-[#F8F8FA] leading-tight line-clamp-2">
+                        {node}
+                      </div>
                     </div>
-                    <div className="font-mono text-[10px] text-white leading-tight line-clamp-2">
-                      {node}
-                    </div>
-                  </div>
+                  ))}
+                </div>
+
+                <div className="mt-2.5 flex items-center justify-between gap-2">
+                  <p className="text-[11px] text-[#A1A1AA] line-clamp-2 leading-snug">
+                    {hoveredProject.tagline}
+                  </p>
+                  <span
+                    className="shrink-0 w-11 h-11 rounded-full font-mono text-[10px] font-semibold flex items-center justify-center bg-[#E07850] text-white shadow-lg"
+                  >
+                    View
+                  </span>
+                </div>
+              </div>
+
+              {/* Bottom Tech Stack */}
+              <div className="flex flex-wrap gap-1.5">
+                {hoveredProject.techPreview.slice(0, 3).map((t) => (
+                  <span
+                    key={t}
+                    className="px-2 py-0.5 rounded-full bg-white/[0.09] font-mono text-[10px] text-[#F8F8FA]/85"
+                  >
+                    {t}
+                  </span>
                 ))}
               </div>
-
-              <div className="mt-2.5 flex items-center justify-between gap-2">
-                <p className="text-[11px] text-[#B8C0CA] line-clamp-2 leading-snug">
-                  {hoveredProject.tagline}
-                </p>
-                <span
-                  className="shrink-0 w-11 h-11 rounded-full font-mono text-[10px] font-medium flex items-center justify-center text-[#0B0E14] shadow-lg"
-                  style={{ backgroundColor: hoveredProject.accentColor }}
-                >
-                  View
-                </span>
-              </div>
-            </div>
-
-            {/* Bottom Tech Stack */}
-            <div className="flex flex-wrap gap-1.5">
-              {hoveredProject.techPreview.slice(0, 3).map((t) => (
-                <span
-                  key={t}
-                  className="px-2 py-0.5 rounded-full bg-white/[0.08] font-mono text-[10px] text-[#F4F1EA]/85"
-                >
-                  {t}
-                </span>
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
 
       {/* ── Dennis-style "More Work" Magnetic Pill Button ── */}
       <div className="mt-14 flex justify-center">
@@ -274,7 +278,7 @@ export default function Projects() {
               setShowAll((prev) => !prev);
               setFilter("all");
             }}
-            className="btn-fill-circle inline-flex items-center gap-3 px-8 py-4 rounded-full border border-border-subtle bg-bg-card hover:text-white text-text-primary font-display text-base font-medium transition-colors cursor-pointer shadow-sm"
+            className="btn-fill-circle inline-flex items-center gap-3 px-8 py-4 rounded-full border border-border-subtle bg-bg-glass-card backdrop-blur-xl hover:text-white text-text-primary font-display text-base font-medium transition-colors cursor-pointer shadow-sm"
           >
             <span>{showAll ? "Show featured only" : "More work"}</span>
             <span className="font-mono text-xs opacity-65">
@@ -306,12 +310,12 @@ export default function Projects() {
               exit={{ opacity: 0, y: 14, scale: 0.96 }}
               transition={{ type: "spring", stiffness: 320, damping: 28 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-3xl max-h-[88vh] overflow-y-auto rounded-2xl bg-bg-card border border-border-subtle p-6 sm:p-10 shadow-2xl"
+              className="relative w-full max-w-3xl max-h-[88vh] overflow-y-auto rounded-2xl bg-bg-glass-card backdrop-blur-2xl border border-border-subtle p-6 sm:p-10 shadow-hud"
             >
               <div className="flex items-start justify-between gap-4 pb-6 border-b border-border-subtle/70">
                 <div>
-                  <div className="font-mono text-xs uppercase tracking-[0.2em] text-accent-bronze mb-2">
-                    {selectedProject.number} {"//"} {selectedProject.badge}
+                  <div className="font-mono text-xs uppercase tracking-[0.2em] text-text-secondary mb-2">
+                    <span className="text-accent-copper font-semibold">{selectedProject.number}</span> {"//"} {selectedProject.badge}
                   </div>
                   <h3
                     id="project-modal-title"
@@ -329,7 +333,7 @@ export default function Projects() {
                   whileTap={{ scale: 0.9 }}
                   onClick={() => setSelectedProject(null)}
                   aria-label="Close project details"
-                  className="w-9 h-9 rounded-full border border-border-subtle flex items-center justify-center text-text-secondary hover:text-text-primary hover:border-accent-bronze transition-colors cursor-pointer shrink-0"
+                  className="w-9 h-9 rounded-full border border-border-subtle flex items-center justify-center text-text-secondary hover:text-text-primary hover:border-accent-copper transition-colors cursor-pointer shrink-0"
                 >
                   ✕
                 </motion.button>
@@ -338,7 +342,7 @@ export default function Projects() {
               <div className="py-6 space-y-6 text-sm leading-relaxed">
                 {/* Data Flow Blueprint */}
                 <div className="p-4 rounded-xl bg-bg-secondary border border-border-subtle/70">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent-bronze mb-2">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent-glacier mb-2">
                     System Architecture Flow
                   </div>
                   <div className="font-mono text-xs text-text-primary overflow-x-auto whitespace-nowrap py-1">
@@ -355,13 +359,13 @@ export default function Projects() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="p-4 rounded-xl bg-bg-secondary/60 border border-border-subtle/50">
-                    <h4 className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent-bronze mb-2">
+                    <h4 className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent-glacier mb-2">
                       Why I Built It
                     </h4>
                     <p className="text-text-secondary">{selectedProject.whyIBuiltIt}</p>
                   </div>
                   <div className="p-4 rounded-xl bg-bg-secondary/60 border border-border-subtle/50">
-                    <h4 className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent-bronze mb-2">
+                    <h4 className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent-copper mb-2">
                       Hardest Engineering Hurdle
                     </h4>
                     <p className="text-text-secondary">{selectedProject.hardestPart}</p>
@@ -375,7 +379,10 @@ export default function Projects() {
                   <ul className="space-y-1.5 text-text-secondary">
                     {selectedProject.keyFeatures.map((feat) => (
                       <li key={feat} className="flex items-start gap-2.5">
-                        <span className="text-accent-bronze mt-0.5">✦</span>
+                        <span
+                          className="w-1.5 h-1.5 rounded-full bg-accent-glacier mt-2 shrink-0"
+                          aria-hidden="true"
+                        />
                         <span>{feat}</span>
                       </li>
                     ))}
@@ -416,7 +423,7 @@ export default function Projects() {
                       href={selectedProject.liveDemo}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-5 py-2.5 rounded-full border border-accent-bronze text-accent-bronze font-mono text-xs hover:bg-accent-bronze hover:text-white transition-colors"
+                      className="px-5 py-2.5 rounded-full border border-accent-copper text-accent-copper font-mono text-xs hover:bg-accent-copper hover:text-white transition-colors"
                     >
                       Open Live Demo ↗
                     </a>

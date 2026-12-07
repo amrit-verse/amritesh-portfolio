@@ -21,13 +21,13 @@ interface GitHubRepo {
 }
 
 const LANG_COLORS: Record<string, string> = {
-  JavaScript: "#f1e05a",
-  TypeScript: "#3178c6",
-  Python: "#3572A5",
-  Java: "#b07219",
-  HTML: "#e34c26",
-  CSS: "#563d7c",
-  Shell: "#89e051",
+  JavaScript: "#A1A1AA",
+  TypeScript: "#8CA7C4",
+  Python: "#34D399",
+  Java: "#E07850",
+  HTML: "#6B6B76",
+  CSS: "#5E5E66",
+  Shell: "#34D399",
 };
 
 const CACHE_KEY_USER = "gh-user";
@@ -172,21 +172,21 @@ export default function GitHubActivity() {
         <ScrollReveal>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
-              <span className="inline-block font-mono text-[11px] uppercase tracking-[0.22em] text-accent-bronze mb-3">
-                04B // Live Stats
+              <span className="inline-block font-mono text-[11px] uppercase tracking-[0.22em] text-text-secondary mb-3">
+                <span className="text-accent-copper font-semibold">04B</span> {"//"} Live Stats
               </span>
               <h2 id="github-title" className="font-display text-3xl md:text-4xl font-medium tracking-tight text-text-primary mb-2">
                 GitHub Activity
               </h2>
               <p className="text-text-secondary text-sm max-w-2xl leading-relaxed">
-                Live feed connected to <a href="https://github.com/amrit-verse" target="_blank" rel="noopener noreferrer" className="text-text-primary hover:text-accent-bronze hover:underline font-mono">@amrit-verse</a>.
+                Live feed connected to <a href="https://github.com/amrit-verse" target="_blank" rel="noopener noreferrer" className="text-text-primary hover:text-accent-glacier hover:underline font-mono">@amrit-verse</a>.
               </p>
             </div>
 
             {/* Auto-Updating Live Badge & Manual Refresh Button */}
             <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-bg-primary border border-border-subtle text-[0.6875rem] font-mono text-accent-bronze">
-                <span className="w-1.5 h-1.5 rounded-full bg-accent-bronze animate-pulse-dot" />
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-bg-glass-card backdrop-blur-md border border-accent-emerald/35 text-[0.6875rem] font-mono text-accent-emerald">
+                <span className="w-1.5 h-1.5 rounded-full bg-accent-emerald animate-pulse-dot" />
                 Live Sync
               </span>
               <button
@@ -259,7 +259,7 @@ export default function GitHubActivity() {
                 {[
                   {
                     icon: (
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5 text-[#9C8058]" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5 text-accent-bronze" aria-hidden="true">
                         <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
                       </svg>
                     ),
@@ -268,7 +268,7 @@ export default function GitHubActivity() {
                   },
                   {
                     icon: (
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5 text-[#9C8058]" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5 text-accent-bronze" aria-hidden="true">
                         <polyline points="16 18 22 12 16 6" />
                         <polyline points="8 6 2 12 8 18" />
                       </svg>
@@ -278,7 +278,7 @@ export default function GitHubActivity() {
                   },
                   {
                     icon: (
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5 text-[#9C8058]" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5 text-accent-bronze" aria-hidden="true">
                         <circle cx="12" cy="12" r="10" />
                         <line x1="2" y1="12" x2="22" y2="12" />
                         <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1 4-10z" />
@@ -292,8 +292,8 @@ export default function GitHubActivity() {
                   },
                 ].map((stat) => (
                   <ProjectCard3D key={stat.label} intensity={3}>
-                  <div className="corner-hud glass-card p-4 sm:p-5 text-center border border-border-subtle hover:border-accent-bronze/50 transition-all bg-bg-card shadow-sm rounded-xl">
-                    <div className="w-10 h-10 mx-auto mb-2.5 rounded-lg border border-border-subtle bg-bg-secondary flex items-center justify-center text-accent-bronze">{stat.icon}</div>
+                  <div className="corner-hud glass-card p-4 sm:p-5 text-center transition-all rounded-xl">
+                    <div className="w-10 h-10 mx-auto mb-2.5 rounded-lg border border-border-subtle bg-bg-secondary/80 flex items-center justify-center text-accent-bronze">{stat.icon}</div>
                     <div className="text-xl sm:text-2xl font-bold font-display text-text-primary tracking-tight">{stat.value}</div>
                     <div className="text-xs font-mono text-text-secondary mt-1 uppercase tracking-wider">{stat.label}</div>
                   </div>
@@ -311,7 +311,7 @@ export default function GitHubActivity() {
                     href={repo.html_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="corner-hud glass-card p-5 block group border border-border-subtle hover:border-accent-bronze/60 transition-colors bg-bg-card shadow-sm rounded-xl"
+                    className="corner-hud glass-card p-5 block group transition-colors rounded-xl"
                   >
                     <div className="flex items-start justify-between mb-2 min-w-0">
                       <h4 className="text-sm sm:text-base font-semibold font-display text-text-primary group-hover:text-accent-bronze transition-colors truncate pr-2 flex-1 min-w-0">
@@ -331,7 +331,7 @@ export default function GitHubActivity() {
                         <span className="flex items-center gap-1.5">
                           <span
                             className="w-2 h-2 rounded-full"
-                            style={{ backgroundColor: LANG_COLORS[repo.language] || "#8b95a5" }}
+                            style={{ backgroundColor: LANG_COLORS[repo.language] || "#71717A" }}
                             aria-hidden="true"
                           />
                           {repo.language}
@@ -373,7 +373,7 @@ export default function GitHubActivity() {
         role="status"
         aria-live="polite"
       >
-        <span className="w-2 h-2 rounded-full bg-[#9C8058]" />
+        <span className="w-2 h-2 rounded-full bg-accent-bronze" />
         <span>Live repository data synchronized with GitHub!</span>
       </div>
     </section>

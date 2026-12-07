@@ -43,9 +43,9 @@ export default function Hero3DVisual() {
     }
 
     const isDark = theme === 'dark';
-    const bronzeColor = isDark ? 0x9c8058 : 0x8b6d42;
-    const steelColor = isDark ? 0x343a40 : 0xd6d0c4;
-    const ivoryColor = isDark ? 0xf1eee8 : 0x20252b;
+    const bronzeColor = isDark ? 0xffffff : 0x09090b;
+    const steelColor = isDark ? 0x3f3f46 : 0xd4d4d8;
+    const ivoryColor = isDark ? 0xe4e4e7 : 0x18181b;
 
     // 1. Central Core Wireframe Icosahedron
     const coreGeo = new THREE.IcosahedronGeometry(1.4, 1);

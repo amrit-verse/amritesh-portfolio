@@ -56,7 +56,7 @@ export default function Preloader() {
           initial={{ y: 0 }}
           exit={{ y: "-105%" }}
           transition={{ duration: 0.65, ease: [0.76, 0, 0.24, 1] }}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#141517] text-[#F1EEE8] cursor-pointer"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#060607] text-[#F8F8FA] cursor-pointer"
         >
           <motion.div
             key={index}
@@ -65,14 +65,14 @@ export default function Preloader() {
             transition={{ duration: 0.14 }}
             className="flex items-center gap-3.5 select-none"
           >
-            <span className="w-2.5 h-2.5 rounded-full bg-[#C5A46D] animate-pulse" />
+            <span className="w-2.5 h-2.5 rounded-full bg-[#FFFFFF] animate-pulse" />
             <span className="font-display text-3xl sm:text-5xl font-medium tracking-tight">
               {GREETINGS[index]}
             </span>
           </motion.div>
 
           {/* Curved bottom curtain */}
-          <div className="absolute left-1/2 -translate-x-1/2 top-[99%] w-[140%] h-24 rounded-b-[100%] bg-[#141517]" />
+          <div className="absolute left-1/2 -translate-x-1/2 top-[99%] w-[140%] h-24 rounded-b-[100%] bg-[#060607]" />
         </motion.div>
       )}
     </AnimatePresence>

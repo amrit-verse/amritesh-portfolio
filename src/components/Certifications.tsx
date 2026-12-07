@@ -49,7 +49,7 @@ export default function Certifications() {
           {CERTIFICATIONS.map((item) => (
             <ScrollReveal key={item.title} delay={80}>
               <ProjectCard3D intensity={4} className="h-full">
-              <div className="corner-hud h-full p-5 sm:p-6 rounded-2xl bg-bg-card border border-border-subtle hover:border-accent-bronze/50 shadow-card transition-colors flex flex-col justify-between">
+              <div className="corner-hud glass-card h-full p-5 sm:p-6 rounded-2xl transition-colors flex flex-col justify-between">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
                     <span className="text-xs font-mono font-bold uppercase tracking-wider px-3 py-1 rounded-lg border text-text-primary bg-bg-secondary border-accent-bronze/50">
