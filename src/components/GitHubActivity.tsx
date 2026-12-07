@@ -30,32 +30,97 @@ const LANG_COLORS: Record<string, string> = {
   Shell: "#34D399",
 };
 
-const CACHE_KEY_USER = "gh-user";
-const CACHE_KEY_REPOS = "gh-repos";
-const CACHE_TTL = 10 * 60 * 1000; // 10 min auto-refresh interval
+const CACHE_KEY_USER = "gh-user-v1";
+const CACHE_KEY_REPOS = "gh-repos-v1";
+const CACHE_TTL = 10 * 60 * 1000; // 10 min freshness window
 
-function getCached<T>(key: string): T | null {
+const FALLBACK_USER: GitHubUser = {
+  public_repos: 19,
+  followers: 7,
+  following: 5,
+  html_url: "https://github.com/amrit-verse",
+};
+
+const FALLBACK_REPOS: GitHubRepo[] = [
+  {
+    name: "CashFlowAI",
+    description:
+      "Next-Generation Personal Finance Intelligence, Expense Forecasting & Explainable AI Advisory (Next.js 15, FastAPI, Recharts, Framer Motion)",
+    html_url: "https://github.com/amrit-verse/CashFlowAI",
+    language: "Python",
+    stargazers_count: 0,
+    forks_count: 0,
+  },
+  {
+    name: "amrit-verse",
+    description:
+      "My GitHub profile repository showcasing my journey, projects, achievements, and passion for technology.",
+    html_url: "https://github.com/amrit-verse/amrit-verse",
+    language: "Python",
+    stargazers_count: 1,
+    forks_count: 0,
+  },
+  {
+    name: "ReleaseTrace",
+    description: null,
+    html_url: "https://github.com/amrit-verse/ReleaseTrace",
+    language: "TypeScript",
+    stargazers_count: 0,
+    forks_count: 0,
+  },
+  {
+    name: "amritesh-portfolio",
+    description:
+      "My personal portfolio website featuring projects, technical skills, certifications, and professional experience.",
+    html_url: "https://github.com/amrit-verse/amritesh-portfolio",
+    language: "TypeScript",
+    stargazers_count: 0,
+    forks_count: 0,
+  },
+  {
+    name: "The_Attendence_Predictor",
+    description:
+      "A simple attendance prediction project built to estimate likely attendance patterns using past data and user input, helping teams or institutions plan better and stay prepared.",
+    html_url: "https://github.com/amrit-verse/The_Attendence_Predictor",
+    language: "JavaScript",
+    stargazers_count: 0,
+    forks_count: 0,
+  },
+  {
+    name: "Campus-os",
+    description:
+      "Campus OS is a lightweight campus platform built to keep student and admin work in one place — from notices and schedules to day-to-day campus tasks. Simple, practical, and made for smoother everyday campus operations.",
+    html_url: "https://github.com/amrit-verse/Campus-os",
+    language: "JavaScript",
+    stargazers_count: 0,
+    forks_count: 0,
+  },
+];
+
+interface CachedEntry<T> {
+  data: T;
+  ts: number;
+}
+
+function readCache<T>(key: string): CachedEntry<T> | null {
   try {
     if (typeof window === "undefined") return null;
-    const raw = sessionStorage.getItem(key);
+    const raw = localStorage.getItem(key);
     if (!raw) return null;
-    const { data, ts } = JSON.parse(raw);
-    if (Date.now() - ts > CACHE_TTL) {
-      sessionStorage.removeItem(key);
-      return null;
-    }
-    return data as T;
+    const parsed = JSON.parse(raw) as CachedEntry<T>;
+    if (!parsed || parsed.data === undefined) return null;
+    return parsed;
   } catch {
     return null;
   }
 }
 
-function setCache(key: string, data: unknown) {
+function writeCache(key: string, data: unknown) {
   try {
     if (typeof window === "undefined") return;
-    sessionStorage.setItem(key, JSON.stringify({ data, ts: Date.now() }));
+    localStorage.setItem(key, JSON.stringify({ data, ts: Date.now() }));
   } catch {
-    // fail silently if quota exceeded
+    // fail silently if storage quota exceeded or disabled
   }
 }
 
@@ -68,106 +133,147 @@ function calculateTopLanguage(repoList: GitHubRepo[]): string {
   return sorted[0]?.[0] ?? "—";
 }
 
+type SyncStatus = "live" | "offline" | "paused";
+
 export default function GitHubActivity() {
-  // Server-safe defaults; sessionStorage cache is applied after hydration in the
-  // effect below (reading it in useState initializers causes hydration mismatch).
+  // Server-safe defaults; localStorage cache & navigator.onLine are read after hydration.
   const [user, setUser] = useState<GitHubUser | null>(null);
   const [repos, setRepos] = useState<GitHubRepo[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [syncStatus, setSyncStatus] = useState<SyncStatus>("live");
   const [topLang, setTopLang] = useState<string>("—");
   const [syncToast, setSyncToast] = useState(false);
 
-  useEffect(() => {
-    let isMounted = true;
+  const applyData = useCallback((u: GitHubUser, r: GitHubRepo[]) => {
+    setUser(u);
+    setRepos(r);
+    setTopLang(calculateTopLanguage(r));
+  }, []);
 
-    async function loadGitHub() {
-      const cachedUser = getCached<GitHubUser>(CACHE_KEY_USER);
-      const cachedRepos = getCached<GitHubRepo[]>(CACHE_KEY_REPOS);
-
-      if (cachedUser && cachedRepos) {
-        setUser(cachedUser);
-        setRepos(cachedRepos);
-        setTopLang(calculateTopLanguage(cachedRepos));
-        setLoading(false);
-        return;
+  const syncFromGitHub = useCallback(
+    async (showToast = false): Promise<boolean> => {
+      if (typeof navigator !== "undefined" && !navigator.onLine) {
+        setSyncStatus("offline");
+        return false;
       }
 
+      setIsRefreshing(true);
       try {
         const [userRes, reposRes] = await Promise.all([
-          fetch("https://api.github.com/users/amrit-verse"),
-          fetch("https://api.github.com/users/amrit-verse/repos?sort=updated&per_page=6"),
+          fetch("https://api.github.com/users/amrit-verse", { cache: "no-store" }),
+          fetch("https://api.github.com/users/amrit-verse/repos?sort=updated&per_page=6", {
+            cache: "no-store",
+          }),
         ]);
 
         if (!userRes.ok || !reposRes.ok) {
-          throw new Error("Failed to load GitHub activity");
+          throw new Error("GitHub API unavailable");
         }
 
         const userData: GitHubUser = await userRes.json();
         const reposData: GitHubRepo[] = await reposRes.json();
 
-        if (isMounted) {
-          setUser(userData);
-          setRepos(reposData);
-          setTopLang(calculateTopLanguage(reposData));
-          setCache(CACHE_KEY_USER, userData);
-          setCache(CACHE_KEY_REPOS, reposData);
+        applyData(userData, reposData);
+        writeCache(CACHE_KEY_USER, userData);
+        writeCache(CACHE_KEY_REPOS, reposData);
+        setSyncStatus("live");
+
+        if (showToast) {
+          setSyncToast(true);
+          setTimeout(() => setSyncToast(false), 2500);
         }
+        return true;
       } catch {
-        if (isMounted) {
-          setError("GitHub live feed temporarily offline.");
-        }
+        const online = typeof navigator === "undefined" ? true : navigator.onLine;
+        setSyncStatus(online ? "paused" : "offline");
+        return false;
       } finally {
+        setIsRefreshing(false);
+      }
+    },
+    [applyData]
+  );
+
+  useEffect(() => {
+    let isMounted = true;
+
+    async function initGitHub() {
+      const cachedUser = readCache<GitHubUser>(CACHE_KEY_USER);
+      const cachedRepos = readCache<GitHubRepo[]>(CACHE_KEY_REPOS);
+      const hasCached = Boolean(cachedUser && cachedRepos && cachedRepos.data.length > 0);
+      const isFresh =
+        hasCached &&
+        Date.now() - Math.min(cachedUser!.ts, cachedRepos!.ts) < CACHE_TTL;
+
+      if (hasCached) {
+        applyData(cachedUser!.data, cachedRepos!.data);
+        if (isMounted) setLoading(false);
+      }
+
+      const online = typeof navigator === "undefined" ? true : navigator.onLine;
+      if (!online) {
+        if (!hasCached) {
+          applyData(FALLBACK_USER, FALLBACK_REPOS);
+        }
         if (isMounted) {
+          setSyncStatus("offline");
           setLoading(false);
         }
+        return;
       }
+
+      if (isFresh) {
+        if (isMounted) setSyncStatus("live");
+        return;
+      }
+
+      const ok = await syncFromGitHub(false);
+      if (!ok && isMounted && !hasCached) {
+        applyData(FALLBACK_USER, FALLBACK_REPOS);
+      }
+      if (isMounted) setLoading(false);
     }
 
-    loadGitHub();
+    initGitHub();
+
+    const handleOffline = () => {
+      setSyncStatus("offline");
+      setUser((prev) => {
+        if (prev) return prev;
+        const cachedUser = readCache<GitHubUser>(CACHE_KEY_USER);
+        return cachedUser?.data ?? FALLBACK_USER;
+      });
+      setRepos((prev) => {
+        if (prev.length > 0) return prev;
+        const cachedRepos = readCache<GitHubRepo[]>(CACHE_KEY_REPOS);
+        const nextRepos = cachedRepos?.data ?? FALLBACK_REPOS;
+        setTopLang(calculateTopLanguage(nextRepos));
+        return nextRepos;
+      });
+      setLoading(false);
+    };
+
+    const handleOnline = () => {
+      syncFromGitHub(false);
+    };
+
+    window.addEventListener("offline", handleOffline);
+    window.addEventListener("online", handleOnline);
 
     return () => {
       isMounted = false;
+      window.removeEventListener("offline", handleOffline);
+      window.removeEventListener("online", handleOnline);
     };
-  }, []);
+  }, [applyData, syncFromGitHub]);
 
-  const handleManualSync = useCallback(async () => {
-    setIsRefreshing(true);
-    try {
-      sessionStorage.removeItem(CACHE_KEY_USER);
-      sessionStorage.removeItem(CACHE_KEY_REPOS);
-
-      const [userRes, reposRes] = await Promise.all([
-        fetch("https://api.github.com/users/amrit-verse"),
-        fetch("https://api.github.com/users/amrit-verse/repos?sort=updated&per_page=6"),
-      ]);
-
-      if (!userRes.ok || !reposRes.ok) {
-        throw new Error("Sync failed");
-      }
-
-      const userData: GitHubUser = await userRes.json();
-      const reposData: GitHubRepo[] = await reposRes.json();
-
-      setUser(userData);
-      setRepos(reposData);
-      setTopLang(calculateTopLanguage(reposData));
-      setCache(CACHE_KEY_USER, userData);
-      setCache(CACHE_KEY_REPOS, reposData);
-      setError(null);
-
-      setSyncToast(true);
-      setTimeout(() => setSyncToast(false), 2500);
-    } catch {
-      setError("Unable to refresh GitHub data.");
-    } finally {
-      setIsRefreshing(false);
-    }
-  }, []);
+  const handleManualSync = useCallback(() => {
+    syncFromGitHub(true);
+  }, [syncFromGitHub]);
 
   return (
-    <section id="github" className="py-16 md:py-24 px-6 md:px-12 max-w-[1440px] mx-auto" aria-labelledby="github-title">
+    <section id="github" className="py-14 sm:py-16 md:py-24 px-4 sm:px-8 md:px-12 max-w-[1520px] mx-auto" aria-labelledby="github-title">
       <div>
         <ScrollReveal>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
@@ -179,21 +285,52 @@ export default function GitHubActivity() {
                 GitHub Activity
               </h2>
               <p className="text-text-secondary text-sm max-w-2xl leading-relaxed">
-                Live feed connected to <a href="https://github.com/amrit-verse" target="_blank" rel="noopener noreferrer" className="text-text-primary hover:text-accent-glacier hover:underline font-mono">@amrit-verse</a>.
+                {syncStatus === "live" ? (
+                  <>
+                    Live feed connected to{" "}
+                    <a href="https://github.com/amrit-verse" target="_blank" rel="noopener noreferrer" className="text-text-primary hover:text-accent-glacier hover:underline font-mono">@amrit-verse</a>.
+                  </>
+                ) : syncStatus === "offline" ? (
+                  <>
+                    Offline mode — showing last saved snapshot for{" "}
+                    <a href="https://github.com/amrit-verse" target="_blank" rel="noopener noreferrer" className="text-text-primary hover:text-accent-glacier hover:underline font-mono">@amrit-verse</a>.
+                  </>
+                ) : (
+                  <>
+                    Live sync paused — showing cached snapshot for{" "}
+                    <a href="https://github.com/amrit-verse" target="_blank" rel="noopener noreferrer" className="text-text-primary hover:text-accent-glacier hover:underline font-mono">@amrit-verse</a>.
+                  </>
+                )}
               </p>
             </div>
 
             {/* Auto-Updating Live Badge & Manual Refresh Button */}
             <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-bg-glass-card backdrop-blur-md border border-accent-emerald/35 text-[0.6875rem] font-mono text-accent-emerald">
-                <span className="w-1.5 h-1.5 rounded-full bg-accent-emerald animate-pulse-dot" />
-                Live Sync
-              </span>
+              {syncStatus === "live" ? (
+                <span
+                  data-testid="github-sync-badge"
+                  data-sync-status="live"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-bg-glass-card backdrop-blur-md border border-accent-emerald/35 text-[0.6875rem] font-mono text-accent-emerald"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-accent-emerald animate-pulse-dot" />
+                  Live Sync
+                </span>
+              ) : (
+                <span
+                  data-testid="github-sync-badge"
+                  data-sync-status={syncStatus}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-bg-glass-card backdrop-blur-md border border-border-subtle text-[0.6875rem] font-mono text-text-tertiary"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-text-tertiary/70" />
+                  {syncStatus === "offline" ? "Offline · Cached" : "Sync Paused · Cached"}
+                </span>
+              )}
               <button
                 type="button"
                 onClick={handleManualSync}
-                disabled={isRefreshing}
-                className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-mono rounded-lg bg-bg-secondary border border-border-subtle hover:border-accent-bronze text-text-primary transition-all disabled:opacity-50 cursor-pointer shadow-sm"
+                disabled={isRefreshing || syncStatus === "offline"}
+                title={syncStatus === "offline" ? "Reconnect to refresh live GitHub data" : "Refresh latest GitHub repositories"}
+                className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-mono rounded-lg bg-bg-secondary border border-border-subtle hover:border-accent-bronze text-text-primary transition-all disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed shadow-sm"
                 aria-label="Refresh latest GitHub repositories"
               >
                 <svg
@@ -207,7 +344,7 @@ export default function GitHubActivity() {
                 >
                   <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67" />
                 </svg>
-                <span>{isRefreshing ? "Syncing..." : "Sync Now"}</span>
+                <span>{isRefreshing ? "Syncing..." : syncStatus === "offline" ? "Offline" : "Sync Now"}</span>
               </button>
             </div>
           </div>
@@ -236,26 +373,11 @@ export default function GitHubActivity() {
           </div>
         )}
 
-        {/* Error State */}
-        {error && !loading && (
-          <div className="glass-card p-8 text-center border border-border-subtle bg-bg-card rounded-2xl shadow-card">
-            <p className="text-text-secondary mb-4">{error}</p>
-            <a
-              href="https://github.com/amrit-verse"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-accent-bronze hover:text-text-primary hover:underline font-mono text-sm"
-            >
-              Visit GitHub Profile (@amrit-verse) →
-            </a>
-          </div>
-        )}
-
-        {/* Loaded State */}
-        {!loading && !error && user && (
+        {/* Loaded / Cached State (always renders previous/cached or fallback snapshot) */}
+        {!loading && user && (
           <>
             <ScrollReveal>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-8">
+              <div className="grid grid-cols-1 min-[480px]:grid-cols-3 gap-3 sm:gap-4 mb-8">
                 {[
                   {
                     icon: (
@@ -303,7 +425,7 @@ export default function GitHubActivity() {
             </ScrollReveal>
 
             <ScrollReveal delay={150}>
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
                 {repos.map((repo) => (
                   <ProjectCard3D key={repo.name} intensity={3}>
                   <a

@@ -87,7 +87,7 @@ export default function CurrentFocus() {
           </div>
         </ScrollReveal>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 reveal-stagger">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5 reveal-stagger">
           {focusCards.map((card, index) => {
             const roleAccent =
               index === 0 || index === 1

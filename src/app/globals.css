@@ -105,8 +105,8 @@
   --color-border-card: var(--color-border-card);
   --color-border-hover: var(--color-border-hover);
 
-  --font-display: var(--font-space-grotesk), "Space Grotesk", sans-serif;
-  --font-sans: var(--font-inter), "Inter", sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-devanagari), "Space Grotesk", sans-serif;
+  --font-sans: var(--font-inter), var(--font-devanagari), "Inter", sans-serif;
   --font-mono: var(--font-jetbrains), "JetBrains Mono", monospace;
 
   --animate-fade-in-up: fade-in-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -550,3 +550,23 @@ h1, h2, h3 {
   }
 }
 
+/* ── GPU-Composited Welcome Preloader Curtain (Zero-Lag Layer) ── */
+.preloader-curtain {
+  display: none;
+  contain: layout style paint;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  transition: transform 0.54s cubic-bezier(0.76, 0, 0.24, 1);
+}
+html[data-preloader="on"] .preloader-curtain {
+  display: flex;
+  transform: translate3d(0, 0, 0);
+}
+html[data-preloader="exiting"] .preloader-curtain {
+  display: flex;
+  transform: translate3d(0, -112%, 0);
+  pointer-events: none;
+}
+html[data-preloader="done"] .preloader-curtain {
+  display: none;
+}

@@ -32,11 +32,11 @@ export default function Education() {
   return (
     <section
       id="education"
-      className="relative py-20 md:py-28 px-6 md:px-12 max-w-[1440px] mx-auto border-t border-border-subtle/70"
+      className="relative py-16 sm:py-20 md:py-28 px-4 sm:px-8 md:px-12 max-w-[1520px] mx-auto border-t border-border-subtle/70"
       aria-labelledby="education-title"
     >
       <ScrollReveal>
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
           <div>
             <span className="inline-block font-mono text-[11px] uppercase tracking-[0.22em] text-text-secondary mb-3">
               <span className="text-accent-copper font-semibold">04</span> {"//"} Credentials
@@ -55,10 +55,10 @@ export default function Education() {
         </div>
       </ScrollReveal>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-6">
         {TIMELINE.map((item, i) => (
           <ScrollReveal key={item.title} delay={i * 80}>
-            <div className="glass-card h-full p-7 rounded-2xl flex flex-col justify-between">
+            <div className="glass-card h-full p-5 sm:p-7 rounded-2xl flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
                   <span

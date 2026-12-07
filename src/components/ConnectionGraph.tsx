@@ -313,20 +313,24 @@ export default function ConnectionGraph() {
 
         {/* Visual Graph View */}
         {viewMode === 'graph' ? (
-          <div className={`corner-hud glass-card p-4 sm:p-6 relative overflow-hidden rounded-2xl mb-6 transition-all ${
+          <div className={`corner-hud glass-card p-3 sm:p-6 relative overflow-hidden rounded-2xl mb-6 transition-all ${
             renderMode === '3d'
               ? isDark
                 ? 'shadow-[0_24px_60px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.12)]'
                 : 'shadow-[0_20px_50px_rgba(9,9,11,0.10),inset_0_1px_0_rgba(255,255,255,0.9)]'
               : ''
           }`}>
-            <svg
-              viewBox="0 0 1110 430"
-              className="w-full h-auto select-none"
-              style={{ minHeight: '340px' }}
-              role="img"
-              aria-label="Interactive graph of technologies, systems, builds, and credentials"
-            >
+            <div className="sm:hidden flex items-center justify-between gap-2 text-[10px] font-mono text-text-tertiary pb-2 mb-1 border-b border-border-subtle/50">
+              <span className="whitespace-nowrap">← Swipe diagram</span>
+              <span className="whitespace-nowrap">Tap List View</span>
+            </div>
+            <div className="w-full overflow-x-auto no-scrollbar">
+              <svg
+                viewBox="0 0 1110 430"
+                className="w-full min-w-[660px] h-auto select-none"
+                role="img"
+                aria-label="Interactive graph of technologies, systems, builds, and credentials"
+              >
               <defs>
                 <linearGradient id={`${gradientId}-line`} x1="0%" y1="0%" x2="100%" y2="0%">
                   <stop offset="0%" stopColor={isDark ? '#8CA7C4' : '#3E6389'} stopOpacity="0.95" />
@@ -487,7 +491,8 @@ export default function ConnectionGraph() {
                   </g>
                 );
               })}
-            </svg>
+              </svg>
+            </div>
           </div>
         ) : (
           /* Accessible List View Fallback */

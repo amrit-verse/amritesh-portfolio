@@ -36,16 +36,16 @@ export default function Footer() {
   return (
     <footer
       id="contact"
-      className="relative mt-16 bg-bg-secondary/90 backdrop-blur-2xl text-text-primary border-t border-border-subtle rounded-t-[40px] md:rounded-t-[76px] pt-24 pb-28 px-6 md:px-12 overflow-hidden shadow-[var(--shadow-card)]"
+      className="relative mt-12 sm:mt-16 bg-bg-secondary/90 backdrop-blur-2xl text-text-primary border-t border-border-subtle rounded-t-[28px] sm:rounded-t-[44px] md:rounded-t-[76px] pt-16 sm:pt-24 pb-24 sm:pb-28 px-4 sm:px-8 md:px-12 overflow-hidden shadow-[var(--shadow-card)]"
     >
-      <div className="max-w-[1440px] mx-auto">
+      <div className="max-w-[1520px] mx-auto">
         {/* Top Headline */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 pb-16">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 sm:gap-8 pb-12 sm:pb-16">
           <div>
             <span className="inline-block font-mono text-[11px] uppercase tracking-[0.22em] text-text-secondary mb-4">
               <span className="text-accent-copper font-semibold">05</span> {"//"} Get In Touch
             </span>
-            <h2 className="font-display text-4xl sm:text-6xl md:text-7xl font-medium tracking-tight leading-[1.02]">
+            <h2 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium tracking-tight leading-[1.02]">
               Let&apos;s build{" "}
               <span className="text-text-secondary block sm:inline">
                 together.
@@ -60,12 +60,12 @@ export default function Footer() {
         </div>
 
         {/* Dennis-style Horizontal Rule + Floating Magnetic Circle */}
-        <div className="relative border-t border-border-subtle pt-12 pb-16">
-          <div className="md:absolute md:right-12 md:-top-18 mb-8 md:mb-0">
+        <div className="relative border-t border-border-subtle pt-10 sm:pt-12 pb-12 sm:pb-16">
+          <div className="md:absolute md:right-12 md:-top-18 mb-7 md:mb-0">
             <Magnetic strength={0.45}>
               <a
                 href={`mailto:${SITE_CONFIG.email}`}
-                className="btn-fill-circle w-36 h-36 rounded-full bg-text-primary text-bg-primary hover:text-white flex flex-col items-center justify-center text-center p-4 shadow-2xl shadow-black/20"
+                className="btn-fill-circle w-28 h-28 sm:w-36 sm:h-36 rounded-full bg-text-primary text-bg-primary hover:text-white flex flex-col items-center justify-center text-center p-3 sm:p-4 shadow-2xl shadow-black/20"
               >
                 <span className="font-display text-sm font-medium">
                   Get in touch

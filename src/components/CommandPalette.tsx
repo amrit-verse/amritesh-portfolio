@@ -619,14 +619,14 @@ export default function CommandPalette() {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-start justify-center p-3 sm:p-6 pt-16 sm:pt-24 bg-black/65 backdrop-blur-md transition-all duration-200"
+      className="fixed inset-0 z-[100] flex items-start justify-center p-2.5 sm:p-6 pt-4 sm:pt-20 bg-black/65 backdrop-blur-md transition-all duration-200"
       onClick={() => closePalette()}
       role="dialog"
       aria-modal="true"
       aria-label="Sic Mundus Command Palette"
     >
       <div
-        className="w-full max-w-2xl bg-bg-glass-card backdrop-blur-2xl border border-border-subtle rounded-2xl shadow-hud overflow-hidden flex flex-col max-h-[82vh] animate-in fade-in-0 zoom-in-95 duration-150"
+        className="w-full max-w-2xl bg-bg-glass-card backdrop-blur-2xl border border-border-subtle rounded-2xl shadow-hud overflow-hidden flex flex-col max-h-[86dvh] animate-in fade-in-0 zoom-in-95 duration-150"
         onClick={(e) => e.stopPropagation()}
       >
         {/* ─── Header: Sic Mundus Brand & Latin Motto ─── */}
@@ -685,7 +685,7 @@ export default function CommandPalette() {
               }}
               onKeyDown={handleInputKeyDown}
               placeholder="Search actions, projects, systems, or Sic Mundus lore... (↑↓ to select, ↵ to run)"
-              className="w-full pl-9 pr-4 py-2.5 bg-bg-primary border border-border-subtle rounded-xl text-xs sm:text-sm font-mono text-text-primary placeholder:text-text-secondary focus:outline-none focus:border-accent-bronze focus:ring-1 focus:ring-accent-bronze/50 transition-all"
+              className="w-full pl-9 pr-4 py-2.5 bg-bg-primary border border-border-subtle rounded-xl text-base sm:text-sm font-mono text-text-primary placeholder:text-text-secondary focus:outline-none focus:border-accent-bronze focus:ring-1 focus:ring-accent-bronze/50 transition-all"
             />
           </div>
         </div>

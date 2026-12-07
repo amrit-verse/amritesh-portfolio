@@ -84,7 +84,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-[100dvh] w-full flex flex-col justify-between overflow-hidden bg-[#060607] text-[#F8F8FA] pt-20 sm:pt-24 pb-0"
+      className="relative min-h-[100dvh] w-full flex flex-col justify-between overflow-hidden bg-[#060607] text-[#F8F8FA] pt-16 sm:pt-20 md:pt-24 [@media(max-height:540px)]:pt-14 pb-0"
     >
       {/* ── Full-Bleed Scenic Portrait Backdrop (Ooty) ── */}
       <div
@@ -101,7 +101,7 @@ export default function Hero() {
             fill
             priority
             sizes="100vw"
-            className="object-cover object-[24%_15%] sm:object-[28%_18%] lg:object-[32%_22%] brightness-[0.82] contrast-[1.04]"
+            className="object-cover object-[22%_12%] sm:object-[26%_16%] md:object-[28%_18%] lg:object-[32%_20%] 2xl:object-[35%_22%] brightness-[0.82] contrast-[1.04]"
           />
         </div>
 
@@ -114,7 +114,7 @@ export default function Hero() {
           }}
         />
         <div
-          className="absolute inset-x-0 top-0 h-32 sm:h-40"
+          className="absolute inset-x-0 top-0 h-28 sm:h-40"
           style={{
             background:
               "linear-gradient(to bottom, rgba(6,6,7,0.68) 0%, transparent 100%)",
@@ -128,7 +128,7 @@ export default function Hero() {
           }}
         />
         <div
-          className="absolute inset-x-0 bottom-0 h-[54%] sm:h-[46%]"
+          className="absolute inset-x-0 bottom-0 h-[56%] sm:h-[46%]"
           style={{
             background:
               "linear-gradient(to top, #060607 16%, rgba(6,6,7,0.84) 56%, transparent 100%)",
@@ -136,8 +136,8 @@ export default function Hero() {
         />
       </div>
 
-      {/* ── Top Right-Aligned Editorial Copy (Desktop & Tablet >= 768px) ── */}
-      <div className="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-8 md:px-12 pt-4 sm:pt-8 hidden md:flex justify-end">
+      {/* ── Top Right-Aligned Editorial Copy (Desktop & Tablet >= 768px, hidden on ultra-short landscape height) ── */}
+      <div className="relative z-10 max-w-[1520px] w-full mx-auto px-4 sm:px-8 md:px-12 pt-3 sm:pt-8 [@media(max-height:480px)]:hidden hidden md:flex justify-end">
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
@@ -164,29 +164,29 @@ export default function Hero() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ type: "spring", stiffness: 240, damping: 24 }}
-          className="md:hidden px-4 sm:px-6 pb-3 max-w-md"
+          className="md:hidden [@media(max-height:420px)]:hidden px-4 sm:px-6 pb-2.5 sm:pb-3 max-w-md"
         >
           <div className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#E4E4E7] bg-[#0B0B0E]/65 backdrop-blur-md px-3 py-1 rounded-full border border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] mb-2">
             <span className="w-1.5 h-1.5 rounded-full bg-[#34D399] shadow-[0_0_6px_rgba(52,211,153,0.7)] animate-pulse" />
             <span>Software &amp; Systems Engineer</span>
           </div>
-          <p className="text-sm text-[#F8F8FA]/95 leading-snug font-normal drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
+          <p className="text-xs sm:text-sm text-[#F8F8FA]/95 leading-snug font-normal drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
             Building scalable backend platforms, AI-ready tooling &amp; Linux security systems · 8.88 CGPA.
           </p>
         </motion.div>
 
-        {/* Parallax Display Name */}
-        <div className="w-full overflow-hidden pb-3 sm:pb-5 pl-4 sm:pl-6 md:pl-0 select-none pointer-events-none">
+        {/* Parallax Display Name — ratio-aware scale prevents crowding on short laptop/landscape viewports */}
+        <div className="w-full overflow-hidden pb-2.5 sm:pb-5 pl-3.5 sm:pl-6 md:pl-8 lg:pl-12 select-none pointer-events-none">
           <div
             ref={nameParallaxRef}
             className="whitespace-nowrap flex items-center will-change-transform"
           >
-            <h1 className="shrink-0 font-display font-medium tracking-[-0.03em] text-[clamp(2.35rem,9vw,8.5rem)] leading-[0.95] text-[#F8F8FA] whitespace-nowrap text-nowrap pr-8 sm:pr-12 drop-shadow-[0_4px_24px_rgba(0,0,0,0.55)]">
+            <h1 className="shrink-0 font-display font-medium tracking-[-0.03em] text-[clamp(2rem,min(8.4vw,12.5dvh),8.25rem)] leading-[0.96] text-[#F8F8FA] whitespace-nowrap text-nowrap pr-6 sm:pr-12 drop-shadow-[0_4px_24px_rgba(0,0,0,0.55)]">
               Amritesh Mishra <span className="text-[#8CA7C4]">—</span>
             </h1>
             <span
               aria-hidden="true"
-              className="shrink-0 font-display font-medium tracking-[-0.03em] text-[clamp(2.35rem,9vw,8.5rem)] leading-[0.95] text-[#F8F8FA]/30 whitespace-nowrap text-nowrap pr-8 sm:pr-12"
+              className="shrink-0 font-display font-medium tracking-[-0.03em] text-[clamp(2rem,min(8.4vw,12.5dvh),8.25rem)] leading-[0.96] text-[#F8F8FA]/30 whitespace-nowrap text-nowrap pr-6 sm:pr-12"
             >
               Amritesh Mishra —
             </span>
@@ -194,7 +194,7 @@ export default function Hero() {
         </div>
 
         {/* Bottom Action Dock */}
-        <div className="max-w-[1440px] w-full mx-auto px-4 sm:px-8 md:px-12 pb-4 sm:pb-5 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 sm:gap-4">
+        <div className="max-w-[1520px] w-full mx-auto px-4 sm:px-8 md:px-12 pb-3 sm:pb-5 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5 sm:gap-4">
           {/* Left: Social Links & Explore */}
           <div className="flex items-center justify-between sm:justify-start gap-2.5 sm:gap-3 flex-nowrap">
             <div className="flex items-center gap-1.5">
@@ -281,7 +281,7 @@ export default function Hero() {
           </div>
 
           {/* Right: Inline AI Prompt Bar with Signal Beacon & Animated Quick Prompts */}
-          <div className="relative w-full md:w-[390px]">
+          <div className="relative w-full md:w-[340px] lg:w-[400px]">
             <AnimatePresence>
               {aiFocused && (
                 <motion.div
@@ -329,7 +329,7 @@ export default function Hero() {
                 onChange={(e) => setAiQuery(e.target.value)}
                 placeholder="Ask Amrit AI anything..."
                 aria-label="Ask Amrit AI anything"
-                className="w-full bg-transparent text-xs sm:text-sm text-[#F8F8FA] placeholder:text-[#A1A1AA] focus:outline-none"
+                className="w-full bg-transparent text-base sm:text-sm text-[#F8F8FA] placeholder:text-[#A1A1AA] focus:outline-none"
               />
               <motion.button
                 type="submit"

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Inter, JetBrains_Mono, Noto_Sans_Devanagari, Space_Grotesk } from "next/font/google";
 import { SITE_URL, SITE_CONFIG, ACADEMIC_INFO } from "@/lib/config";
 import { SoundProvider } from "@/components/SoundSystem";
 import { ExperienceProvider } from "@/components/ExperienceContext";
@@ -21,6 +21,14 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains",
   subsets: ["latin"],
   display: "swap",
+});
+
+const notoSansDevanagari = Noto_Sans_Devanagari({
+  variable: "--font-devanagari",
+  subsets: ["devanagari"],
+  weight: ["500", "600"],
+  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -199,13 +207,13 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} ${notoSansDevanagari.variable}`}
     >
       <head>
         <link rel="preconnect" href="https://api.github.com" />
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('signal_theme');if(!t){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.setAttribute('data-theme',t);if(t==='light'){document.documentElement.classList.add('light');}else{document.documentElement.classList.remove('light');}var m=localStorage.getItem('signal_render_mode');if(m){document.documentElement.setAttribute('data-render-mode',m);}}catch(e){}})();`,
+            __html: `(function(){try{var t=localStorage.getItem('signal_theme');if(!t){t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.setAttribute('data-theme',t);if(t==='light'){document.documentElement.classList.add('light');}else{document.documentElement.classList.remove('light');}var m=localStorage.getItem('signal_render_mode');if(m){document.documentElement.setAttribute('data-render-mode',m);}var s=sessionStorage.getItem('amrit_preloader_seen');var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(!s&&!r){document.documentElement.setAttribute('data-preloader','on');}}catch(e){}})();`,
           }}
         />
         <script

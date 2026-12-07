@@ -103,7 +103,7 @@ export default function Navbar() {
       {/* ── Top Bar (Dennis-style "© Code by Amrit" + Minimal Links) ── */}
       <nav
         aria-label="Primary navigation"
-        className="fixed top-0 left-0 right-0 z-40 px-4 sm:px-6 md:px-10 py-4 sm:py-6 flex items-center justify-between pointer-events-none"
+        className="fixed top-0 left-0 right-0 z-40 px-3 sm:px-6 md:px-10 py-3 sm:py-5 flex items-center justify-between pointer-events-none"
       >
         {/* Left: © Code by Amrit */}
         <Magnetic strength={0.25} className="pointer-events-auto">
@@ -253,9 +253,9 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.94 }}
             transition={{ type: "spring", stiffness: 320, damping: 26 }}
-            className="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 hidden md:flex"
+            className="fixed bottom-4 sm:bottom-5 left-1/2 -translate-x-1/2 z-40 hidden lg:flex [@media(max-height:480px)]:hidden"
           >
-            <div className="flex items-center gap-2 px-3 py-2 rounded-[2rem] bg-bg-glass backdrop-blur-2xl border border-border-subtle shadow-[var(--shadow-hud)]">
+            <div className="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-[2rem] bg-bg-glass backdrop-blur-2xl border border-border-subtle shadow-[var(--shadow-hud)]">
               <button
                 type="button"
                 onClick={() => scrollTo("hero")}
@@ -337,10 +337,10 @@ export default function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", stiffness: 300, damping: 32 }}
-              className="absolute top-0 right-0 h-full w-full max-w-sm bg-bg-glass-card backdrop-blur-2xl text-text-primary border-l border-border-subtle p-10 flex flex-col justify-between shadow-hud"
+              className="absolute top-0 right-0 h-full w-full max-w-sm bg-bg-glass-card backdrop-blur-2xl text-text-primary border-l border-border-subtle p-6 sm:p-10 [@media(max-height:460px)]:p-4 flex flex-col justify-between gap-6 [@media(max-height:460px)]:gap-3 overflow-y-auto shadow-hud"
             >
               <div>
-                <div className="flex items-center justify-between border-b border-border-subtle pb-4 mb-8">
+                <div className="flex items-center justify-between border-b border-border-subtle pb-4 [@media(max-height:460px)]:pb-2 mb-6 sm:mb-8 [@media(max-height:460px)]:mb-3">
                   <span className="font-mono text-xs uppercase tracking-widest text-text-secondary">
                     Navigation
                   </span>
@@ -353,7 +353,7 @@ export default function Navbar() {
                   </button>
                 </div>
 
-                <ul className="space-y-4">
+                <ul className="space-y-3 sm:space-y-4 [@media(max-height:460px)]:space-y-1.5">
                   {[{ id: "hero", label: "Home" }, ...NAV_LINKS].map((item, idx) => (
                     <motion.li
                       key={item.id}
@@ -364,7 +364,7 @@ export default function Navbar() {
                       <button
                         type="button"
                         onClick={() => scrollTo(item.id)}
-                        className="group flex items-center gap-3 text-3xl font-display font-medium tracking-tight hover:text-text-secondary transition-colors cursor-pointer"
+                        className="group flex items-center gap-3 text-2xl sm:text-3xl [@media(max-height:460px)]:text-xl font-display font-medium tracking-tight hover:text-text-secondary transition-colors cursor-pointer"
                       >
                         <span
                           className={`w-2 h-2 rounded-full bg-text-primary transition-transform ${
