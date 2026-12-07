@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 
 const GREETINGS = [
   "Hello",
@@ -13,7 +14,6 @@ const GREETINGS = [
 
 export default function Preloader() {
   const [visible, setVisible] = useState(false);
-  const [exiting, setExiting] = useState(false);
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
@@ -36,45 +36,45 @@ export default function Preloader() {
       });
     }, 150);
 
-    const exitTimer = setTimeout(() => {
-      setExiting(true);
-    }, 1050);
-
     const hideTimer = setTimeout(() => {
       setVisible(false);
-    }, 1750);
+    }, 1100);
 
     return () => {
       clearTimeout(showTimer);
       clearInterval(interval);
-      clearTimeout(exitTimer);
       clearTimeout(hideTimer);
     };
   }, []);
 
-  if (!visible) return null;
-
   return (
-    <div
-      aria-hidden="true"
-      onClick={() => setExiting(true)}
-      className={`fixed inset-0 z-[100] flex items-center justify-center bg-[#141517] text-[#F1EEE8] transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] ${
-        exiting ? "-translate-y-full pointer-events-none" : "translate-y-0"
-      }`}
-    >
-      <div className="flex items-center gap-3.5 select-none">
-        <span className="w-2.5 h-2.5 rounded-full bg-[#9C8058] animate-pulse" />
-        <span className="font-display text-3xl sm:text-5xl font-medium tracking-tight">
-          {GREETINGS[index]}
-        </span>
-      </div>
+    <AnimatePresence>
+      {visible && (
+        <motion.div
+          aria-hidden="true"
+          onClick={() => setVisible(false)}
+          initial={{ y: 0 }}
+          exit={{ y: "-105%" }}
+          transition={{ duration: 0.65, ease: [0.76, 0, 0.24, 1] }}
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#141517] text-[#F1EEE8] cursor-pointer"
+        >
+          <motion.div
+            key={index}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.14 }}
+            className="flex items-center gap-3.5 select-none"
+          >
+            <span className="w-2.5 h-2.5 rounded-full bg-[#C5A46D] animate-pulse" />
+            <span className="font-display text-3xl sm:text-5xl font-medium tracking-tight">
+              {GREETINGS[index]}
+            </span>
+          </motion.div>
 
-      {/* Dennis-style curved bottom curtain */}
-      <div
-        className={`absolute left-1/2 -translate-x-1/2 top-[99%] w-[140%] h-28 rounded-b-[100%] bg-[#141517] transition-all duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] ${
-          exiting ? "h-0" : "h-28"
-        }`}
-      />
-    </div>
+          {/* Curved bottom curtain */}
+          <div className="absolute left-1/2 -translate-x-1/2 top-[99%] w-[140%] h-24 rounded-b-[100%] bg-[#141517]" />
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }

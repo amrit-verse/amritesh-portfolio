@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState, useEffect } from "react";
+import { motion, useSpring } from "motion/react";
 
 interface MagneticProps {
   children: React.ReactNode;
@@ -14,9 +15,10 @@ export default function Magnetic({
   className = "",
 }: MagneticProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [position, setPosition] = useState({ x: 0, y: 0 });
-  const [isHovered, setIsHovered] = useState(false);
   const [enabled, setEnabled] = useState(false);
+
+  const x = useSpring(0, { stiffness: 320, damping: 22, mass: 0.5 });
+  const y = useSpring(0, { stiffness: 320, damping: 22, mass: 0.5 });
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -29,37 +31,26 @@ export default function Magnetic({
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!enabled || !ref.current) return;
-    const { clientX, clientY } = e;
     const { left, top, width, height } = ref.current.getBoundingClientRect();
-    const x = (clientX - (left + width / 2)) * strength;
-    const y = (clientY - (top + height / 2)) * strength;
-    setPosition({ x, y });
-  };
-
-  const handleMouseEnter = () => {
-    if (enabled) setIsHovered(true);
+    x.set((e.clientX - (left + width / 2)) * strength);
+    y.set((e.clientY - (top + height / 2)) * strength);
   };
 
   const handleMouseLeave = () => {
-    setIsHovered(false);
-    setPosition({ x: 0, y: 0 });
+    x.set(0);
+    y.set(0);
   };
 
   return (
-    <div
+    <motion.div
       ref={ref}
       onMouseMove={handleMouseMove}
-      onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
+      whileTap={enabled ? { scale: 0.96 } : undefined}
       className={`inline-block ${className}`}
-      style={{
-        transform: `translate3d(${position.x}px, ${position.y}px, 0)`,
-        transition: isHovered
-          ? "transform 0.15s cubic-bezier(0.25, 1, 0.5, 1)"
-          : "transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)",
-      }}
+      style={{ x, y }}
     >
       {children}
-    </div>
+    </motion.div>
   );
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useEffect, useState, useCallback, useMemo } from 'react';
+import { MotionConfig } from 'motion/react';
 
 export type Theme = 'dark' | 'light';
 export type RenderMode = '3d' | '2d';
@@ -182,7 +183,7 @@ export function ExperienceProvider({ children }: { children: React.ReactNode }) 
 
   return (
     <ExperienceContext.Provider value={value}>
-      {children}
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
     </ExperienceContext.Provider>
   );
 }

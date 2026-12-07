@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { motion } from "motion/react";
 
 export function useInView(
   threshold = 0.1,
@@ -13,12 +14,15 @@ export function useInView(
     const element = ref.current;
     if (!element) return;
 
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setIsInView(true);
-        observer.unobserve(element);
-      }
-    }, { threshold, rootMargin });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsInView(true);
+          observer.unobserve(element);
+        }
+      },
+      { threshold, rootMargin }
+    );
 
     observer.observe(element);
     return () => observer.disconnect();
@@ -31,8 +35,6 @@ export function ScrollReveal({
   children,
   className = "",
   delay = 0,
-  threshold = 0.1,
-  rootMargin = "0px 0px -60px 0px",
 }: {
   children: React.ReactNode;
   className?: string;
@@ -40,15 +42,20 @@ export function ScrollReveal({
   threshold?: number;
   rootMargin?: string;
 }) {
-  const { ref, isInView } = useInView(threshold, rootMargin);
-
   return (
-    <div
-      ref={ref}
-      className={`reveal ${isInView ? "revealed" : ""} ${className}`}
-      style={{ transitionDelay: `${delay}ms` }}
+    <motion.div
+      initial={{ opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{
+        type: "spring",
+        stiffness: 260,
+        damping: 28,
+        delay: delay / 1000,
+      }}
+      className={className}
     >
       {children}
-    </div>
+    </motion.div>
   );
 }

@@ -118,28 +118,22 @@
   }
 }
 
-/* ── Base Reset & Atmospheric Grid ── */
+/* ── Base Reset & Atmospheric Canvas ── */
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
-  overflow-x: hidden;
+  overflow-x: clip;
   background-color: var(--color-bg-primary);
 }
 
 body {
   background-color: var(--color-bg-primary);
-  background-image:
-    radial-gradient(ellipse 70% 45% at 50% 0%, var(--radial-glow-color), transparent 65%),
-    linear-gradient(var(--grid-line-color) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line-color) 1px, transparent 1px);
-  background-position: center top, center top, center top;
-  background-size: 100% 700px, 48px 48px, 48px 48px;
   color: var(--color-text-primary);
   font-family: var(--font-sans);
   font-size: clamp(0.875rem, 0.8rem + 0.25vw, 1rem);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
   padding-left: env(safe-area-inset-left);
   padding-right: env(safe-area-inset-right);
   transition: background-color 0.3s ease, color 0.3s ease;
@@ -480,13 +474,15 @@ h1, h2, h3 {
 }
 
 @keyframes marquee-scroll {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(-50%); }
+  0% { transform: translate3d(0%, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
 }
 
 .animate-marquee {
   display: flex;
   width: max-content;
+  will-change: transform;
+  backface-visibility: hidden;
   animation: marquee-scroll 34s linear infinite;
 }
 .animate-marquee:hover {

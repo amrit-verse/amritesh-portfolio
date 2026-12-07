@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { SITE_CONFIG } from "@/lib/config";
 import Magnetic from "@/components/Magnetic";
 import { ScrollReveal } from "@/components/ScrollReveal";
@@ -85,43 +86,63 @@ export default function About() {
               </span>
             </h2>
 
-            {/* Perspective Switcher Pills */}
+            {/* Perspective Switcher Pills with sliding layoutId spring */}
             <div
               role="tablist"
               aria-label="Choose overview lens"
-              className="inline-flex flex-wrap gap-2 p-1.5 rounded-2xl bg-bg-secondary border border-border-subtle/70 mb-6"
+              className="inline-flex flex-wrap gap-1.5 p-1.5 rounded-2xl bg-bg-secondary border border-border-subtle/70 mb-6"
             >
-              {(Object.keys(PERSPECTIVES) as PerspectiveKey[]).map((key) => (
-                <button
-                  key={key}
-                  type="button"
-                  role="tab"
-                  aria-selected={perspective === key}
-                  onClick={() => setPerspective(key)}
-                  className={`px-3.5 py-2 rounded-xl font-mono text-xs transition-all cursor-pointer ${
-                    perspective === key
-                      ? "bg-text-primary text-bg-primary shadow-sm font-medium"
-                      : "text-text-secondary hover:text-text-primary"
-                  }`}
-                >
-                  {PERSPECTIVES[key].label}
-                </button>
-              ))}
+              {(Object.keys(PERSPECTIVES) as PerspectiveKey[]).map((key) => {
+                const isActive = perspective === key;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setPerspective(key)}
+                    className={`relative px-3.5 py-2 rounded-xl font-mono text-xs transition-colors cursor-pointer ${
+                      isActive
+                        ? "text-bg-primary font-medium"
+                        : "text-text-secondary hover:text-text-primary"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="perspective-pill"
+                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                        className="absolute inset-0 rounded-xl bg-text-primary shadow-sm"
+                      />
+                    )}
+                    <span className="relative z-10">{PERSPECTIVES[key].label}</span>
+                  </button>
+                );
+              })}
             </div>
 
-            {/* Concise 3-Bullet Scannable Readout */}
-            <div className="rounded-2xl bg-bg-card/85 border border-border-subtle/80 p-6 transition-all">
-              <div className="font-display text-base font-medium text-text-primary mb-3">
-                {activeLens.headline}
-              </div>
-              <ul className="space-y-2 text-sm text-text-secondary leading-relaxed">
-                {activeLens.points.map((pt) => (
-                  <li key={pt} className="flex items-start gap-2.5">
-                    <span className="text-accent-bronze mt-0.5 shrink-0">✦</span>
-                    <span>{pt}</span>
-                  </li>
-                ))}
-              </ul>
+            {/* AnimatePresence Crossfade Readout */}
+            <div className="rounded-2xl bg-bg-card/85 border border-border-subtle/80 p-6 overflow-hidden">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={perspective}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.22, ease: "easeOut" }}
+                >
+                  <div className="font-display text-base font-medium text-text-primary mb-3">
+                    {activeLens.headline}
+                  </div>
+                  <ul className="space-y-2 text-sm text-text-secondary leading-relaxed">
+                    {activeLens.points.map((pt) => (
+                      <li key={pt} className="flex items-start gap-2.5">
+                        <span className="text-accent-bronze mt-0.5 shrink-0">✦</span>
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </motion.div>
+              </AnimatePresence>
             </div>
           </div>
 
@@ -151,13 +172,15 @@ export default function About() {
               </Magnetic>
 
               <Magnetic strength={0.3}>
-                <button
+                <motion.button
                   type="button"
+                  whileHover={{ scale: 1.04 }}
+                  whileTap={{ scale: 0.95 }}
                   onClick={() => window.dispatchEvent(new Event("open-chatbot"))}
                   className="px-5 py-3 rounded-full border border-border-subtle hover:border-accent-bronze font-mono text-xs uppercase tracking-[0.16em] text-text-secondary hover:text-text-primary transition-colors cursor-pointer"
                 >
                   Ask Amrit AI ✦
-                </button>
+                </motion.button>
               </Magnetic>
             </div>
           </div>

@@ -119,7 +119,7 @@ const personJsonLd = {
   name: SITE_CONFIG.name,
   alternateName: ["Amrit", "Code by Amrit", "amrit-verse", "Amritesh"],
   url: SITE_URL,
-  image: `${SITE_URL}/hero-bg.jpg`,
+  image: `${SITE_URL}/hero-ooty.jpg`,
   email: SITE_CONFIG.email,
   jobTitle: "Software & Systems Engineer",
   description:

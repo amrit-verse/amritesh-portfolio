@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import ConnectionGraph from "@/components/ConnectionGraph";
 import CurrentFocus from "@/components/CurrentFocus";
@@ -58,7 +59,7 @@ export default function Skills() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
             <span className="inline-block font-mono text-[11px] uppercase tracking-[0.22em] text-accent-bronze mb-3">
-              03 // Tech Stack
+              03 {"//"} Tech Stack
             </span>
             <h2 className="font-display text-3xl md:text-5xl font-medium tracking-tight text-text-primary">
               Tools &amp; Architecture
@@ -71,11 +72,15 @@ export default function Skills() {
         </div>
       </ScrollReveal>
 
-      {/* Dhiraj-style Clean 3-Column Bento */}
+      {/* Clean 3-Column Bento with gentle spring lift */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {SKILL_GROUPS.map((group, idx) => (
           <ScrollReveal key={group.title} delay={idx * 80}>
-            <div className="h-full rounded-2xl bg-bg-card/80 border border-border-subtle/80 p-7 hover:border-border-hover transition-colors">
+            <motion.div
+              whileHover={{ y: -4 }}
+              transition={{ type: "spring", stiffness: 320, damping: 24 }}
+              className="h-full rounded-2xl bg-bg-card/80 border border-border-subtle/80 p-7 hover:border-border-hover transition-colors"
+            >
               <div className="flex items-center justify-between mb-4">
                 <span className="font-mono text-xs text-accent-bronze">
                   {group.index}
@@ -98,7 +103,7 @@ export default function Skills() {
                   </span>
                 ))}
               </div>
-            </div>
+            </motion.div>
           </ScrollReveal>
         ))}
       </div>
@@ -106,24 +111,34 @@ export default function Skills() {
       {/* Progressive Disclosure: Explore Interactive Graph & Systems Lab */}
       <div className="mt-12 flex justify-center">
         <Magnetic strength={0.25}>
-          <button
+          <motion.button
             type="button"
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.96 }}
             onClick={() => setExploreDeep((prev) => !prev)}
             className="px-6 py-3 rounded-full border border-border-subtle bg-bg-card hover:border-accent-bronze text-xs font-mono uppercase tracking-[0.18em] text-text-secondary hover:text-text-primary transition-colors cursor-pointer"
           >
             {exploreDeep
               ? "Collapse Architecture Graph & Systems Lab ↑"
               : "Explore Architecture Graph & Systems Lab ↓"}
-          </button>
+          </motion.button>
         </Magnetic>
       </div>
 
-      {exploreDeep && (
-        <div className="mt-12 space-y-12 animate-fade-in">
-          <ConnectionGraph />
-          <CurrentFocus />
-        </div>
-      )}
+      <AnimatePresence>
+        {exploreDeep && (
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ type: "spring", stiffness: 260, damping: 26 }}
+            className="mt-12 space-y-12"
+          >
+            <ConnectionGraph />
+            <CurrentFocus />
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

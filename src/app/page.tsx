@@ -1,5 +1,4 @@
 import Preloader from "@/components/Preloader";
-import SmoothScroll from "@/components/SmoothScroll";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
@@ -16,7 +15,6 @@ export default function Home() {
   return (
     <>
       <Preloader />
-      <SmoothScroll />
       <div className="fixed inset-0 z-[-1] dot-matrix pointer-events-none" />
       <header>
         <Navbar />
