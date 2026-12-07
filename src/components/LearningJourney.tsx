@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import ProjectCard3D from "@/components/ProjectCard3D";
 
@@ -108,7 +109,7 @@ export default function LearningJourney() {
           {/* Left Column: Virtual Topology */}
           <ScrollReveal delay={100}>
             <ProjectCard3D intensity={4} className="h-full">
-            <div className="glass-card p-5 sm:p-6 h-full flex flex-col justify-between border border-border-subtle bg-bg-card shadow-card rounded-2xl">
+            <div className="glass-card p-5 sm:p-6 h-full flex flex-col justify-between rounded-2xl">
               <div>
                 <p className="text-xs font-mono uppercase tracking-[0.2em] text-accent-bronze mb-4 flex items-center gap-2 font-semibold">
                   <span className="w-1.5 h-1.5 rounded-full bg-accent-bronze" />
@@ -116,7 +117,7 @@ export default function LearningJourney() {
                 </p>
 
                 {/* ASCII Topology Diagram */}
-                <div className="mb-5 p-3 rounded-xl bg-bg-primary border border-border-subtle font-mono text-[0.6875rem] text-text-primary overflow-x-auto no-scrollbar leading-relaxed">
+                <div className="mb-5 p-3 rounded-xl bg-bg-secondary/75 backdrop-blur-md border border-border-subtle font-mono text-[0.6875rem] text-text-primary overflow-x-auto no-scrollbar leading-relaxed">
                   <p className="text-text-primary font-bold mb-1">[ Debian 13 Host (HP Aero 13) ]</p>
                   <p className="text-text-tertiary pl-4">│  (Type-1 KVM Kernel Driver)</p>
                   <p className="text-accent-bronze pl-4">▼</p>
@@ -135,7 +136,7 @@ export default function LearningJourney() {
 
                 <div className="grid gap-2.5 sm:grid-cols-2 mb-6">
                   {VIRTUAL_LAB_ENV.map((item) => (
-                    <div key={item.name} className="rounded-xl bg-bg-secondary border border-border-subtle p-3 sm:p-3.5">
+                    <div key={item.name} className="rounded-xl bg-bg-secondary/80 border border-border-subtle p-3 sm:p-3.5">
                       <div className="flex items-center justify-between gap-2 mb-1">
                         <p className="text-xs font-bold text-text-primary">{item.name}</p>
                         <span className="text-[0.625rem] font-mono px-1.5 py-0.5 rounded border bg-bg-tertiary text-accent-bronze border-border-subtle">
@@ -155,7 +156,7 @@ export default function LearningJourney() {
                     href="https://tryhackme.com/p/amriteshmishra729"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-xs font-mono px-3 py-1.5 rounded-lg bg-bg-secondary border border-border-subtle text-text-primary hover:border-accent-bronze transition-all"
+                    className="inline-flex items-center gap-2 text-xs font-mono px-3 py-1.5 rounded-lg bg-bg-secondary/80 border border-border-subtle text-text-primary hover:border-accent-bronze transition-all"
                   >
                     <span>TryHackMe Profile</span>
                     <span className="text-accent-bronze">→</span>
@@ -164,7 +165,7 @@ export default function LearningJourney() {
                     href="https://www.hackerrank.com/profile/amriteshmishra71"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-xs font-mono px-3 py-1.5 rounded-lg bg-bg-secondary border border-border-subtle text-text-primary hover:border-accent-bronze transition-all"
+                    className="inline-flex items-center gap-2 text-xs font-mono px-3 py-1.5 rounded-lg bg-bg-secondary/80 border border-border-subtle text-text-primary hover:border-accent-bronze transition-all"
                   >
                     <span>HackerRank Profile</span>
                     <span className="text-accent-bronze">→</span>
@@ -178,7 +179,7 @@ export default function LearningJourney() {
           {/* Right Column: Interactive Diagnostic Inspector */}
           <ScrollReveal delay={180}>
             <ProjectCard3D intensity={4} className="h-full">
-            <div className="glass-card p-5 sm:p-6 border border-border-subtle bg-bg-card shadow-card rounded-2xl flex flex-col justify-between">
+            <div className="glass-card p-5 sm:p-6 rounded-2xl flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-3 mb-4">
                   <div>
@@ -195,11 +196,11 @@ export default function LearningJourney() {
                 </div>
 
                 {/* Tab selector */}
-                <div className="flex items-center gap-1.5 mb-3 p-1 rounded-xl bg-bg-primary border border-border-subtle font-mono text-xs overflow-x-auto max-w-full no-scrollbar">
+                <div className="flex items-center gap-1.5 mb-3 p-1 rounded-xl bg-bg-secondary/75 backdrop-blur-md border border-border-subtle font-mono text-xs overflow-x-auto max-w-full no-scrollbar">
                   <button
                     type="button"
                     onClick={() => setActiveSnippet('nmap')}
-                    className={`shrink-0 px-2.5 py-1 rounded-lg transition-all ${
+                    className={`shrink-0 px-2.5 py-1 rounded-lg transition-all cursor-pointer ${
                       activeSnippet === 'nmap'
                         ? 'bg-accent-primary text-bg-primary font-semibold shadow-sm'
                         : 'text-text-secondary hover:text-text-primary'
@@ -210,7 +211,7 @@ export default function LearningJourney() {
                   <button
                     type="button"
                     onClick={() => setActiveSnippet('vitest')}
-                    className={`shrink-0 px-2.5 py-1 rounded-lg transition-all ${
+                    className={`shrink-0 px-2.5 py-1 rounded-lg transition-all cursor-pointer ${
                       activeSnippet === 'vitest'
                         ? 'bg-accent-primary text-bg-primary font-semibold shadow-sm'
                         : 'text-text-secondary hover:text-text-primary'
@@ -221,7 +222,7 @@ export default function LearningJourney() {
                   <button
                     type="button"
                     onClick={() => setActiveSnippet('virsh')}
-                    className={`shrink-0 px-2.5 py-1 rounded-lg transition-all ${
+                    className={`shrink-0 px-2.5 py-1 rounded-lg transition-all cursor-pointer ${
                       activeSnippet === 'virsh'
                         ? 'bg-accent-primary text-bg-primary font-semibold shadow-sm'
                         : 'text-text-secondary hover:text-text-primary'
@@ -232,7 +233,7 @@ export default function LearningJourney() {
                   <button
                     type="button"
                     onClick={() => setActiveSnippet('network')}
-                    className={`shrink-0 px-2.5 py-1 rounded-lg transition-all ${
+                    className={`shrink-0 px-2.5 py-1 rounded-lg transition-all cursor-pointer ${
                       activeSnippet === 'network'
                         ? 'bg-accent-primary text-bg-primary font-semibold shadow-sm'
                         : 'text-text-secondary hover:text-text-primary'
@@ -243,11 +244,22 @@ export default function LearningJourney() {
                 </div>
 
                 {/* Terminal Window */}
-                <div className="p-3.5 rounded-xl bg-bg-primary border border-border-subtle font-mono text-[0.6875rem] text-text-primary space-y-2 overflow-x-auto">
-                  <p className="text-accent-bronze font-semibold">{TERMINAL_SNIPPETS[activeSnippet].command}</p>
-                  <pre className="text-text-secondary leading-relaxed whitespace-pre font-mono">
-                    {TERMINAL_SNIPPETS[activeSnippet].output}
-                  </pre>
+                <div className="p-3.5 rounded-xl bg-bg-secondary/75 backdrop-blur-md border border-border-subtle font-mono text-[0.6875rem] text-text-primary overflow-x-auto min-h-[168px]">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={activeSnippet}
+                      initial={{ opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                      className="space-y-2"
+                    >
+                      <p className="text-accent-bronze font-semibold">{TERMINAL_SNIPPETS[activeSnippet].command}</p>
+                      <pre className="text-text-secondary leading-relaxed whitespace-pre font-mono">
+                        {TERMINAL_SNIPPETS[activeSnippet].output}
+                      </pre>
+                    </motion.div>
+                  </AnimatePresence>
                 </div>
               </div>
 

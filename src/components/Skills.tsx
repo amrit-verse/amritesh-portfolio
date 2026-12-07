@@ -58,8 +58,8 @@ export default function Skills() {
       <ScrollReveal>
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <span className="inline-block font-mono text-[11px] uppercase tracking-[0.22em] text-accent-bronze mb-3">
-              03 {"//"} Tech Stack
+            <span className="inline-block font-mono text-[11px] uppercase tracking-[0.22em] text-text-secondary mb-3">
+              <span className="text-accent-copper font-semibold">03</span> {"//"} Tech Stack
             </span>
             <h2 className="font-display text-3xl md:text-5xl font-medium tracking-tight text-text-primary">
               Tools &amp; Architecture
@@ -72,17 +72,25 @@ export default function Skills() {
         </div>
       </ScrollReveal>
 
-      {/* Clean 3-Column Bento with gentle spring lift */}
+      {/* Clean 3-Column Frosted Glass Bento with spring lift */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {SKILL_GROUPS.map((group, idx) => (
+        {SKILL_GROUPS.map((group, idx) => {
+          const dotClass =
+            idx === 0
+              ? "bg-accent-glacier"
+              : idx === 1
+              ? "bg-accent-copper"
+              : "bg-accent-emerald";
+          return (
           <ScrollReveal key={group.title} delay={idx * 80}>
             <motion.div
               whileHover={{ y: -4 }}
               transition={{ type: "spring", stiffness: 320, damping: 24 }}
-              className="h-full rounded-2xl bg-bg-card/80 border border-border-subtle/80 p-7 hover:border-border-hover transition-colors"
+              className="glass-card h-full rounded-2xl p-7"
             >
               <div className="flex items-center justify-between mb-4">
-                <span className="font-mono text-xs text-accent-bronze">
+                <span className="inline-flex items-center gap-2 font-mono text-xs text-text-secondary">
+                  <span className={`w-1.5 h-1.5 rounded-full ${dotClass}`} aria-hidden="true" />
                   {group.index}
                 </span>
                 <span className="font-mono text-[11px] text-text-tertiary">
@@ -97,7 +105,7 @@ export default function Skills() {
                 {group.items.map((tech) => (
                   <span
                     key={tech}
-                    className="px-3 py-1.5 rounded-full bg-bg-secondary border border-border-subtle/60 font-mono text-xs text-text-primary hover:border-accent-bronze/60 transition-colors"
+                    className="px-3 py-1.5 rounded-full bg-bg-secondary/90 border border-border-subtle font-mono text-xs text-text-primary hover:border-border-hover transition-colors"
                   >
                     {tech}
                   </span>
@@ -105,7 +113,8 @@ export default function Skills() {
               </div>
             </motion.div>
           </ScrollReveal>
-        ))}
+          );
+        })}
       </div>
 
       {/* Progressive Disclosure: Explore Interactive Graph & Systems Lab */}
@@ -116,11 +125,21 @@ export default function Skills() {
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.96 }}
             onClick={() => setExploreDeep((prev) => !prev)}
-            className="px-6 py-3 rounded-full border border-border-subtle bg-bg-card hover:border-accent-bronze text-xs font-mono uppercase tracking-[0.18em] text-text-secondary hover:text-text-primary transition-colors cursor-pointer"
+            className="glass-card inline-flex items-center gap-2.5 px-6 py-3 rounded-full text-xs font-mono uppercase tracking-[0.18em] text-text-secondary hover:text-text-primary transition-colors cursor-pointer"
           >
-            {exploreDeep
-              ? "Collapse Architecture Graph & Systems Lab ↑"
-              : "Explore Architecture Graph & Systems Lab ↓"}
+            <span>
+              {exploreDeep
+                ? "Collapse Architecture Graph & Systems Lab"
+                : "Explore Architecture Graph & Systems Lab"}
+            </span>
+            <motion.span
+              animate={{ rotate: exploreDeep ? 180 : 0 }}
+              transition={{ type: "spring", stiffness: 320, damping: 24 }}
+              className="inline-block"
+              aria-hidden="true"
+            >
+              ↓
+            </motion.span>
           </motion.button>
         </Magnetic>
       </div>
@@ -128,7 +147,7 @@ export default function Skills() {
       <AnimatePresence>
         {exploreDeep && (
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
             transition={{ type: "spring", stiffness: 260, damping: 26 }}

@@ -3,11 +3,11 @@ import ProjectCard3D from '@/components/ProjectCard3D';
 
 const focusCards = [
   {
-    title: 'Backend & Database Architecture',
-    tag: 'APIs & Relational Schemas',
+    title: 'Backend & Database Systems',
+    tag: 'APIs · Schemas',
     points: [
-      'Type-safe REST APIs in Node.js/Express, Python 3.13, and Java (Spring Boot).',
-      'Normalized PostgreSQL schemas, Prisma ORM, low-latency indexing, and MongoDB aggregations.'
+      'Type-safe services in Next.js 16, Node.js/Express, Python 3.13, and Spring Boot.',
+      'PostgreSQL (Prisma 6), MySQL InnoDB ACID transactions, MongoDB aggregations & Backblaze B2 S3.'
     ],
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -19,11 +19,11 @@ const focusCards = [
     ),
   },
   {
-    title: 'Debian Linux & Terminal Systems',
-    tag: 'Daily OS & Bash Workflows',
+    title: 'Debian 13 Workstation',
+    tag: 'Ryzen 7 · Linux 6.12',
     points: [
-      'Debian 13 daily driver with custom systemd units, process monitoring, and bash automation.',
-      'Git-managed dotfiles, terminal ergonomics, and Linux memory & syscall observation.'
+      'Debian GNU/Linux 13 (Trixie) daily driver on AMD Ryzen 7 7735U with 16 GB DDR4.',
+      'Custom systemd units, Bash workflow automation, process inspection & Git dotfiles.'
     ],
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -33,11 +33,11 @@ const focusCards = [
     ),
   },
   {
-    title: 'QEMU/KVM Virtual Systems Lab',
-    tag: 'Isolated Hypervisor Testbed',
+    title: 'QEMU/KVM Security Lab',
+    tag: 'virbr0 · 192.168.122.0/24',
     points: [
-      'Isolated debian13 guest on virbr0 virtual NAT bridge (192.168.122.0/24).',
-      'Defensive port audits with Nmap 7.95 and passive traffic extraction without touching host OS.'
+      'Isolated Debian 13 guest VMs on QEMU/KVM virbr0 NAT bridge kept separate from host OS.',
+      'Defensive port auditing with Nmap 7.95 & Wireshark packet dissection in virtual testbeds.'
     ],
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -46,11 +46,11 @@ const focusCards = [
     ),
   },
   {
-    title: 'Production Platforms & Threat Defense',
-    tag: 'Audit Engines & DRP',
+    title: 'Release AI & Risk Defense',
+    tag: 'ReleaseTrace · DRP',
     points: [
-      'ReleaseTrace: dual-store engine with automated release diffing & cryptographic evidence.',
-      'ThreatDesk: DRP platform for impersonation & typosquatting detection (in progress).'
+      'ReleaseTrace: HMAC webhooks, Hindsight Cloud memory & Groq + Zod gate (101 passing tests).',
+      'ThreatDesk & DIODESCAN: deterministic DRP rules, ML gating & passive diode flow inspection.'
     ],
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -66,46 +66,61 @@ export default function CurrentFocus() {
   return (
     <section
       id="focus"
-      className="py-16 sm:py-24 md:py-32 bg-bg-primary border-y border-border-subtle"
-      aria-label="Current Focus"
+      className="scroll-mt-24 py-10 sm:py-14 rounded-3xl glass-card border border-border-subtle"
+      aria-label="Systems Lab and Environment"
     >
-      <div className="max-w-[1520px] w-full mx-auto px-4 sm:px-8 lg:px-12 xl:px-16">
+      <div className="w-full px-5 sm:px-8 lg:px-10">
         <ScrollReveal>
-          <div className="mb-8 sm:mb-12">
-            <p className="section-number mb-2 flex items-center gap-2 text-xs font-mono tracking-wider text-accent-bronze">
-              <span className="w-1.5 h-1.5 rounded-full bg-accent-bronze shadow-[0_0_8px_var(--color-accent-bronze-glow)]" />
-              DIMENSION 02 // SYSTEMS &amp; CORE CAPABILITIES
-            </p>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-bold tracking-tight text-text-primary mb-3">
-              What I Spend My Time On
-            </h2>
-            <p className="text-text-secondary text-xs sm:text-sm max-w-2xl leading-relaxed">
-              Core engineering specializations where I build backend services, configure Linux kernels, and model security threats.
+          <div className="mb-8 sm:mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <p className="section-number mb-2 flex items-center gap-2 text-xs font-mono tracking-wider text-text-secondary">
+                <span className="w-1.5 h-1.5 rounded-full bg-accent-emerald" />
+                <span className="text-accent-copper font-semibold">03C</span> {"//"} SYSTEMS LAB &amp; WORKSTATION
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-display font-bold tracking-tight text-text-primary">
+                Environment, Virtual Lab &amp; Core Pillars
+              </h2>
+            </div>
+            <p className="text-text-secondary text-xs sm:text-sm max-w-md leading-relaxed">
+              Verified hardware, isolated hypervisor networking, and production stack behind my engineering work.
             </p>
           </div>
         </ScrollReveal>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 reveal-stagger">
-          {focusCards.map((card, index) => (
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 reveal-stagger">
+          {focusCards.map((card, index) => {
+            const roleAccent =
+              index === 0 || index === 1
+                ? "text-accent-glacier"
+                : index === 2
+                ? "text-accent-emerald"
+                : "text-accent-copper";
+            const bulletAccent =
+              index === 0 || index === 1
+                ? "bg-accent-glacier"
+                : index === 2
+                ? "bg-accent-emerald"
+                : "bg-accent-copper";
+            return (
             <ScrollReveal key={card.title} delay={index * 80}>
               <ProjectCard3D intensity={4} className="h-full">
-              <div className="corner-hud h-full p-5 sm:p-6 rounded-2xl bg-bg-card border border-border-subtle hover:border-accent-bronze/50 shadow-card transition-colors flex flex-col justify-between">
+              <div className="corner-hud glass-card h-full p-5 sm:p-6 rounded-2xl transition-colors flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between gap-3 mb-4">
-                    <div className="w-10 h-10 rounded-lg border border-border-subtle bg-bg-secondary text-accent-bronze flex items-center justify-center">
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <div className={`w-10 h-10 rounded-lg border border-border-subtle bg-bg-secondary/90 ${roleAccent} flex items-center justify-center shrink-0`}>
                       {card.icon}
                     </div>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-border-subtle bg-bg-primary text-accent-bronze shrink-0">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-border-subtle bg-bg-secondary/90 text-text-secondary truncate">
                       {card.tag}
                     </span>
                   </div>
                   <h3 className="text-base font-display font-semibold text-text-primary mb-3">
                     {card.title}
                   </h3>
-                  <ul className="space-y-2 text-xs font-mono text-text-secondary">
+                  <ul className="space-y-2.5 text-xs font-mono text-text-secondary leading-relaxed">
                     {card.points.map((pt, i) => (
                       <li key={i} className="flex items-start gap-2">
-                        <span className="text-accent-bronze mt-0.5">›</span>
+                        <span className={`w-1.5 h-1.5 rounded-full ${bulletAccent} mt-1.5 shrink-0 opacity-85`} aria-hidden="true" />
                         <span>{pt}</span>
                       </li>
                     ))}
@@ -114,7 +129,8 @@ export default function CurrentFocus() {
               </div>
               </ProjectCard3D>
             </ScrollReveal>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

@@ -109,7 +109,7 @@ export const metadata: Metadata = {
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#090B0E",
+  themeColor: "#060607",
 };
 
 const personJsonLd = {
@@ -221,7 +221,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
       </head>
-      <body className="min-h-screen bg-bg-primary text-text-primary font-sans antialiased selection:bg-[#C5A46D]/30 transition-colors duration-300">
+      <body className="min-h-screen bg-bg-primary text-text-primary font-sans antialiased selection:bg-white/25 transition-colors duration-300">
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>

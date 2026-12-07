@@ -31,10 +31,11 @@ const HONORS = [
 
 const FASTFETCH_ROWS = [
   { key: "OS", value: "Debian GNU/Linux 13 (trixie)" },
+  { key: "Hardware", value: "AMD Ryzen 7 7735U · 16 GB DDR4" },
   { key: "Kernel", value: "Linux 6.12 LTS x86_64" },
-  { key: "Virtualization", value: "QEMU / KVM · virbr0 NAT Lab" },
-  { key: "Primary Stack", value: "TypeScript, Next.js, Node, Spring Boot, Python" },
-  { key: "Databases", value: "PostgreSQL (Prisma), MySQL InnoDB, MongoDB" },
+  { key: "Virtualization", value: "QEMU / KVM · virbr0 (192.168.122.0/24)" },
+  { key: "Primary Stack", value: "TypeScript, Next.js 16, Node, Spring Boot, Python 3.13" },
+  { key: "Databases", value: "PostgreSQL (Prisma 6), MySQL InnoDB, MongoDB" },
   { key: "Focus", value: "Backend Architecture · Release AI · DRP Security" },
 ];
 
@@ -48,8 +49,8 @@ export default function HighlightsAndOffscreen() {
       <ScrollReveal>
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
-            <span className="inline-block font-mono text-[11px] uppercase tracking-[0.22em] text-accent-bronze mb-3">
-              03B {"//"} Recognition &amp; Proofs
+            <span className="inline-block font-mono text-[11px] uppercase tracking-[0.22em] text-text-secondary mb-3">
+              <span className="text-accent-copper font-semibold">03B</span> {"//"} Recognition &amp; Proofs
             </span>
             <h2 className="font-display text-3xl md:text-4xl font-medium tracking-tight text-text-primary">
               Hackathons &amp; Verified Practice
@@ -65,10 +66,10 @@ export default function HighlightsAndOffscreen() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
         {HONORS.map((item, i) => (
           <ScrollReveal key={item.title} delay={i * 75}>
-            <div className="h-full p-7 rounded-2xl bg-bg-card/85 border border-border-subtle/80 hover:border-border-hover transition-colors flex flex-col justify-between">
+            <div className="glass-card h-full p-7 rounded-2xl flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
-                  <span className="font-mono text-[11px] text-accent-bronze">
+                  <span className="font-mono text-[11px] text-accent-glacier">
                     {item.tag}
                   </span>
                   <span className="px-2.5 py-0.5 rounded-full bg-bg-secondary border border-border-subtle font-mono text-[10px] text-text-secondary">
@@ -91,7 +92,7 @@ export default function HighlightsAndOffscreen() {
                       href={lnk.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-mono text-xs text-accent-bronze hover:text-text-primary transition-colors"
+                      className="font-mono text-xs text-text-primary hover:text-accent-copper transition-colors"
                     >
                       {lnk.label}
                     </a>
@@ -107,10 +108,10 @@ export default function HighlightsAndOffscreen() {
       <ScrollReveal delay={100}>
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.15fr] gap-6">
           {/* Beyond the Keyboard */}
-          <div className="p-8 rounded-2xl bg-bg-card/85 border border-border-subtle/80 flex flex-col justify-between">
+          <div className="glass-card p-8 rounded-2xl flex flex-col justify-between">
             <div>
-              <span className="inline-block font-mono text-[11px] uppercase tracking-[0.22em] text-accent-bronze mb-3">
-                Off Screen {"//"} Beyond the Keyboard
+              <span className="inline-block font-mono text-[11px] uppercase tracking-[0.22em] text-text-secondary mb-3">
+                <span className="text-accent-glacier">Off Screen</span> {"//"} Beyond the Keyboard
               </span>
               <h3 className="font-display text-2xl font-medium text-text-primary mb-4">
                 From Nepal to systems engineering in Chennai.
@@ -128,22 +129,23 @@ export default function HighlightsAndOffscreen() {
             </div>
             <div className="pt-5 mt-6 border-t border-border-subtle/60 flex items-center justify-between font-mono text-xs text-text-tertiary">
               <span>Rautahat &amp; Kathmandu → Chennai</span>
-              <span className="text-accent-bronze">Curiosity-Driven</span>
+              <span className="text-accent-copper">Curiosity-Driven</span>
             </div>
           </div>
 
           {/* Authentic Terminal $ fastfetch Card */}
-          <div className="p-7 rounded-2xl bg-[#11141B] text-[#F4F1EA] border border-white/10 shadow-xl flex flex-col justify-between font-mono">
+          <div className="p-7 rounded-2xl bg-[#0B0B0E]/92 backdrop-blur-xl text-[#F8F8FA] border border-white/15 shadow-[0_24px_50px_-14px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.1)] flex flex-col justify-between font-mono">
             <div>
               <div className="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
                 <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-white/25" />
-                  <span className="ml-2 text-xs text-[#949DA8]">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#E07850]/85" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#8CA7C4]/85" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#34D399]/85" />
+                  <span className="ml-2 text-xs text-[#A1A1AA]">
                     amrit@debian13:~
                   </span>
                 </div>
-                <span className="text-[11px] text-[#C5A46D]">$ fastfetch</span>
+                <span className="text-[11px] text-[#8CA7C4]">$ fastfetch</span>
               </div>
 
               <div className="space-y-2.5 text-xs sm:text-[13px]">
@@ -152,16 +154,16 @@ export default function HighlightsAndOffscreen() {
                     key={row.key}
                     className="grid grid-cols-[120px_1fr] sm:grid-cols-[145px_1fr] gap-3 items-baseline"
                   >
-                    <span className="text-[#C5A46D]">{row.key}:</span>
-                    <span className="text-[#EAE5DC]/90">{row.value}</span>
+                    <span className="text-[#8CA7C4]">{row.key}:</span>
+                    <span className="text-[#F8F8FA]/90">{row.value}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="pt-5 mt-6 border-t border-white/10 flex items-center justify-between text-[11px] text-[#677280]">
+            <div className="pt-5 mt-6 border-t border-white/10 flex items-center justify-between text-[11px] text-[#71717A]">
               <span>Static Verified Hardware &amp; OS Specs</span>
-              <span className="text-emerald-400">● Ready</span>
+              <span className="text-[#34D399]">● Ready</span>
             </div>
           </div>
         </div>

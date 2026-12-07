@@ -619,18 +619,18 @@ export default function CommandPalette() {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-start justify-center p-3 sm:p-6 pt-16 sm:pt-24 bg-black/80 backdrop-blur-md transition-all duration-200"
+      className="fixed inset-0 z-[100] flex items-start justify-center p-3 sm:p-6 pt-16 sm:pt-24 bg-black/65 backdrop-blur-md transition-all duration-200"
       onClick={() => closePalette()}
       role="dialog"
       aria-modal="true"
       aria-label="Sic Mundus Command Palette"
     >
       <div
-        className="w-full max-w-2xl bg-bg-card border border-border-subtle rounded-2xl shadow-hud overflow-hidden flex flex-col max-h-[82vh] animate-in fade-in-0 zoom-in-95 duration-150"
+        className="w-full max-w-2xl bg-bg-glass-card backdrop-blur-2xl border border-border-subtle rounded-2xl shadow-hud overflow-hidden flex flex-col max-h-[82vh] animate-in fade-in-0 zoom-in-95 duration-150"
         onClick={(e) => e.stopPropagation()}
       >
         {/* ─── Header: Sic Mundus Brand & Latin Motto ─── */}
-        <div className="px-4 sm:px-5 py-3 border-b border-border-subtle bg-bg-secondary flex items-center justify-between">
+        <div className="px-4 sm:px-5 py-3 border-b border-border-subtle bg-bg-secondary/80 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="w-6 h-6 rounded-md bg-accent-bronze/15 border border-accent-bronze/40 flex items-center justify-center text-accent-bronze">
               <TriquetraIcon className="w-3.5 h-3.5" />
@@ -660,7 +660,7 @@ export default function CommandPalette() {
         </div>
 
         {/* ─── Search Input Field ─── */}
-        <div className="p-3 sm:p-4 border-b border-border-subtle bg-bg-card">
+        <div className="p-3 sm:p-4 border-b border-border-subtle bg-bg-glass/60 backdrop-blur-md">
           <div className="relative flex items-center">
             <svg
               viewBox="0 0 24 24"

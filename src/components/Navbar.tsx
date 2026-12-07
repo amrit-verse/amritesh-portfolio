@@ -87,8 +87,8 @@ export default function Navbar() {
 
   const isOnHomeHero = pathname === "/" && !scrolledPastHero;
   const pillSurface = isOnHomeHero
-    ? "bg-[#161922]/75 text-[#F4F1EA] border-white/15"
-    : "bg-bg-glass text-text-primary border-border-subtle/80 shadow-sm";
+    ? "bg-[#0B0B0E]/70 backdrop-blur-xl text-[#F8F8FA] border-white/15 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]"
+    : "bg-bg-glass backdrop-blur-xl text-text-primary border-border-subtle shadow-[var(--shadow-card)]";
 
   return (
     <>
@@ -96,7 +96,7 @@ export default function Navbar() {
       <div
         ref={progressBarRef}
         aria-hidden="true"
-        className="fixed top-0 left-0 right-0 h-[2px] z-50 origin-left bg-gradient-to-r from-[#C5A46D] to-[#E6CA9A] pointer-events-none will-change-transform"
+        className="fixed top-0 left-0 right-0 h-[2px] z-50 origin-left bg-gradient-to-r from-[#71717A] to-[#FFFFFF] pointer-events-none will-change-transform"
         style={{ transform: "scaleX(0)" }}
       />
 
@@ -113,9 +113,11 @@ export default function Navbar() {
               e.preventDefault();
               scrollTo("hero");
             }}
-            className={`credit-swap inline-flex items-center gap-1.5 text-sm font-medium tracking-tight px-3.5 py-2 rounded-full border hover:border-[#C5A46D]/60 transition-colors ${pillSurface}`}
+            className={`credit-swap inline-flex items-center gap-1.5 text-sm font-medium tracking-tight px-3.5 py-2 rounded-full border transition-colors ${
+              isOnHomeHero ? "hover:border-white/50" : "hover:border-accent-bronze/50"
+            } ${pillSurface}`}
           >
-            <span className="credit-copyright inline-block font-mono text-xs text-[#C5A46D]">
+            <span className={`credit-copyright inline-block font-mono text-xs ${isOnHomeHero ? "text-[#D4D4D8]" : "text-accent-bronze"}`}>
               ©
             </span>
             <span className="relative overflow-hidden inline-flex w-[102px] h-5 items-center">
@@ -148,7 +150,9 @@ export default function Navbar() {
                     <motion.span
                       layoutId="top-nav-dot"
                       transition={{ type: "spring", stiffness: 360, damping: 28 }}
-                      className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[#C5A46D]"
+                      className={`absolute bottom-0.5 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full ${
+                        isOnHomeHero ? "bg-[#FFFFFF]" : "bg-accent-bronze"
+                      }`}
                     />
                   )}
                 </button>
@@ -156,7 +160,7 @@ export default function Navbar() {
             ))}
           </div>
 
-          {/* Theme Toggle */}
+          {/* Theme Toggle with smooth spring icon morph */}
           <Magnetic strength={0.25}>
             <motion.button
               type="button"
@@ -164,18 +168,31 @@ export default function Navbar() {
               whileTap={{ scale: 0.92 }}
               onClick={toggleTheme}
               aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-              className={`w-10 h-10 rounded-full flex items-center justify-center border hover:border-[#C5A46D] transition-colors cursor-pointer ${pillSurface}`}
+              className={`w-10 h-10 rounded-full flex items-center justify-center border transition-colors cursor-pointer ${
+                isOnHomeHero ? "hover:border-white/55" : "hover:border-accent-bronze/55"
+              } ${pillSurface}`}
             >
-              {theme === "light" ? (
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-                </svg>
-              ) : (
-                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <circle cx="12" cy="12" r="5" />
-                  <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
-                </svg>
-              )}
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={theme}
+                  initial={{ opacity: 0, rotate: -45, scale: 0.75 }}
+                  animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                  exit={{ opacity: 0, rotate: 45, scale: 0.75 }}
+                  transition={{ duration: 0.18, ease: "easeOut" }}
+                  className="flex items-center justify-center"
+                >
+                  {theme === "light" ? (
+                    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
+                  ) : (
+                    <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <circle cx="12" cy="12" r="5" />
+                      <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+                    </svg>
+                  )}
+                </motion.span>
+              </AnimatePresence>
             </motion.button>
           </Magnetic>
 
@@ -188,7 +205,7 @@ export default function Navbar() {
                 rel="noopener noreferrer"
                 className={`btn-fill-circle inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-full text-xs font-mono uppercase tracking-wider hover:text-white border border-transparent transition-colors shadow-sm ${
                   isOnHomeHero
-                    ? "bg-[#F4F1EA] text-[#141619]"
+                    ? "bg-[#F8F8FA] text-[#09090B]"
                     : "bg-text-primary text-bg-primary"
                 }`}
               >
@@ -208,7 +225,7 @@ export default function Navbar() {
               aria-expanded={menuOpen}
               className={`md:hidden w-10 h-10 rounded-full flex flex-col items-center justify-center gap-1.5 border transition-colors cursor-pointer ${
                 menuOpen
-                  ? "bg-accent-bronze border-accent-bronze text-white"
+                  ? "bg-text-primary border-text-primary text-bg-primary"
                   : pillSurface
               }`}
             >
@@ -238,11 +255,11 @@ export default function Navbar() {
             transition={{ type: "spring", stiffness: 320, damping: 26 }}
             className="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 hidden md:flex"
           >
-            <div className="flex items-center gap-2 px-3 py-2 rounded-[2rem] bg-bg-glass backdrop-blur-2xl border border-border-subtle/80 shadow-[0_20px_50px_rgba(0,0,0,0.35)]">
+            <div className="flex items-center gap-2 px-3 py-2 rounded-[2rem] bg-bg-glass backdrop-blur-2xl border border-border-subtle shadow-[var(--shadow-hud)]">
               <button
                 type="button"
                 onClick={() => scrollTo("hero")}
-                className="font-display font-bold text-sm tracking-tight text-text-primary px-3 py-1.5 cursor-pointer hover:text-accent-bronze transition-colors"
+                className="font-display font-bold text-sm tracking-tight text-text-primary px-3 py-1.5 cursor-pointer hover:opacity-75 transition-opacity"
               >
                 Amrit.
               </button>
@@ -290,7 +307,7 @@ export default function Navbar() {
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.94 }}
                 onClick={() => window.dispatchEvent(new Event("open-chatbot"))}
-                className="px-3 py-1.5 rounded-full text-xs font-mono bg-accent-bronze/15 text-accent-bronze border border-accent-bronze/30 hover:bg-accent-bronze hover:text-white transition-colors cursor-pointer"
+                className="px-3 py-1.5 rounded-full text-xs font-mono bg-text-primary/10 text-text-primary border border-border-subtle hover:bg-text-primary hover:text-bg-primary transition-colors cursor-pointer"
               >
                 Ask AI
               </motion.button>
@@ -299,7 +316,7 @@ export default function Navbar() {
         )}
       </AnimatePresence>
 
-      {/* ── Dennis-style Animated Slide-In Mobile Navigation Drawer ── */}
+      {/* ── Theme-Aware Frosted Glass Mobile Navigation Drawer ── */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
@@ -312,7 +329,7 @@ export default function Navbar() {
           >
             <div
               onClick={() => setMenuOpen(false)}
-              className="absolute inset-0 bg-black/55 backdrop-blur-sm"
+              className="absolute inset-0 bg-black/50 backdrop-blur-sm"
             />
             <motion.aside
               aria-label="Mobile Navigation"
@@ -320,17 +337,17 @@ export default function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ type: "spring", stiffness: 300, damping: 32 }}
-              className="absolute top-0 right-0 h-full w-full max-w-sm bg-[#141517] text-[#F1EEE8] p-10 flex flex-col justify-between shadow-2xl"
+              className="absolute top-0 right-0 h-full w-full max-w-sm bg-bg-glass-card backdrop-blur-2xl text-text-primary border-l border-border-subtle p-10 flex flex-col justify-between shadow-hud"
             >
               <div>
-                <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-8">
-                  <span className="font-mono text-xs uppercase tracking-widest text-[#929BA4]">
+                <div className="flex items-center justify-between border-b border-border-subtle pb-4 mb-8">
+                  <span className="font-mono text-xs uppercase tracking-widest text-text-secondary">
                     Navigation
                   </span>
                   <button
                     type="button"
                     onClick={() => setMenuOpen(false)}
-                    className="text-xs font-mono uppercase tracking-wider text-[#929BA4] hover:text-white cursor-pointer"
+                    className="text-xs font-mono uppercase tracking-wider text-text-secondary hover:text-text-primary cursor-pointer"
                   >
                     Close ✕
                   </button>
@@ -347,10 +364,10 @@ export default function Navbar() {
                       <button
                         type="button"
                         onClick={() => scrollTo(item.id)}
-                        className="group flex items-center gap-3 text-3xl font-display font-medium tracking-tight hover:text-[#C5A46D] transition-colors cursor-pointer"
+                        className="group flex items-center gap-3 text-3xl font-display font-medium tracking-tight hover:text-text-secondary transition-colors cursor-pointer"
                       >
                         <span
-                          className={`w-2 h-2 rounded-full bg-[#C5A46D] transition-transform ${
+                          className={`w-2 h-2 rounded-full bg-text-primary transition-transform ${
                             activeSection === item.id ? "scale-100" : "scale-0 group-hover:scale-100"
                           }`}
                         />
@@ -361,9 +378,9 @@ export default function Navbar() {
                 </ul>
               </div>
 
-              <div className="space-y-4 border-t border-white/10 pt-6">
+              <div className="space-y-4 border-t border-border-subtle pt-6">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs uppercase tracking-widest text-[#929BA4]">
+                  <span className="font-mono text-xs uppercase tracking-widest text-text-secondary">
                     Quick Actions
                   </span>
                   <button
@@ -372,19 +389,19 @@ export default function Navbar() {
                       setMenuOpen(false);
                       window.dispatchEvent(new Event("open-chatbot"));
                     }}
-                    className="text-xs font-mono text-[#C5A46D] hover:underline cursor-pointer"
+                    className="text-xs font-mono text-text-primary hover:underline cursor-pointer"
                   >
                     Ask Amrit AI →
                   </button>
                 </div>
-                <div className="flex flex-wrap gap-4 text-sm text-[#929BA4]">
-                  <a href={SITE_CONFIG.links.github} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                <div className="flex flex-wrap gap-4 text-sm text-text-secondary">
+                  <a href={SITE_CONFIG.links.github} target="_blank" rel="noopener noreferrer" className="hover:text-text-primary transition-colors">
                     GitHub
                   </a>
-                  <a href={SITE_CONFIG.links.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                  <a href={SITE_CONFIG.links.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-text-primary transition-colors">
                     LinkedIn
                   </a>
-                  <a href={SITE_CONFIG.resume} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                  <a href={SITE_CONFIG.resume} target="_blank" rel="noopener noreferrer" className="hover:text-text-primary transition-colors">
                     Résumé PDF
                   </a>
                 </div>

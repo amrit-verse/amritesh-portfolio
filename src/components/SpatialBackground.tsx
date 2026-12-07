@@ -42,8 +42,8 @@ export default function SpatialBackground() {
 
     // Colors based on theme
     const isDark = theme === 'dark';
-    const primaryColor = isDark ? 0x9c8058 : 0x8b6d42;
-    const secondaryColor = isDark ? 0x343a40 : 0x3a2a1a; // light: dark chocolate floaters
+    const primaryColor = isDark ? 0xffffff : 0x09090b;
+    const secondaryColor = isDark ? 0x52525b : 0xa1a1aa; // neutral grayscale floaters
 
     // 1. Particle Cloud (Stars / Signal nodes)
     const particleCount = 180;

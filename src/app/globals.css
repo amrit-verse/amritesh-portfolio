@@ -7,69 +7,75 @@
    ═══════════════════════════════════════════════════════════════ */
 
 :root, [data-theme="dark"] {
-  --color-bg-primary: #090B0E;       /* Deep Obsidian */
-  --color-bg-secondary: #101318;     /* Charcoal Slate */
-  --color-bg-tertiary: #171B22;      /* Elevated Surface */
-  --color-bg-card: #12161D;          /* Container Surface */
-  --color-bg-card-hover: #191F29;    /* Interactive Card Hover */
-  --color-bg-glass: rgba(14, 17, 22, 0.86);
-  --color-bg-glass-card: rgba(18, 22, 29, 0.88);
+  --color-bg-primary: #060607;       /* Velvet Obsidian Pitch */
+  --color-bg-secondary: #0D0D10;     /* Elevated Charcoal Surface */
+  --color-bg-tertiary: #17171B;      /* Tactile Control Surface */
+  --color-bg-card: rgba(18, 18, 22, 0.72);       /* Frosted Dark Card */
+  --color-bg-card-hover: rgba(26, 26, 32, 0.86); /* Elevated Frosted Hover */
+  --color-bg-glass: rgba(10, 10, 13, 0.74);
+  --color-bg-glass-card: rgba(18, 18, 22, 0.78);
 
-  --color-text-primary: #F4F1EA;     /* Warm Alabaster */
-  --color-text-secondary: #949DA8;   /* Cool Silver-Slate */
-  --color-text-tertiary: #677280;    /* Architectural Footnote */
+  --color-text-primary: #F8F8FA;     /* Studio Crisp White */
+  --color-text-secondary: #A1A1AA;   /* Platinum Ash */
+  --color-text-tertiary: #71717A;    /* Graphite Footnote */
 
-  --color-accent-bronze: #C5A46D;    /* Champagne Bronze */
-  --color-accent-bronze-dim: rgba(197, 164, 109, 0.14);
-  --color-accent-bronze-glow: rgba(197, 164, 109, 0.34);
-  --color-accent-primary: #F4F1EA;
-  --color-accent-steel: #171B22;
-  --color-accent-blue: #C5A46D;
-  --color-accent-purple: #949DA8;
+  --color-accent-bronze: #FFFFFF;    /* Monochrome Silver-White Accent */
+  --color-accent-bronze-dim: rgba(255, 255, 255, 0.10);
+  --color-accent-bronze-glow: rgba(255, 255, 255, 0.22);
+  --color-accent-copper: #E07850;    /* Basalt Copper Warm Focal Accent */
+  --color-accent-emerald: #34D399;   /* Emerald Live Telemetry Signal */
+  --color-accent-glacier: #8CA7C4;   /* Glacier Steel Cool Precision Accent */
+  --color-accent-primary: #F8F8FA;
+  --color-accent-steel: #1E1E24;
+  --color-accent-blue: #8CA7C4;
+  --color-accent-purple: #A1A1AA;
 
-  --color-border-subtle: rgba(244, 241, 234, 0.1);
-  --color-border-card: rgba(244, 241, 234, 0.1);
-  --color-border-hover: rgba(197, 164, 109, 0.5);
+  --color-border-subtle: rgba(255, 255, 255, 0.10);
+  --color-border-card: rgba(255, 255, 255, 0.13);
+  --color-border-hover: rgba(255, 255, 255, 0.36);
 
-  --shadow-card: 0 18px 44px -12px rgba(0, 0, 0, 0.72);
-  --shadow-hud: 0 22px 54px rgba(0, 0, 0, 0.82);
-  --shadow-glow: 0 0 28px -6px rgba(197, 164, 109, 0.32);
+  --shadow-card: 0 20px 50px -14px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --shadow-hud: 0 28px 64px rgba(0, 0, 0, 0.90), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --shadow-glow: 0 0 28px -6px rgba(255, 255, 255, 0.14);
 
-  --grid-line-color: rgba(244, 241, 234, 0.06);
-  --radial-glow-color: rgba(197, 164, 109, 0.05);
+  --grid-line-color: rgba(255, 255, 255, 0.055);
+  --radial-glow-color: rgba(255, 255, 255, 0.035);
 }
 
 [data-theme="light"], .light {
-  --color-bg-primary: #F7F5F0;       /* Editorial Alabaster */
-  --color-bg-secondary: #ECE8DF;     /* Warm Stone */
-  --color-bg-tertiary: #E2DDD2;      /* Tactile Control Surface */
-  --color-bg-card: #FFFFFF;          /* Pure Architectural White */
-  --color-bg-card-hover: #FCFBF8;    /* Soft Ivory Hover */
-  --color-bg-glass: rgba(247, 245, 240, 0.90);
-  --color-bg-glass-card: rgba(255, 255, 255, 0.94);
+  --color-bg-primary: #F3F4F6;       /* Swiss Studio Alabaster Canvas */
+  --color-bg-secondary: #E7E9EE;     /* Brushed Aluminum Surface */
+  --color-bg-tertiary: #DCDFE6;      /* Tactile Light Control Surface */
+  --color-bg-card: rgba(255, 255, 255, 0.78);       /* Frosted Quartz Glass Card */
+  --color-bg-card-hover: rgba(255, 255, 255, 0.94); /* Illuminated White Hover */
+  --color-bg-glass: rgba(255, 255, 255, 0.76);
+  --color-bg-glass-card: rgba(255, 255, 255, 0.86);
 
-  --color-text-primary: #141619;     /* Deep Ink-Slate */
-  --color-text-secondary: #4E5661;   /* Readable Graphite */
-  --color-text-tertiary: #6C7580;    /* Soft Footnote (AA) */
+  --color-text-primary: #09090B;     /* Deep Ink Black */
+  --color-text-secondary: #484852;   /* Readable Graphite Slate */
+  --color-text-tertiary: #6B6B76;    /* Soft Footnote (AA) */
 
-  --color-accent-bronze: #8F6A32;    /* Burnished Bronze */
-  --color-accent-bronze-dim: rgba(143, 106, 50, 0.12);
-  --color-accent-bronze-glow: rgba(143, 106, 50, 0.24);
-  --color-accent-primary: #141619;
-  --color-accent-steel: #ECE8DF;
-  --color-accent-blue: #8F6A32;
-  --color-accent-purple: #5E6772;
+  --color-accent-bronze: #111113;    /* Monochrome Ink Accent */
+  --color-accent-bronze-dim: rgba(9, 9, 11, 0.08);
+  --color-accent-bronze-glow: rgba(9, 9, 11, 0.16);
+  --color-accent-copper: #C24D27;    /* Rich Basalt Copper Ink Accent */
+  --color-accent-emerald: #059669;   /* Deep Emerald Telemetry Accent */
+  --color-accent-glacier: #3E6389;   /* Deep Glacier Steel Precision Ink */
+  --color-accent-primary: #09090B;
+  --color-accent-steel: #DCDFE6;
+  --color-accent-blue: #3E6389;
+  --color-accent-purple: #52525B;
 
-  --color-border-subtle: rgba(20, 22, 25, 0.11);
-  --color-border-card: rgba(20, 22, 25, 0.1);
-  --color-border-hover: rgba(143, 106, 50, 0.55);
+  --color-border-subtle: rgba(9, 9, 11, 0.10);
+  --color-border-card: rgba(255, 255, 255, 0.78);
+  --color-border-hover: rgba(9, 9, 11, 0.34);
 
-  --shadow-card: 0 14px 36px -12px rgba(20, 22, 25, 0.09);
-  --shadow-hud: 0 18px 42px rgba(20, 22, 25, 0.08);
-  --shadow-glow: 0 0 24px -4px rgba(143, 106, 50, 0.22);
+  --shadow-card: 0 12px 34px -10px rgba(9, 9, 11, 0.08), 0 0 0 1px rgba(9, 9, 11, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --shadow-hud: 0 24px 56px -12px rgba(9, 9, 11, 0.12), 0 0 0 1px rgba(9, 9, 11, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --shadow-glow: 0 0 24px -4px rgba(9, 9, 11, 0.14);
 
-  --grid-line-color: rgba(20, 22, 25, 0.065);
-  --radial-glow-color: rgba(143, 106, 50, 0.05);
+  --grid-line-color: rgba(9, 9, 11, 0.07);
+  --radial-glow-color: rgba(9, 9, 11, 0.035);
 }
 
 @theme inline {
@@ -87,6 +93,9 @@
 
   --color-accent-bronze: var(--color-accent-bronze);
   --color-accent-bronze-dim: var(--color-accent-bronze-dim);
+  --color-accent-copper: var(--color-accent-copper);
+  --color-accent-emerald: var(--color-accent-emerald);
+  --color-accent-glacier: var(--color-accent-glacier);
   --color-accent-primary: var(--color-accent-primary);
   --color-accent-steel: var(--color-accent-steel);
   --color-accent-blue: var(--color-accent-blue);
@@ -189,7 +198,7 @@ h1, h2, h3 {
   top: -100px;
   left: 1rem;
   background: var(--color-accent-bronze);
-  color: #090D12;
+  color: var(--color-bg-primary);
   font-weight: 700;
   padding: 0.5rem 1rem;
   border-radius: 0.375rem;
@@ -222,17 +231,18 @@ h1, h2, h3 {
   background-clip: text;
 }
 
-/* ── Glass Card & Surface Primitives ── */
+/* ── Glass Card & Specular Frosted Surface Primitives ── */
 .glass-card {
   background: var(--color-bg-glass-card);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--color-border-card);
-  border-radius: 0.875rem;
-  box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.05),
-    var(--shadow-card);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-card);
+  transition:
+    background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @media (hover: hover) {
@@ -240,13 +250,13 @@ h1, h2, h3 {
     border-color: var(--color-border-hover);
     background: var(--color-bg-card-hover);
     box-shadow:
-      inset 0 1px 0 0 var(--color-accent-bronze-dim),
-      var(--shadow-card),
+      var(--shadow-hud),
       var(--shadow-glow);
   }
 }
 
-/* ── Navbar compact sound toggle: hide the AUDIO: label where the desktop bar is tight (1280–1535), restore at 2xl ── */.nb-sound-compact .st-label { display: none !important; }
+/* ── Navbar compact sound toggle: hide the AUDIO: label where the desktop bar is tight (1280–1535), restore at 2xl ── */
+.nb-sound-compact .st-label { display: none !important; }
 @media (min-width: 1536px) {
   .nb-sound-compact .st-label { display: inline !important; }
 }
@@ -510,7 +520,7 @@ h1, h2, h3 {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: var(--color-accent-bronze);
+  background: var(--color-accent-copper);
   transform: translateY(102%);
   transition: transform 0.45s cubic-bezier(0.76, 0, 0.24, 1);
   z-index: -1;

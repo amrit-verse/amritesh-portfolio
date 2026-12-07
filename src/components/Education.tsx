@@ -38,8 +38,8 @@ export default function Education() {
       <ScrollReveal>
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
-            <span className="inline-block font-mono text-[11px] uppercase tracking-[0.22em] text-accent-bronze mb-3">
-              04 // Credentials
+            <span className="inline-block font-mono text-[11px] uppercase tracking-[0.22em] text-text-secondary mb-3">
+              <span className="text-accent-copper font-semibold">04</span> {"//"} Credentials
             </span>
             <h2
               id="education-title"
@@ -58,16 +58,19 @@ export default function Education() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {TIMELINE.map((item, i) => (
           <ScrollReveal key={item.title} delay={i * 80}>
-            <div className="h-full p-7 rounded-2xl bg-bg-card/85 border border-border-subtle/80 hover:border-border-hover transition-colors flex flex-col justify-between">
+            <div className="glass-card h-full p-7 rounded-2xl flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
                   <span
-                    className={`font-mono text-[11px] px-2.5 py-0.5 rounded-full border ${
+                    className={`inline-flex items-center gap-1.5 font-mono text-[11px] px-2.5 py-0.5 rounded-full border ${
                       item.current
-                        ? "bg-accent-bronze-dim border-accent-bronze/40 text-accent-bronze font-semibold"
+                        ? "bg-text-primary text-bg-primary border-transparent font-semibold"
                         : "bg-bg-secondary border-border-subtle text-text-secondary"
                     }`}
                   >
+                    {item.current && (
+                      <span className="w-1.5 h-1.5 rounded-full bg-accent-emerald" aria-hidden="true" />
+                    )}
                     {item.period}
                     {item.badge ? ` · ${item.badge}` : ""}
                   </span>

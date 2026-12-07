@@ -290,22 +290,22 @@ export default function Chatbot() {
           onClick={() => (isOpen ? handleClose() : handleOpen())}
           aria-label={isOpen ? 'Close AI assistant' : 'Open AI assistant'}
           aria-expanded={isOpen}
-          className={`relative flex items-center gap-2 px-4 py-2.5 rounded-full font-mono text-xs sm:text-sm transition-all duration-300 motion-reduce:transition-none active:scale-95 cursor-pointer ${
+          className={`relative flex items-center gap-2 px-4 py-2.5 rounded-full font-mono text-xs sm:text-sm transition-all duration-300 motion-reduce:transition-none active:scale-95 cursor-pointer bg-bg-glass-card backdrop-blur-xl ${
             isOpen
-              ? 'bg-bg-tertiary border border-border-subtle text-text-primary shadow-hud'
-              : 'bg-bg-card border border-accent-bronze/60 hover:border-accent-bronze text-text-primary shadow-glow hover:scale-105'
+              ? 'border border-border-subtle text-text-primary shadow-hud'
+              : 'border border-accent-bronze/60 hover:border-accent-bronze text-text-primary shadow-glow hover:scale-105'
           }`}
         >
           {/* Pulsing Beacon Dot */}
           <span className="relative flex h-2.5 w-2.5 shrink-0" aria-hidden="true">
             {renderMode === '3d' && (
-              <span className="absolute inset-0 animate-ping rounded-full bg-accent-bronze opacity-75 motion-reduce:animate-none" />
+              <span className="absolute inset-0 animate-ping rounded-full bg-accent-emerald opacity-75 motion-reduce:animate-none" />
             )}
-            <span className="relative rounded-full h-2.5 w-2.5 bg-accent-bronze shadow-[0_0_8px_var(--color-accent-bronze)]" />
+            <span className="relative rounded-full h-2.5 w-2.5 bg-accent-emerald shadow-[0_0_8px_var(--color-accent-emerald)]" />
           </span>
 
           {/* Terminal prompt icon */}
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" className={`w-4 h-4 shrink-0 transition-colors ${isOpen ? 'text-text-secondary' : 'text-accent-bronze'}`} aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" className={`w-4 h-4 shrink-0 transition-colors ${isOpen ? 'text-text-secondary' : 'text-accent-glacier'}`} aria-hidden="true">
             <polyline points="4 17 10 11 4 5" />
             <line x1="12" y1="19" x2="20" y2="19" />
           </svg>
@@ -313,7 +313,7 @@ export default function Chatbot() {
           <span className="tracking-tight font-bold text-text-primary">{isOpen ? 'Close' : 'Ask AI'}</span>
 
           {!isOpen && (
-            <span className="hidden min-[360px]:inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-accent-bronze/20 text-text-primary border border-accent-bronze/40 tracking-wider">
+            <span className="hidden min-[360px]:inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-accent-emerald/15 text-accent-emerald border border-accent-emerald/35 tracking-wider">
               ONLINE
             </span>
           )}
@@ -335,7 +335,7 @@ export default function Chatbot() {
           }`}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-4 py-3 border-b border-border-subtle bg-bg-card shrink-0">
+        <div className="flex items-center justify-between px-4 py-3 border-b border-border-subtle bg-bg-glass/60 backdrop-blur-md shrink-0">
           <div className="flex items-center gap-2.5">
             {/* Authentic 'A' Logo from top tab/favicon */}
             <div className="w-7 h-7 rounded-lg overflow-hidden border border-border-subtle flex items-center justify-center bg-bg-primary shrink-0 p-0.5">
@@ -350,14 +350,14 @@ export default function Chatbot() {
             <div className="leading-tight">
               <h3 className="text-sm font-semibold text-text-primary flex items-center gap-1.5">
                 Amrit AI
-                <span className="w-1.5 h-1.5 rounded-full bg-accent-bronze shadow-[0_0_5px_var(--color-accent-bronze)]" />
+                <span className="w-1.5 h-1.5 rounded-full bg-accent-emerald shadow-[0_0_5px_var(--color-accent-emerald)]" />
                 <button
                   type="button"
                   onClick={() => openSicMundus()}
                   title="Sic Mundus Creatus Est — Open Command Palette"
-                  className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-mono bg-bg-tertiary border border-border-subtle text-accent-bronze hover:border-accent-bronze hover:bg-bg-card transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-mono bg-bg-tertiary border border-border-subtle text-accent-glacier hover:border-accent-copper hover:bg-bg-card transition-colors cursor-pointer"
                 >
-                  <TriquetraIcon className="w-2.5 h-2.5 text-accent-bronze" />
+                  <TriquetraIcon className="w-2.5 h-2.5 text-accent-glacier" />
                   <span>SIC MUNDUS</span>
                 </button>
               </h3>
@@ -386,7 +386,7 @@ export default function Chatbot() {
                   ${msg.role === 'user'
                     ? 'bg-bg-tertiary text-text-primary border border-border-subtle rounded-br-sm'
                     : msg.isError
-                      ? 'bg-red-950/40 text-red-300 border border-red-500/30 rounded-bl-sm'
+                      ? 'bg-bg-tertiary text-text-primary border border-dashed border-text-secondary/60 rounded-bl-sm'
                       : 'bg-bg-card text-text-primary border border-border-subtle rounded-bl-sm'
                   }`}
               >

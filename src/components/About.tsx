@@ -76,8 +76,8 @@ export default function About() {
         <div className="grid grid-cols-1 lg:grid-cols-[1.35fr_0.95fr] gap-12 lg:gap-20 items-start">
           {/* Left: Bold Editorial Statement + Instant Perspective Switcher */}
           <div>
-            <span className="inline-block font-mono text-[11px] uppercase tracking-[0.22em] text-accent-bronze mb-5">
-              01 {"//"} In 5 Seconds
+            <span className="inline-block font-mono text-[11px] uppercase tracking-[0.22em] text-text-secondary mb-5">
+              <span className="text-accent-copper font-semibold">01</span> {"//"} In 5 Seconds
             </span>
             <h2 className="font-display text-3xl sm:text-4xl md:text-[2.75rem] font-medium leading-[1.15] tracking-tight text-text-primary mb-8">
               Understanding systems from the kernel up. Building software that is{" "}
@@ -120,8 +120,8 @@ export default function About() {
               })}
             </div>
 
-            {/* AnimatePresence Crossfade Readout */}
-            <div className="rounded-2xl bg-bg-card/85 border border-border-subtle/80 p-6 overflow-hidden">
+            {/* AnimatePresence Crossfade Frosted Glass Readout */}
+            <div className="glass-card rounded-2xl p-6 overflow-hidden">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={perspective}
@@ -136,7 +136,10 @@ export default function About() {
                   <ul className="space-y-2 text-sm text-text-secondary leading-relaxed">
                     {activeLens.points.map((pt) => (
                       <li key={pt} className="flex items-start gap-2.5">
-                        <span className="text-accent-bronze mt-0.5 shrink-0">✦</span>
+                        <span
+                          className="w-1.5 h-1.5 rounded-full bg-accent-glacier mt-2 shrink-0"
+                          aria-hidden="true"
+                        />
                         <span>{pt}</span>
                       </li>
                     ))}
@@ -177,9 +180,10 @@ export default function About() {
                   whileHover={{ scale: 1.04 }}
                   whileTap={{ scale: 0.95 }}
                   onClick={() => window.dispatchEvent(new Event("open-chatbot"))}
-                  className="px-5 py-3 rounded-full border border-border-subtle hover:border-accent-bronze font-mono text-xs uppercase tracking-[0.16em] text-text-secondary hover:text-text-primary transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-border-subtle hover:border-accent-copper font-mono text-xs uppercase tracking-[0.16em] text-text-secondary hover:text-text-primary transition-colors cursor-pointer"
                 >
-                  Ask Amrit AI ✦
+                  <span>Ask Amrit AI</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-accent-emerald" aria-hidden="true" />
                 </motion.button>
               </Magnetic>
             </div>
