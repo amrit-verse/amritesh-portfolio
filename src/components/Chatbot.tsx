@@ -447,7 +447,7 @@ export default function Chatbot() {
               placeholder="Ask about ReleaseTrace, ThreatDesk, Linux, stack…"
               disabled={streaming}
               maxLength={2000}
-              className="flex-1 bg-bg-primary border border-border-subtle focus:border-accent-bronze focus:ring-1 focus:ring-accent-bronze/40 rounded-xl px-3 py-2 text-[13px] sm:text-sm text-text-primary placeholder:text-text-secondary outline-none transition-all disabled:opacity-40"
+              className="flex-1 bg-bg-primary border border-border-subtle focus:border-accent-bronze focus:ring-1 focus:ring-accent-bronze/40 rounded-xl px-3 py-2 text-base sm:text-sm text-text-primary placeholder:text-text-secondary outline-none transition-all disabled:opacity-40"
             />
             <button
               type="submit"

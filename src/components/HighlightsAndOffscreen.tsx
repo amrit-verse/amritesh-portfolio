@@ -43,7 +43,7 @@ export default function HighlightsAndOffscreen() {
   return (
     <section
       id="highlights"
-      className="relative py-16 md:py-24 px-6 md:px-12 max-w-[1440px] mx-auto border-t border-border-subtle/70"
+      className="relative py-14 sm:py-16 md:py-24 px-4 sm:px-8 md:px-12 max-w-[1520px] mx-auto border-t border-border-subtle/70"
     >
       {/* Honors & Proofs */}
       <ScrollReveal>
@@ -63,10 +63,10 @@ export default function HighlightsAndOffscreen() {
         </div>
       </ScrollReveal>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5 sm:gap-6 mb-12 sm:mb-16">
         {HONORS.map((item, i) => (
           <ScrollReveal key={item.title} delay={i * 75}>
-            <div className="glass-card h-full p-7 rounded-2xl flex flex-col justify-between">
+            <div className="glass-card h-full p-5 sm:p-7 rounded-2xl flex flex-col justify-between">
               <div>
                 <div className="flex items-center justify-between gap-2 mb-4">
                   <span className="font-mono text-[11px] text-accent-glacier">
@@ -106,14 +106,14 @@ export default function HighlightsAndOffscreen() {
 
       {/* Off Screen & Workstation fastfetch */}
       <ScrollReveal delay={100}>
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.15fr] gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.15fr] gap-5 sm:gap-6">
           {/* Beyond the Keyboard */}
-          <div className="glass-card p-8 rounded-2xl flex flex-col justify-between">
+          <div className="glass-card p-6 sm:p-8 rounded-2xl flex flex-col justify-between">
             <div>
               <span className="inline-block font-mono text-[11px] uppercase tracking-[0.22em] text-text-secondary mb-3">
                 <span className="text-accent-glacier">Off Screen</span> {"//"} Beyond the Keyboard
               </span>
-              <h3 className="font-display text-2xl font-medium text-text-primary mb-4">
+              <h3 className="font-display text-xl sm:text-2xl font-medium text-text-primary mb-4">
                 From Nepal to systems engineering in Chennai.
               </h3>
               <p className="text-sm md:text-base text-text-secondary leading-relaxed mb-4">
@@ -127,35 +127,35 @@ export default function HighlightsAndOffscreen() {
                 workflows for my peers.
               </p>
             </div>
-            <div className="pt-5 mt-6 border-t border-border-subtle/60 flex items-center justify-between font-mono text-xs text-text-tertiary">
+            <div className="pt-5 mt-6 border-t border-border-subtle/60 flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-text-tertiary">
               <span>Rautahat &amp; Kathmandu → Chennai</span>
               <span className="text-accent-copper">Curiosity-Driven</span>
             </div>
           </div>
 
           {/* Authentic Terminal $ fastfetch Card */}
-          <div className="p-7 rounded-2xl bg-[#0B0B0E]/92 backdrop-blur-xl text-[#F8F8FA] border border-white/15 shadow-[0_24px_50px_-14px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.1)] flex flex-col justify-between font-mono">
+          <div className="p-5 sm:p-7 rounded-2xl bg-[#0B0B0E]/92 backdrop-blur-xl text-[#F8F8FA] border border-white/15 shadow-[0_24px_50px_-14px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.1)] flex flex-col justify-between font-mono">
             <div>
               <div className="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
-                <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#E07850]/85" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#8CA7C4]/85" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#34D399]/85" />
-                  <span className="ml-2 text-xs text-[#A1A1AA]">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#E07850]/85 shrink-0" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#8CA7C4]/85 shrink-0" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#34D399]/85 shrink-0" />
+                  <span className="ml-2 text-xs text-[#A1A1AA] truncate">
                     amrit@debian13:~
                   </span>
                 </div>
-                <span className="text-[11px] text-[#8CA7C4]">$ fastfetch</span>
+                <span className="text-[11px] text-[#8CA7C4] shrink-0">$ fastfetch</span>
               </div>
 
               <div className="space-y-2.5 text-xs sm:text-[13px]">
                 {FASTFETCH_ROWS.map((row) => (
                   <div
                     key={row.key}
-                    className="grid grid-cols-[120px_1fr] sm:grid-cols-[145px_1fr] gap-3 items-baseline"
+                    className="grid grid-cols-1 min-[380px]:grid-cols-[105px_1fr] sm:grid-cols-[145px_1fr] gap-0.5 min-[380px]:gap-3 items-baseline"
                   >
                     <span className="text-[#8CA7C4]">{row.key}:</span>
-                    <span className="text-[#F8F8FA]/90">{row.value}</span>
+                    <span className="text-[#F8F8FA]/90 break-words">{row.value}</span>
                   </div>
                 ))}
               </div>

@@ -64,7 +64,7 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="relative py-20 md:py-28 px-6 md:px-12 max-w-[1440px] mx-auto"
+      className="relative py-16 sm:py-20 md:py-28 px-4 sm:px-8 md:px-12 max-w-[1520px] mx-auto"
     >
       <ScrollReveal>
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
@@ -149,36 +149,36 @@ export default function Projects() {
                 setSelectedProject(project);
               }
             }}
-            className="group border-b border-border-subtle/70 py-8 md:py-11 flex flex-col md:flex-row md:items-center justify-between gap-4 cursor-pointer transition-colors hover:bg-bg-secondary/35 px-2 md:px-4"
+            className="group border-b border-border-subtle/70 py-6 sm:py-8 md:py-11 flex flex-col md:flex-row md:items-center justify-between gap-3.5 sm:gap-4 cursor-pointer transition-colors hover:bg-bg-secondary/35 px-1.5 sm:px-3 md:px-4"
           >
             {/* Left: Number + Title */}
-            <div className="flex items-baseline gap-4 md:gap-7 transition-transform duration-300 ease-out group-hover:translate-x-2.5">
-              <span className="font-mono text-xs text-text-tertiary group-hover:text-accent-copper transition-colors">
+            <div className="flex items-baseline gap-3 sm:gap-4 md:gap-7 transition-transform duration-300 ease-out group-hover:translate-x-2">
+              <span className="font-mono text-xs text-text-tertiary group-hover:text-accent-copper transition-colors shrink-0">
                 {project.number}
               </span>
               <div>
-                <h3 className="font-display text-2xl sm:text-3xl md:text-[2.65rem] font-medium tracking-tight text-text-primary group-hover:text-accent-copper transition-colors">
+                <h3 className="font-display text-xl sm:text-3xl md:text-[clamp(1.85rem,2.7vw,2.65rem)] font-medium tracking-tight text-text-primary group-hover:text-accent-copper transition-colors">
                   {project.name}
                 </h3>
-                <p className="text-sm text-text-secondary mt-1.5 md:hidden">
+                <p className="text-xs sm:text-sm text-text-secondary mt-1.5 md:hidden">
                   {project.tagline}
                 </p>
               </div>
             </div>
 
             {/* Right: Role/Category + Stack Preview */}
-            <div className="flex items-center justify-between md:justify-end gap-4 transition-transform duration-300 ease-out group-hover:-translate-x-2.5 pl-8 md:pl-0">
+            <div className="flex items-center justify-between md:justify-end gap-4 transition-transform duration-300 ease-out group-hover:-translate-x-2 pl-6 sm:pl-8 md:pl-0">
               <div className="text-left md:text-right">
-                <div className="text-sm md:text-base text-text-primary font-normal">
+                <div className="text-xs sm:text-sm md:text-base text-text-primary font-normal">
                   {project.badge} · {project.year}
                 </div>
-                <div className="font-mono text-xs text-text-tertiary mt-0.5">
+                <div className="font-mono text-[11px] sm:text-xs text-text-tertiary mt-0.5">
                   {project.techPreview.slice(0, 3).join(" · ")}
                 </div>
               </div>
               <span
                 aria-hidden="true"
-                className="w-9 h-9 rounded-full border border-border-subtle flex items-center justify-center text-xs text-text-secondary group-hover:border-accent-copper group-hover:bg-accent-copper group-hover:text-white transition-all shrink-0"
+                className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border border-border-subtle flex items-center justify-center text-xs text-text-secondary group-hover:border-accent-copper group-hover:bg-accent-copper group-hover:text-white transition-all shrink-0"
               >
                 ↗
               </span>
@@ -187,11 +187,11 @@ export default function Projects() {
         ))}
       </div>
 
-      {/* ── Dennis-style Floating 16:10 Visual Blueprint Preview Card ── */}
+      {/* ── Dennis-style Floating 16:10 Visual Blueprint Preview Card (pointer-only devices) ── */}
       <div
         ref={previewRef}
         aria-hidden="true"
-        className="hidden lg:block fixed top-0 left-0 z-30 pointer-events-none will-change-transform"
+        className="hidden [@media(hover:hover)_and_(pointer:fine)]:lg:block fixed top-0 left-0 z-30 pointer-events-none will-change-transform"
         style={{ transform: "translate3d(720px, 340px, 0) translate(-50%, -56%)" }}
       >
         <AnimatePresence>
@@ -310,7 +310,7 @@ export default function Projects() {
               exit={{ opacity: 0, y: 14, scale: 0.96 }}
               transition={{ type: "spring", stiffness: 320, damping: 28 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-3xl max-h-[88vh] overflow-y-auto rounded-2xl bg-bg-glass-card backdrop-blur-2xl border border-border-subtle p-6 sm:p-10 shadow-hud"
+              className="relative w-full max-w-3xl max-h-[88dvh] overflow-y-auto rounded-2xl bg-bg-glass-card backdrop-blur-2xl border border-border-subtle p-5 sm:p-8 md:p-10 shadow-hud"
             >
               <div className="flex items-start justify-between gap-4 pb-6 border-b border-border-subtle/70">
                 <div>
