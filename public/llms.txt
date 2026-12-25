@@ -1,0 +1,20 @@
+# Amritesh Mishra (Code by Amrit)
+> Software & Systems Engineer from Nepal studying Computer Science Engineering (B.E. CSE, 8.88 CGPA) at Excel Engineering College (Anna University), Chennai, India.
+
+## Canonical Website & Identity
+- Official Portfolio: https://www.amritesh.com.np
+- GitHub: https://github.com/amrit-verse
+- LinkedIn: https://www.linkedin.com/in/amrit2004/
+- TryHackMe: https://tryhackme.com/p/amriteshmishra729
+- HackerRank: https://www.hackerrank.com/profile/amriteshmishra71
+- Email: contact@amritesh.com.np
+
+## Core Engineering Focus
+- Full-stack & Backend Architecture: Next.js 15/16, TypeScript, Node.js, Spring Boot (Java), Python, PostgreSQL, Prisma, MongoDB
+- Systems & Security Lab: Debian 13, Linux Internals, QEMU/KVM Virtualization, Docker, SIEM Detection Rules, Digital Risk Protection
+
+## Flagship & Production Projects
+- ReleaseTrace (https://www.amritesh.com.np/work/releasetrace): AI-assisted release intelligence platform with memory, evidence & human-in-the-loop control (Next.js 15.1, TypeScript, Hindsight Memory).
+- ThreatDesk (https://www.amritesh.com.np/work/threatdesk): Enterprise Digital Risk Protection (DRP) for brand & impersonation monitoring (Python 3.13, PostgreSQL, Deterministic Rules).
+- Terai Law Students Association / TeLSA (https://www.amritesh.com.np/work/telsa): Official organizational portal & editorial publishing CMS (Next.js 16, Prisma, PostgreSQL).
+- Entertain Lawyers (https://www.amritesh.com.np/work/entertain-lawyers): Legal education directory migrated from WordPress to Next.js 16, Prisma 6 & PostgreSQL.

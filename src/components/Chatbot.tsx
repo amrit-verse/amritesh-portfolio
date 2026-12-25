@@ -313,7 +313,7 @@ export default function Chatbot() {
           <span className="tracking-tight font-bold text-text-primary">{isOpen ? 'Close' : 'Ask AI'}</span>
 
           {!isOpen && (
-            <span className="hidden min-[360px]:inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-accent-emerald/15 text-accent-emerald border border-accent-emerald/35 tracking-wider">
+            <span className="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-accent-emerald/15 text-accent-emerald border border-accent-emerald/35 tracking-wider">
               ONLINE
             </span>
           )}
@@ -444,10 +444,10 @@ export default function Chatbot() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about ReleaseTrace, ThreatDesk, Linux, stack…"
+              placeholder="Ask about projects or stack…"
               disabled={streaming}
               maxLength={2000}
-              className="flex-1 bg-bg-primary border border-border-subtle focus:border-accent-bronze focus:ring-1 focus:ring-accent-bronze/40 rounded-xl px-3 py-2 text-base sm:text-sm text-text-primary placeholder:text-text-secondary outline-none transition-all disabled:opacity-40"
+              className="flex-1 min-w-0 bg-bg-primary border border-border-subtle focus:border-accent-bronze focus:ring-1 focus:ring-accent-bronze/40 rounded-xl px-3 py-2 text-base sm:text-sm text-text-primary placeholder:text-text-secondary outline-none transition-all disabled:opacity-40"
             />
             <button
               type="submit"

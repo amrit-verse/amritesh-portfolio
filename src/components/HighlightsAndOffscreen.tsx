@@ -138,14 +138,14 @@ export default function HighlightsAndOffscreen() {
             <div>
               <div className="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#E07850]/85 shrink-0" />
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#8CA7C4]/85 shrink-0" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-accent-copper/85 shrink-0" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#60A5FA]/85 shrink-0" />
                   <span className="w-2.5 h-2.5 rounded-full bg-[#34D399]/85 shrink-0" />
                   <span className="ml-2 text-xs text-[#A1A1AA] truncate">
                     amrit@debian13:~
                   </span>
                 </div>
-                <span className="text-[11px] text-[#8CA7C4] shrink-0">$ fastfetch</span>
+                <span className="text-[11px] text-[#60A5FA] shrink-0">$ fastfetch</span>
               </div>
 
               <div className="space-y-2.5 text-xs sm:text-[13px]">
@@ -154,7 +154,7 @@ export default function HighlightsAndOffscreen() {
                     key={row.key}
                     className="grid grid-cols-1 min-[380px]:grid-cols-[105px_1fr] sm:grid-cols-[145px_1fr] gap-0.5 min-[380px]:gap-3 items-baseline"
                   >
-                    <span className="text-[#8CA7C4]">{row.key}:</span>
+                    <span className="text-[#60A5FA]">{row.key}:</span>
                     <span className="text-[#F8F8FA]/90 break-words">{row.value}</span>
                   </div>
                 ))}
