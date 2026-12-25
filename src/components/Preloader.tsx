@@ -115,7 +115,7 @@ export default function Preloader() {
       </div>
       <span
         ref={langRef}
-        className="mt-2 font-mono text-[11px] uppercase tracking-[0.22em] text-[#8CA7C4]"
+        className="mt-2 font-mono text-[11px] uppercase tracking-[0.22em] text-[#60A5FA]"
       >
         {GREETINGS[0].lang}
       </span>

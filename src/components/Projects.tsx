@@ -207,14 +207,14 @@ export default function Projects() {
               {/* Mini Browser/Terminal Chrome */}
               <div className="flex items-center justify-between pb-3 mb-3.5 border-b border-white/10">
                 <div className="flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-[#E07850]/85" />
-                  <span className="w-2 h-2 rounded-full bg-[#8CA7C4]/85" />
+                  <span className="w-2 h-2 rounded-full bg-accent-copper/85" />
+                  <span className="w-2 h-2 rounded-full bg-[#60A5FA]/85" />
                   <span className="ml-1.5 font-mono text-[10px] text-[#A1A1AA] truncate max-w-[175px]">
                     {hoveredProject.previewDomain}
                   </span>
                 </div>
                 <span
-                  className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full font-mono text-[9px] uppercase tracking-wider border border-[#8CA7C4]/35 text-[#F8F8FA] bg-[#8CA7C4]/10"
+                  className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full font-mono text-[9px] uppercase tracking-wider border border-[#60A5FA]/35 text-[#F8F8FA] bg-[#60A5FA]/10"
                 >
                   <span className="w-1.5 h-1.5 rounded-full bg-[#34D399]" />
                   {hoveredProject.badge}
@@ -229,7 +229,7 @@ export default function Projects() {
                       key={node}
                       className="rounded-lg bg-white/[0.05] border border-white/12 p-2"
                     >
-                      <div className="font-mono text-[8px] uppercase tracking-wider mb-1 text-[#8CA7C4]">
+                      <div className="font-mono text-[8px] uppercase tracking-wider mb-1 text-[#60A5FA]">
                         0{i + 1}
                       </div>
                       <div className="font-mono text-[10px] text-[#F8F8FA] leading-tight line-clamp-2">
@@ -244,7 +244,7 @@ export default function Projects() {
                     {hoveredProject.tagline}
                   </p>
                   <span
-                    className="shrink-0 w-11 h-11 rounded-full font-mono text-[10px] font-semibold flex items-center justify-center bg-[#E07850] text-white shadow-lg"
+                    className="shrink-0 w-11 h-11 rounded-full font-mono text-[10px] font-semibold flex items-center justify-center bg-accent-copper text-bg-primary shadow-lg"
                   >
                     View
                   </span>

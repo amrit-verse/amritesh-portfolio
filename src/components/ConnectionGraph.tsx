@@ -220,11 +220,11 @@ export default function ConnectionGraph() {
   const getCategoryColor = (cat: GraphNode['category']) => {
     switch (cat) {
       case 'language':
-        return isDark ? '#8CA7C4' : '#3E6389'; // Glacier Steel
+        return isDark ? '#60A5FA' : '#1D4ED8'; // Sapphire Cobalt
       case 'system':
-        return isDark ? '#E4E4E7' : '#3F3F46'; // Neutral Platinum/Graphite
+        return isDark ? '#E4E4E7' : '#27272A'; // Neutral Platinum / Charcoal
       case 'build':
-        return isDark ? '#E07850' : '#C24D27'; // Basalt Copper
+        return isDark ? '#CE5E52' : '#8B2C22'; // Kiln Red Brick
       case 'proof':
         return isDark ? '#34D399' : '#059669'; // Emerald
     }
@@ -333,8 +333,8 @@ export default function ConnectionGraph() {
               >
               <defs>
                 <linearGradient id={`${gradientId}-line`} x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor={isDark ? '#8CA7C4' : '#3E6389'} stopOpacity="0.95" />
-                  <stop offset="55%" stopColor={isDark ? '#E07850' : '#C24D27'} stopOpacity="0.95" />
+                  <stop offset="0%" stopColor={isDark ? '#60A5FA' : '#1D4ED8'} stopOpacity="0.95" />
+                  <stop offset="55%" stopColor={isDark ? '#CE5E52' : '#8B2C22'} stopOpacity="0.95" />
                   <stop offset="100%" stopColor={isDark ? '#34D399' : '#059669'} stopOpacity="0.95" />
                 </linearGradient>
               </defs>

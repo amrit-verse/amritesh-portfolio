@@ -87,6 +87,16 @@ export const metadata: Metadata = {
     siteName: "Amritesh Mishra",
     images: [
       {
+        url: `${SITE_URL}/hero-himalaya.jpg`,
+        width: 2400,
+        height: 1800,
+        alt: "Amritesh Mishra — Software & Systems Engineer from Nepal in the Himalayas",
+      },
+      {
+        url: `${SITE_URL}/hero-ooty.jpg`,
+        alt: "Amritesh Mishra — Software & Systems Engineer outdoors by the lake in Ooty",
+      },
+      {
         url: `${SITE_URL}/og-image.png`,
         width: 1200,
         height: 630,
@@ -99,7 +109,7 @@ export const metadata: Metadata = {
     title: "Amritesh Mishra | Software & Systems Engineer",
     description:
       "Engineering portfolio of Amritesh Mishra — Backend architectures, ReleaseTrace, ThreatDesk, and Linux systems.",
-    images: [`${SITE_URL}/og-image.png`],
+    images: [`${SITE_URL}/hero-himalaya.jpg`, `${SITE_URL}/og-image.png`],
   },
   robots: {
     index: true,
@@ -127,7 +137,7 @@ const personJsonLd = {
   name: SITE_CONFIG.name,
   alternateName: ["Amrit", "Code by Amrit", "amrit-verse", "Amritesh"],
   url: SITE_URL,
-  image: `${SITE_URL}/hero-ooty.jpg`,
+  image: [`${SITE_URL}/hero-himalaya.jpg`, `${SITE_URL}/hero-ooty.jpg`],
   email: SITE_CONFIG.email,
   jobTitle: "Software & Systems Engineer",
   description:
@@ -180,7 +190,11 @@ const personJsonLd = {
 const profilePageJsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
-  dateModified: "2026-12-06",
+  dateModified: "2026-12-25",
+  primaryImageOfPage: {
+    "@type": "ImageObject",
+    url: `${SITE_URL}/hero-himalaya.jpg`,
+  },
   mainEntity: {
     "@id": `${SITE_URL}/#person`,
   },

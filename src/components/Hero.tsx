@@ -86,7 +86,7 @@ export default function Hero() {
       id="hero"
       className="relative min-h-[100dvh] w-full flex flex-col justify-between overflow-hidden bg-[#060607] text-[#F8F8FA] pt-16 sm:pt-20 md:pt-24 [@media(max-height:540px)]:pt-14 pb-0"
     >
-      {/* ── Full-Bleed Scenic Portrait Backdrop (Ooty) ── */}
+      {/* ── Full-Bleed Scenic Portrait Backdrop (Himalayas) ── */}
       <div
         aria-hidden="true"
         className="absolute inset-0 pointer-events-none select-none overflow-hidden"
@@ -96,12 +96,12 @@ export default function Hero() {
           className="absolute inset-0 will-change-transform"
         >
           <Image
-            src="/hero-ooty.jpg"
-            alt="Amritesh Mishra outdoors by the lake"
+            src="/hero-himalaya.jpg"
+            alt="Amritesh Mishra — Software & Systems Engineer from Nepal on a snow-capped Himalayan ridge"
             fill
             priority
             sizes="100vw"
-            className="object-cover object-[22%_12%] sm:object-[26%_16%] md:object-[28%_18%] lg:object-[32%_20%] 2xl:object-[35%_22%] brightness-[0.82] contrast-[1.04]"
+            className="object-cover object-[28%_72%] sm:object-[29%_74%] md:object-[30%_76%] lg:object-[31%_78%] 2xl:object-[32%_80%] scale-[1.05] origin-[68%_56%] brightness-[0.84] contrast-[1.04]"
           />
         </div>
 
@@ -182,7 +182,7 @@ export default function Hero() {
             className="whitespace-nowrap flex items-center will-change-transform"
           >
             <h1 className="shrink-0 font-display font-medium tracking-[-0.03em] text-[clamp(2rem,min(8.4vw,12.5dvh),8.25rem)] leading-[0.96] text-[#F8F8FA] whitespace-nowrap text-nowrap pr-6 sm:pr-12 drop-shadow-[0_4px_24px_rgba(0,0,0,0.55)]">
-              Amritesh Mishra <span className="text-[#8CA7C4]">—</span>
+              Amritesh Mishra <span className="text-[#60A5FA]">—</span>
             </h1>
             <span
               aria-hidden="true"
@@ -315,11 +315,11 @@ export default function Hero() {
 
             <form
               onSubmit={handleAiSubmit}
-              className="flex items-center gap-2.5 w-full px-4 py-2 sm:py-2.5 rounded-full bg-[#0D0D10]/70 hover:bg-[#17171B]/80 backdrop-blur-xl border border-white/20 focus-within:border-[#8CA7C4]/70 transition-colors shadow-[0_18px_40px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.12)]"
+              className="flex items-center gap-2.5 w-full px-4 py-2 sm:py-2.5 rounded-full bg-[#0D0D10]/70 hover:bg-[#17171B]/80 backdrop-blur-xl border border-white/20 focus-within:border-[#60A5FA]/70 transition-colors shadow-[0_18px_40px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.12)]"
             >
               <span className="relative flex h-2 w-2 shrink-0" aria-hidden="true">
-                <span className="absolute inset-0 rounded-full bg-[#34D399] animate-ping opacity-75" />
-                <span className="relative rounded-full h-2 w-2 bg-[#34D399]" />
+                <span className="absolute inset-0 rounded-full bg-[#CE5E52] animate-ping opacity-75" />
+                <span className="relative rounded-full h-2 w-2 bg-[#CE5E52]" />
               </span>
               <input
                 type="text"
@@ -336,7 +336,7 @@ export default function Hero() {
                 whileHover={{ scale: 1.08 }}
                 whileTap={{ scale: 0.92 }}
                 aria-label="Send to Amrit AI"
-                className="shrink-0 w-7 h-7 rounded-full flex items-center justify-center bg-white/15 text-[#FFFFFF] hover:bg-[#E07850] hover:text-white transition-colors cursor-pointer text-xs font-bold"
+                className="shrink-0 w-7 h-7 rounded-full flex items-center justify-center bg-white/15 text-[#FFFFFF] hover:bg-[#CE5E52] hover:text-[#060607] transition-colors cursor-pointer text-xs font-bold"
               >
                 ↗
               </motion.button>
@@ -356,7 +356,7 @@ export default function Hero() {
                 className="inline-flex items-center gap-6 px-4 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.25em] text-[#A1A1AA]"
               >
                 <span>{item}</span>
-                <span className="text-[#8CA7C4]/75">·</span>
+                <span className="text-[#CE5E52]/75">·</span>
               </span>
             ))}
           </div>

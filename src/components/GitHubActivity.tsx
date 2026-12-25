@@ -22,9 +22,9 @@ interface GitHubRepo {
 
 const LANG_COLORS: Record<string, string> = {
   JavaScript: "#A1A1AA",
-  TypeScript: "#8CA7C4",
+  TypeScript: "#60A5FA",
   Python: "#34D399",
-  Java: "#E07850",
+  Java: "#CE5E52",
   HTML: "#6B6B76",
   CSS: "#5E5E66",
   Shell: "#34D399",

@@ -18,6 +18,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 1,
+      images: [
+        `${SITE_URL}/hero-himalaya.jpg`,
+        `${SITE_URL}/hero-ooty.jpg`,
+        `${SITE_URL}/og-image.png`,
+      ],
     },
     ...projectRoutes,
   ];
